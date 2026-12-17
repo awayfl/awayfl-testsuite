@@ -1,6 +1,6 @@
 module.exports = {
     verbose: true,
-    testTimeout: 30000,
+    testTimeout :30000,
     preset: "jest-puppeteer",
-    bail: 100,
-};
+    bail:100,
+  };

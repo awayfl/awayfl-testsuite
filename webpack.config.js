@@ -327,18 +327,3 @@ var collectAndReplaceFunctions = function (collectedFunctions, obj, path) {
 	}
 	return collectedFunctions;
 };
-// used to copy the output to sub-folder when building in split mode
-var copyRecursiveSync = function (fs, path, src, dest) {
-	var exists = fs.existsSync(src);
-	var stats = exists && fs.statSync(src);
-	var isDirectory = exists && stats.isDirectory();
-	if (isDirectory) {
-		fs.mkdirSync(dest);
-		fs.readdirSync(src).forEach(function (childItemName) {
-			copyRecursiveSync(fs, path, path.join(src, childItemName), path.join(dest, childItemName));
-		});
-	}
-	else {
-		fs.copyFileSync(src, dest);
-	}
-};
