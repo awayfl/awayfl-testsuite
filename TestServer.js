@@ -10,14 +10,13 @@ const { PNG } = require('pngjs');
 const url = require('url');
 const { exec } = require('child_process');
 //const ba64 = require("ba64");
-const request = require('request');
 const { spawn } = require('child_process');
 const { chunksToLinesAsync, chomp } = require('@rauschma/stringio');
 const WebSocket = require('ws');
 const rimraf = require("rimraf");
 const pixelmatch = require('pixelmatch');
 
-let root_directory = process.env.INIT_CWD;//, args[0]);
+let root_directory = process.env.INIT_CWD || process.cwd();//, args[0]);
 //console.log("root_directory", root_directory);
 
 let TestConfig = require('./TestServerConfig');
