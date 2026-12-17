@@ -1,4 +1,3 @@
-
 const fs = require('fs');
 const path = require('path');
 const PNG = require('pngjs').PNG;
@@ -6,10 +5,6 @@ const pixelmatch = require('pixelmatch');
 
 //todo: this will not work when using testsuite in another project:
 const TestConfig = require('../TestServerConfig');
-
-var port = 1111;
-var onlogMessageDelegate = null;
-
 
 function loadTestResults(testData) {
 
@@ -21,33 +16,14 @@ function loadTestResults(testData) {
 	let rawdata = fs.readFileSync(targetPath);
 	testData.testData = JSON.parse(rawdata);
 }
-function onTestFinish(page, done, testData) {
-
-	loadTestResults(testData);
-
-	expect(testData.testData.result == "success").toBeTruthy();
-
-	done();
-}
-async function onLogMessage(message, page, done, testData) {
-	//console.log(`${message.type().toUpperCase()} ${message.text()}`)
-
-	// todo: use other message.type like warn and err 
-
-	//console.log(message.text());
-	if (message.type().toUpperCase() == "LOG") {
-		//console.log(message.text());
-		// if browser outputs "AWAYFLTEST END", the test is done
-		if (message.text() == "AWAYFLTEST END" ||
-			message.text() == "%cAVM1 trace: %c AWAYFLTEST END  color: #054996 background: #eee; color: #054996") {
-			page.removeListener('console', onlogMessageDelegate);
-			onTestFinish(page, done, testData);
-		}
-		else {
-			//	for now, browser saves flash-traces on server
-			//	if we would want to capture all browser-logs or error logs, this would be the place
-		}
+function isEndMessage(message) {
+	if (message.type().toUpperCase() != "LOG") {
+		return false;
 	}
+	const text = message.text();
+	// if browser outputs "AWAYFLTEST END", the test is done
+	return text == "AWAYFLTEST END" ||
+		text == "%cAVM1 trace: %c AWAYFLTEST END  color: #054996 background: #eee; color: #054996";
 }
 let runTestsOnFolder = function (parentPath, folderName) {
 
@@ -71,14 +47,30 @@ let runTestsOnFolder = function (parentPath, folderName) {
 		testData.recordedData = JSON.parse(rawdata);
 		//console.log("testData", testData);
 		describe(path.join(parentPath, folderName), () => {
-			test("run swf and compare output", async done => {
+			test("run swf and compare output", async () => {
 				expect(testData.recordedData.url != null).toBeTruthy();
 				expect(testData.recordedData.swf != null).toBeTruthy();
 				expect(testData.recordedData.test != null).toBeTruthy();
 				let url=`http://localhost:${TestConfig.jestPath}${testData.recordedData.url}.html?swf=${testData.recordedData.swf}&test=${testData.recordedData.test}&port=${TestConfig.port}`;
-				await page.goto(url);
-				onlogMessageDelegate = (message) => onLogMessage(message, page, done, testData)
-				await page.on('console', onlogMessageDelegate);
+				// listen before loading, so fast tests can not finish unseen
+				let onMessage;
+				const finished = new Promise((done) => {
+					onMessage = (message) => {
+						if (isEndMessage(message)) {
+							done();
+						}
+					};
+					page.on('console', onMessage);
+				});
+				try {
+					await page.goto(url);
+					await finished;
+				} finally {
+					page.off('console', onMessage);
+				}
+
+				loadTestResults(testData);
+				expect(testData.testData).toMatchObject({ result: "success" });
 			});
 
 		});
@@ -97,5 +89,3 @@ let runTestsOnFolder = function (parentPath, folderName) {
 }
 
 module.exports = runTestsOnFolder;
-
-
