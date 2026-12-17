@@ -24,6 +24,9 @@ call yarn link @awayjs/materials
 ECHO [32m link "@awayjs/scene" module[0m
 call yarn link @awayjs/scene
 
+ECHO [32m link "@awayjs/arcade" module[0m
+call yarn link @awayjs/arcade
+
 ECHO [32m link "@awayfl/swf-loader" module[0m
 call yarn link @awayfl/swf-loader
 

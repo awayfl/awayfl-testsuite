@@ -6,9 +6,9 @@ const HTMLWebPackPlugin = require('html-webpack-plugin');
 const Terser = require('terser-webpack-plugin')
 const rimraf = require("rimraf");
 const tsloader = require.resolve('ts-loader');
-const merge = require("webpack-merge");
+const merge = require("webpack-merge").merge;
 module.exports = {
-
+	mode: "development",// wp4
     entry: {
         "index": path.join(__dirname, "src", "TestSuite.tsx")
     },
@@ -18,9 +18,11 @@ module.exports = {
         filename: 'js/TestSuite.js',
         publicPath: '/'
     },
-    plugins: [new CopyWebPackPlugin([
-		{ from: "template/TestSuite.html", to: "TestSuite.html" },
-	])
+    plugins: [new CopyWebPackPlugin({
+        patterns: [
+		    { from: "template/TestSuite.html", to: "TestSuite.html" },
+        ],
+    })
         
    /* new CircularDependencyPlugin({
         // exclude detection of files based on a RegExp
@@ -42,8 +44,6 @@ module.exports = {
     },
     module: {
         rules: [
-            { test: /\.scss$/,   loaders: ["style", "css", "sass"] },
-            { test: /\.css$/,    loaders: ["style-loader","css-loader"] },
             // all files with a `.ts` or `.tsx` extension will be handled by `awesome-typescript-loader`
             { test: /\.ts(x?)$/, loader: tsloader},
 
@@ -52,6 +52,16 @@ module.exports = {
         ]
     },
     devServer: {
-      historyApiFallback: true,
+        static: {
+            publicPath: "/",
+        },
+        open: false,
+        hot: false,
+        watchFiles: ['src/**/*.*'],
+        client: {
+            progress: true,
+        },
+        allowedHosts: "all",
+        port: 80,
     },
 };

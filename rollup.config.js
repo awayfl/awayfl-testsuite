@@ -1,32 +1,26 @@
 import typescript from 'rollup-plugin-typescript2'
-import nodeResolve from 'rollup-plugin-node-resolve';
-import commonjs from 'rollup-plugin-commonjs';
+import nodeResolve from '@rollup/plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
 import { terser } from 'rollup-plugin-terser';
-import gzipPlugin from 'rollup-plugin-gzip';
+import gzip from 'rollup-plugin-gzip';
 
 export default {
 	input: './src/Main.ts',
 	output: {
-		sourcemap: true,
+		sourcemap: false,
 		format: 'iife',
 		name: 'Main',
 		file: './bin/js/Main.js'
 	},
 	plugins: [
-		typescript({
-			rollupCommonJSResolveHack:true,
-		}),
-		nodeResolve({
-			jsnext: true,
-			main: true,
-			module: true
-		}),
-		commonjs({
-			include: /node_modules/,
-			namedExports: {
-				'../../@awayfl/avm1/node_modules/random-seed/index.js': [ 'create' ]
-			},
-		}),
+		typescript(),
+		nodeResolve({browser: true}),
+		{
+            transform(code, id) {
+                return code.replace(/\/\*\* @class \*\//g, "\/*@__PURE__*\/");
+            }
+        },
+		commonjs(),
 		terser({
 			// mangle: {
 			// 	properties: {
@@ -34,6 +28,6 @@ export default {
 			// 	}
 			// }
 		}),
-		gzipPlugin()
+		gzip()
 	]
 };
