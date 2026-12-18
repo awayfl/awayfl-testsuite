@@ -8,7 +8,7 @@ does not write `trace()` output to `flashlog.txt`).
 The debugger and log locations are resolved in this order:
 
 1. environment variables `FP_DEBUGGER_PATH` and `FP_LOGS_PATH`
-2. `pathToFPDebugger` / `pathToFPLogs` in `TestServerConfig.json` (empty by default)
+2. `pathToFPDebugger` / `pathToFPLogs` in `TestServerConfig.json`, which are committed as `""` so the platform defaults apply
 3. platform defaults:
 
 | platform | debugger | flashlog.txt |

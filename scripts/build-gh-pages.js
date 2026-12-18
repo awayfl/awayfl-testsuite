@@ -146,6 +146,21 @@ function addCount(c, status) {
 }
 function isoDate(d) {
 	if (!d) return undefined;
+	const str = String(d).trim();
+	const dottedMatch = /^(\d{1,2})\.(\d{1,2})\.(\d{4}),?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(str);
+	const m = dottedMatch || /^(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i.exec(str);
+	if (m) {
+		const a = +m[1], b = +m[2];
+		let day, month;
+		if (dottedMatch) { day = a; month = b; }
+		else if (m[7]) { month = a; day = b; } // US format with AM/PM
+		else if (b > 12) { month = a; day = b; }
+		else { day = a; month = b; } // DD/MM/YYYY
+		let h = +m[4];
+		if (m[7]) h = (h % 12) + (m[7].toUpperCase() == 'PM' ? 12 : 0);
+		const t = new Date(+m[3], month - 1, day, h, +m[5], +(m[6] || 0));
+		if (!isNaN(t.getTime())) return t.toISOString();
+	}
 	const t = Date.parse(d);
 	return isNaN(t) ? d : new Date(t).toISOString();
 }

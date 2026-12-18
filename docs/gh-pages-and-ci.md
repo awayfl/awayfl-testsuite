@@ -55,7 +55,7 @@ Malformed nested `settings.settings` (old HelloWorld recordings) is unwrapped. A
 
 ## CI workflow
 
-``.github/workflows/run-tests.yml` (template at `docs/workflows/run-tests.yml`)` runs on push to `master`, on `workflow_dispatch`, and on
+`.github/workflows/run-tests.yml` (template at `docs/workflows/run-tests.yml`) runs on push to `master`, on `workflow_dispatch`, and on
 `repository_dispatch` with type `module-updated`. It installs dependencies, updates
 `@awayjs/*` / `@awayfl/*` to the latest versions on `module-updated`, builds `bin/`, removes stale
 output, runs the headless tests, builds `ui/` if present
