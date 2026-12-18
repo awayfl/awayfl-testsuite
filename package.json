@@ -39,7 +39,9 @@
 		"postversion": "npm run addVersion && git push",
 		"testServer": "node ./TestServer.js",
 		"pretest": "webpack --config webpack.config.js",
-		"test": "jest"
+		"test": "jest",
+		"test:clean": "node ./scripts/build-gh-pages.js --clean",
+		"build:pages": "node ./scripts/build-gh-pages.js"
 	},
 	"keywords": [
 		"AwayJS",
