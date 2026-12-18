@@ -23,3 +23,9 @@ npm-debug.log
 # Misc
 deploy_key
 deploy_key.pub
+
+# React UI build artifacts & local sample data
+ui/node_modules/
+ui/dist-status/
+ui/dist-author/
+ui/public/data/
