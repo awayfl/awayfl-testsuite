@@ -10,14 +10,13 @@ const { PNG } = require('pngjs');
 const url = require('url');
 const { exec } = require('child_process');
 //const ba64 = require("ba64");
-const request = require('request');
 const { spawn } = require('child_process');
 const { chunksToLinesAsync, chomp } = require('@rauschma/stringio');
 const WebSocket = require('ws');
 const rimraf = require("rimraf");
 const pixelmatch = require('pixelmatch');
 
-let root_directory = process.env.INIT_CWD;//, args[0]);
+let root_directory = process.env.INIT_CWD || process.cwd();//, args[0]);
 //console.log("root_directory", root_directory);
 
 let TestConfig = require('./TestServerConfig');
@@ -44,7 +43,32 @@ function getTestConfig(){
 }
 
 
-let fp_player_path = TestConfig.pathToFPDebugger;
+// Flash Player debug projector and flashlog.txt paths.
+// Order: FP_DEBUGGER_PATH / FP_LOGS_PATH env vars, then TestServerConfig.json, then platform defaults.
+function defaultFPDebuggerPath() {
+	if (process.platform == "win32")
+		return "test_helpers/flashplayer_32_sa_debug.exe";
+	if (process.platform == "darwin")
+		return "/Applications/Flash Player Debugger.app/Contents/MacOS/Flash Player Debugger";
+	return "test_helpers/flashplayer_debugger";
+}
+function defaultFPLogsPath() {
+	const home = require('os').homedir();
+	if (process.platform == "win32")
+		return path.join(process.env.APPDATA || path.join(home, "AppData", "Roaming"), "Macromedia", "Flash Player", "Logs", "flashlog.txt");
+	if (process.platform == "darwin")
+		return path.join(home, "Library", "Preferences", "Macromedia", "Flash Player", "Logs", "flashlog.txt");
+	return path.join(home, ".macromedia", "Flash_Player", "Logs", "flashlog.txt");
+}
+function resolveFPPath(p) {
+	return path.isAbsolute(p) ? p : path.join(root_directory, p);
+}
+function getFPDebuggerPath() {
+	return resolveFPPath(process.env.FP_DEBUGGER_PATH || TestConfig.pathToFPDebugger || defaultFPDebuggerPath());
+}
+function getFPLogsPath() {
+	return resolveFPPath(process.env.FP_LOGS_PATH || TestConfig.pathToFPLogs || defaultFPLogsPath());
+}
 let flashrecorder_swf_path = path.join(root_directory, TestConfig.pathToFlashRecorderSWF);
 
 
@@ -383,6 +407,11 @@ const app = express();
 app.use(express.urlencoded({ extended: false }));
 
 app.use(cors());
+app.use(express.json({ limit: '50mb' }));
+
+// local authoring UI build, when present
+const authorDir = path.join(root_directory, "ui", "dist-author");
+app.use("/author", express.static(authorDir));
 
 app.use(express.static('./'))
 
@@ -418,9 +447,18 @@ app.get("/deleteTest", function (req, res) {
 app.get("/FlashRecorder", function (req, res) {
 	// record data from FP player
 
+	getTestConfig();
+	let fp_player_path = getFPDebuggerPath();
+	let fp_logs_path = getFPLogsPath();
+	if (!fs.existsSync(fp_player_path)) {
+		console.log("### Flash Player debugger not found:", fp_player_path, "(set FP_DEBUGGER_PATH)");
+		res.status(500).end("Flash Player debugger not found: " + fp_player_path);
+		return;
+	}
+
 	// first, try to delete the flash-logs file
 	try {
-		fs.unlinkSync(TestConfig.pathToFPLogs);
+		fs.unlinkSync(fp_logs_path);
 	}
 	catch (e) {
 		console.log("COULD NOT DELETE FLASHLOG.txt")
@@ -447,13 +485,14 @@ app.get("/FlashRecorder", function (req, res) {
 	async function main() {
 		const childProcess = spawn(fp_player_path, [swfPath],
 			{ stdio: ['ignore', 'pipe', process.stderr] });
+		childProcess.on('error', (e) => console.log("COULD NOT START FLASH PLAYER", e.message));
 
 		await echoReadable(childProcess.stdout);
 
 		// get the output from the FP-Player from the Flash-logs
 		try {
 			//console.log("log", TestConfig.pathToFPLogs)
-			let log = fs.readFileSync(TestConfig.pathToFPLogs, "utf-8");
+			let log = fs.readFileSync(fp_logs_path, "utf-8");
 			//console.log("log", log.toString())
 			let logSplit = log.split(/\r\n|\n|\r/);
 			let lastFrameIdx = 0;
@@ -546,8 +585,91 @@ app.get("/getSettings", function (req, res) {
 	return;
 });
 app.get("/", function (req, res) {
+	if (fs.existsSync(path.join(authorDir, "index.html"))) {
+		res.redirect("/author/");
+		return;
+	}
 	res.status(301).redirect(`http://localhost:${TestConfig.port}/${TestConfig.pathToTestSuite}testsuite/TestSuite.html`);
 })
+
+// a single path segment: no separators, no "..", no leading dot
+function isSafeSegment(seg) {
+	return typeof seg == "string" && /^[A-Za-z0-9_][A-Za-z0-9_.\- ]*$/.test(seg) && seg.indexOf("..") == -1;
+}
+function isValidTags(tags) {
+	return Array.isArray(tags) && tags.every((t) => typeof t == "string" && /^[a-z0-9][a-z0-9_\-]*$/.test(t));
+}
+function fail(res, status, error) {
+	res.status(status).json({ ok: false, error: error });
+}
+
+app.post("/saveSettings", function (req, res) {
+	const body = req.body || {};
+	const swf = typeof body.swf == "string" ? body.swf.replace(/\\/g, "/") : "";
+	const parts = swf.split("/");
+	if (parts.length < 2 || !parts.every(isSafeSegment)) {
+		fail(res, 400, "invalid swf path");
+		return;
+	}
+	if (!body.settings || typeof body.settings != "object" || Array.isArray(body.settings)) {
+		fail(res, 400, "settings must be an object");
+		return;
+	}
+	if (body.settings.tags !== undefined && !isValidTags(body.settings.tags)) {
+		fail(res, 400, "settings.tags must be an array of lowercase slug strings");
+		return;
+	}
+	try {
+		const dir = path.join(testsDirectory, ...parts);
+		fs.mkdirSync(dir, { recursive: true });
+		fs.writeFileSync(path.join(dir, "settings.json"), JSON.stringify(body.settings, null, "\t"));
+		res.json({ ok: true, swf: parts.join("/"), settings: body.settings });
+	}
+	catch (e) {
+		fail(res, 500, "could not write settings: " + e.message);
+	}
+});
+
+app.post("/addSwf", function (req, res) {
+	const body = req.body || {};
+	const category = body.category;
+	let name = typeof body.name == "string" ? body.name.replace(/\.swf$/i, "") : body.name;
+	if (!isSafeSegment(category) || !isSafeSegment(name)) {
+		fail(res, 400, "invalid category or name");
+		return;
+	}
+	if (typeof body.dataBase64 != "string" || !body.dataBase64.length) {
+		fail(res, 400, "dataBase64 is required");
+		return;
+	}
+	if (body.tags !== undefined && !isValidTags(body.tags)) {
+		fail(res, 400, "tags must be an array of lowercase slug strings");
+		return;
+	}
+	const data = Buffer.from(body.dataBase64, "base64");
+	const sig = data.slice(0, 3).toString("latin1");
+	if (data.length < 8 || !["FWS", "CWS", "ZWS"].includes(sig)) {
+		fail(res, 400, "dataBase64 is not a SWF file");
+		return;
+	}
+	try {
+		const dir = path.join(swfDirectory, category);
+		fs.mkdirSync(dir, { recursive: true });
+		fs.writeFileSync(path.join(dir, name + ".swf"), data);
+		if (body.tags !== undefined) {
+			const testDir = path.join(testsDirectory, category, name);
+			fs.mkdirSync(testDir, { recursive: true });
+			const settingsPath = path.join(testDir, "settings.json");
+			const settings = fs.existsSync(settingsPath) ? JSON.parse(fs.readFileSync(settingsPath, "utf-8")) : {};
+			settings.tags = body.tags;
+			fs.writeFileSync(settingsPath, JSON.stringify(settings, null, "\t"));
+		}
+		res.json({ ok: true, swf: category + "/" + name, path: path.posix.join(srcDirectoryRoot, category, name + ".swf") });
+	}
+	catch (e) {
+		fail(res, 500, "could not write swf: " + e.message);
+	}
+});
 app.post('/uploadImage', function (req, res) {
 	console.log("uploadImage");
 	var form = new formidable.IncomingForm();
@@ -667,7 +789,7 @@ app.post('/uploadFromFlash', function (req, res) {
 		data = Buffer.concat([data, chunk])
 	});
 	req.on('end', () => {
-		var testDataPath = path.join(testDirectory, req.query.filePath);
+		var testDataPath = path.join(testsDirectory, req.query.filePath);
 		fs.writeFileSync(testDataPath, data);
 		res.writeHead(200, "OK", { 'Content-Type': 'application/json' });
 		res.end();
@@ -681,7 +803,7 @@ app.post("/saveTestData", function (req, res) {
 	});
 	req.on('end', () => {
 		body = JSON.parse(body);
-		var testDataPath = path.join(testDirectory, "testData.json");
+		var testDataPath = path.join(testsDirectory, "testData.json");
 		try {
 			if (fs.existsSync(testDataPath)) {
 				let rawdata = fs.readFileSync(testDataPath);

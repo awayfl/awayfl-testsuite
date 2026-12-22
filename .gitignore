@@ -23,3 +23,9 @@ npm-debug.log
 # Misc
 deploy_key
 deploy_key.pub
+# static gh-pages bundle
+dist-pages/
+ui/node_modules/
+ui/dist-status/
+ui/dist-author/
+jest-results.json

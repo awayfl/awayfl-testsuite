@@ -1,0 +1,6 @@
+{
+	"onlyTraces": true,
+	"snapShotFrames": 0,
+	"stopRecAfterFrame": 10,
+	"tags": ["text_fields", "text"]
+}

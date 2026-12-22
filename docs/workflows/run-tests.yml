@@ -1,0 +1,61 @@
+name: Run tests and publish status
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [module-updated]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Update AwayJS / AwayFL modules
+        if: github.event_name == 'repository_dispatch'
+        run: yarn upgrade '@awayjs/*' '@awayfl/*' --latest
+
+      - name: Show module versions
+        run: yarn list --pattern '@awayjs|@awayfl' --depth=0 || true
+
+      - name: Build player
+        run: yarn build:dev
+
+      - name: Remove stale test output
+        run: yarn test:clean
+
+      - name: Run tests (headless)
+        id: tests
+        continue-on-error: true
+        run: yarn test --json --outputFile=jest-results.json
+
+      - name: Build status UI
+        run: |
+          if [ -f ui/package.json ]; then (cd ui && npm ci && npm run build:status); fi
+
+      - name: Build gh-pages bundle
+        run: node scripts/build-gh-pages.js --jest-results jest-results.json
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist-pages
+          publish_branch: gh-pages
+
+      - name: Fail if tests failed
+        if: steps.tests.outcome == 'failure'
+        run: exit 1

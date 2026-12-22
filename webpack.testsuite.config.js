@@ -62,6 +62,6 @@ module.exports = {
             progress: true,
         },
         allowedHosts: "all",
-        port: 80,
+        port: 8082,
     },
 };
