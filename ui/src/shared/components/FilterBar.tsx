@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search, X, FolderTree, List, ChevronsUpDown, Tag } from 'lucide-react';
+import { Search, X, Tag } from 'lucide-react';
 import { CategoryEntry, FilterState, TagEntry, formatCategoryLabel } from '../types';
 
 interface FilterBarProps {
@@ -9,8 +9,6 @@ interface FilterBarProps {
   matchedTests: number;
   totalTests: number;
   onChange: (next: FilterState) => void;
-  onExpandAll?: () => void;
-  onCollapseAll?: () => void;
 }
 
 export const FilterBar: React.FC<FilterBarProps> = ({
@@ -20,8 +18,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   matchedTests,
   totalTests,
   onChange,
-  onExpandAll,
-  onCollapseAll,
 }) => {
   const [searchDraft, setSearchDraft] = useState(filters.q);
   const [showAllTags, setShowAllTags] = useState(false);
@@ -52,7 +48,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
     filters.status !== 'all' ||
     Boolean(filters.category) ||
     filters.asVersion !== 'all' ||
-    filters.recordedWith !== 'all' ||
     filters.tags.length > 0;
 
   const visibleTags = showAllTags ? tags : tags.slice(0, 8);
@@ -111,19 +106,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           <option value="3">AS3</option>
         </select>
 
-        <select
-          className="filter-select"
-          style={{ maxWidth: 112 }}
-          value={filters.recordedWith}
-          onChange={(e) =>
-            onChange({ ...filters, recordedWith: e.target.value as FilterState['recordedWith'] })
-          }
-          aria-label="Filter by recorder"
-        >
-          <option value="all">All Recorders</option>
-          <option value="awayfl">AwayFL</option>
-          <option value="flashplayer">Flash Player</option>
-        </select>
       </div>
 
       {tags.length > 0 && (
@@ -221,7 +203,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   status: 'all',
                   category: '',
                   asVersion: 'all',
-                  recordedWith: 'all',
                   tags: [],
                 });
               }}
@@ -231,37 +212,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           )}
         </span>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          {filters.view === 'tree' && onExpandAll && onCollapseAll && (
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              style={{ padding: '2px 5px' }}
-              onClick={onExpandAll}
-              title="Expand all folders"
-            >
-              <ChevronsUpDown size={12} />
-            </button>
-          )}
-          <div className="segmented" role="group" aria-label="View mode">
-            <button
-              type="button"
-              className={filters.view === 'tree' ? 'active' : ''}
-              onClick={() => onChange({ ...filters, view: 'tree' })}
-              title="Tree view"
-            >
-              <FolderTree size={12} /> Tree
-            </button>
-            <button
-              type="button"
-              className={filters.view === 'flat' ? 'active' : ''}
-              onClick={() => onChange({ ...filters, view: 'flat' })}
-              title="Flat list view"
-            >
-              <List size={12} /> Flat
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );

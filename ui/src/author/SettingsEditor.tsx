@@ -94,9 +94,9 @@ export const SettingsEditor: React.FC<SettingsEditorProps> = ({
   return (
     <form className="card" onSubmit={handleSave}>
       <div className="card-header">
-        <span>SWF Recording Settings &amp; Tags</span>
+        <span>Properties &amp; Tags</span>
         <button type="submit" className="btn btn-primary btn-sm" disabled={saving}>
-          <Save size={13} /> {saving ? 'Saving…' : 'Save Settings'}
+          <Save size={13} /> {saving ? 'Saving…' : 'Save Properties'}
         </button>
       </div>
 

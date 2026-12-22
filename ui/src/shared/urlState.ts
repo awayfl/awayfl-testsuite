@@ -9,8 +9,7 @@ export interface UrlState {
 const VALID_STATUS = new Set(['all', 'passed', 'failed', 'error', 'untested']);
 const VALID_AS = new Set(['all', '2', '3']);
 const VALID_REC = new Set(['all', 'awayfl', 'flashplayer']);
-const VALID_VIEW = new Set(['tree', 'flat']);
-const VALID_TAB = new Set(['overview', 'traces', 'snapshots', 'settings']);
+const VALID_TAB = new Set(['overview', 'traces', 'snapshots', 'properties']);
 const VALID_TAG_MODE = new Set(['any', 'all']);
 
 export const DEFAULT_FILTERS: FilterState = {
@@ -21,7 +20,6 @@ export const DEFAULT_FILTERS: FilterState = {
   recordedWith: 'all',
   tags: [],
   tagMode: 'any',
-  view: 'tree',
 };
 
 export function readUrlState(): UrlState {
@@ -33,8 +31,9 @@ export function readUrlState(): UrlState {
   const rawStatus = params.get('status') || 'all';
   const rawAs = params.get('as') || 'all';
   const rawRec = params.get('recorder') || 'all';
-  const rawView = params.get('view') || 'tree';
-  const rawTab = params.get('tab') || 'overview';
+  const rawTabParam = params.get('tab') || 'overview';
+  // 'settings' is the old name of the Properties tab
+  const rawTab = rawTabParam === 'settings' ? 'properties' : rawTabParam;
   const rawTagMode = params.get('tagMode') || 'any';
   const rawTags = params.get('tags') || '';
 
@@ -50,7 +49,6 @@ export function readUrlState(): UrlState {
     recordedWith: (VALID_REC.has(rawRec) ? rawRec : 'all') as 'all' | 'awayfl' | 'flashplayer',
     tags,
     tagMode: (VALID_TAG_MODE.has(rawTagMode) ? rawTagMode : 'any') as 'any' | 'all',
-    view: (VALID_VIEW.has(rawView) ? rawView : 'tree') as 'tree' | 'flat',
   };
 
   let selection: Selection = null;
@@ -78,7 +76,6 @@ export function writeUrlState(state: UrlState): void {
     params.set('tags', state.filters.tags.join(','));
     if (state.filters.tagMode !== 'any') params.set('tagMode', state.filters.tagMode);
   }
-  if (state.filters.view !== 'tree') params.set('view', state.filters.view);
   if (state.selection?.kind === 'test') params.set('test', state.selection.id);
   if (state.selection?.kind === 'swf') params.set('swf', state.selection.id);
   if (state.tab !== 'overview') params.set('tab', state.tab);

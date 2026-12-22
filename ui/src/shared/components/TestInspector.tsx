@@ -13,7 +13,6 @@ import {
   SwfEntry,
   TestDetail,
   TestEntry,
-  formatCategoryLabel,
   formatDuration,
 } from '../types';
 import { StatusBadge } from './StatusBadge';
@@ -30,9 +29,10 @@ interface TestInspectorProps {
   tab: InspectorTab;
   onTabChange: (tab: InspectorTab) => void;
   onOpenPreview: (title: string, url: string) => void;
-  onSelectSwf: (swfId: string) => void;
   onSelectTag?: (tag: string) => void;
   extraActions?: React.ReactNode;
+  /** Authoring editor shown in the Properties tab instead of the read-only table. */
+  propertiesSection?: React.ReactNode;
 }
 
 export const TestInspector: React.FC<TestInspectorProps> = ({
@@ -44,9 +44,9 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
   tab,
   onTabChange,
   onOpenPreview,
-  onSelectSwf,
   onSelectTag,
   extraActions,
+  propertiesSection,
 }) => {
   const settings = detail?.settings ?? swf?.settings ?? {};
   const previewUrl = detail?.preview || entry.preview;
@@ -55,27 +55,9 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
     <div className="inspector-inner">
       <div className="inspector-header">
         <div className="inspector-title-group">
-          <div className="breadcrumb">
-            <span>{formatCategoryLabel(entry.category)}</span>
-            <span>/</span>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              style={{ padding: '1px 5px', color: 'var(--accent-hover)' }}
-              onClick={() => onSelectSwf(entry.swfId)}
-            >
-              {swf?.name ?? entry.swfId}
-            </button>
-            <span>/</span>
-            <span className="mono">{entry.name}</span>
-          </div>
+          <div className="breadcrumb mono" style={{ opacity: 0.7 }}>{entry.swfId}</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <h2>
-              {swf?.name ?? entry.swfId}{' '}
-              <span className="mono" style={{ fontWeight: 500, color: 'var(--text-secondary)', fontSize: 15 }}>
-                {entry.name}
-              </span>
-            </h2>
+            <h2>{swf?.name ?? entry.swfId}</h2>
             <StatusBadge status={entry.status} />
             {entry.asVersion && (
               <span className={`mini-badge as${entry.asVersion}`}>AS{entry.asVersion}</span>
@@ -151,10 +133,10 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
         </button>
         <button
           type="button"
-          className={`tab-btn ${tab === 'settings' ? 'active' : ''}`}
-          onClick={() => onTabChange('settings')}
+          className={`tab-btn ${tab === 'properties' ? 'active' : ''}`}
+          onClick={() => onTabChange('properties')}
         >
-          <Sliders size={14} /> Settings
+          <Sliders size={14} /> Properties
         </button>
       </div>
 
@@ -247,13 +229,13 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
             <SnapshotDiffViewer snapshots={detail.snapshots} />
           )}
 
-          {tab === 'settings' && (
+          {tab === 'properties' && (propertiesSection ?? (
             <div className="card">
-              <div className="card-header">Effective Test Recording Settings</div>
+              <div className="card-header">Properties</div>
               <table className="data-table">
                 <thead>
                   <tr>
-                    <th>Setting</th>
+                    <th>Property</th>
                     <th>Value</th>
                   </tr>
                 </thead>
@@ -261,7 +243,7 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
                   {Object.keys(settings).length === 0 ? (
                     <tr>
                       <td colSpan={2} style={{ color: 'var(--text-muted)' }}>
-                        No settings recorded.
+                        No properties recorded.
                       </td>
                     </tr>
                   ) : (
@@ -275,7 +257,7 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
                 </tbody>
               </table>
             </div>
-          )}
+          ))}
         </>
       )}
     </div>

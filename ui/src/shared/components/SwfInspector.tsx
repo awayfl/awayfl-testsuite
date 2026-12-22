@@ -1,17 +1,9 @@
 import React from 'react';
 import { Play, ExternalLink, FileCode2 } from 'lucide-react';
-import {
-  SwfEntry,
-  TestEntry,
-  formatBytes,
-  formatCategoryLabel,
-} from '../types';
-import { StatusBadge } from './StatusBadge';
+import { SwfEntry, formatBytes } from '../types';
 
 interface SwfInspectorProps {
   swf: SwfEntry;
-  tests: TestEntry[];
-  onSelectTest: (testId: string) => void;
   onOpenPreview: (title: string, url: string) => void;
   onSelectTag?: (tag: string) => void;
   extraActions?: React.ReactNode;
@@ -20,8 +12,6 @@ interface SwfInspectorProps {
 
 export const SwfInspector: React.FC<SwfInspectorProps> = ({
   swf,
-  tests,
-  onSelectTest,
   onOpenPreview,
   onSelectTag,
   extraActions,
@@ -31,10 +21,7 @@ export const SwfInspector: React.FC<SwfInspectorProps> = ({
     <div className="inspector-inner">
       <div className="inspector-header">
         <div className="inspector-title-group">
-          <div className="breadcrumb">
-            <span>{formatCategoryLabel(swf.category)}</span>
-            <span className="mono" style={{ opacity: 0.7 }}>({swf.category})</span>
-          </div>
+          <div className="breadcrumb mono" style={{ opacity: 0.7 }}>{swf.id}</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             <FileCode2 size={20} style={{ color: 'var(--accent)' }} />
             <h2>{swf.name}</h2>
@@ -122,54 +109,18 @@ export const SwfInspector: React.FC<SwfInspectorProps> = ({
       </div>
 
       <div className="card">
-        <div className="card-header">Recorded Tests ({tests.length})</div>
-        {tests.length === 0 ? (
-          <div className="card-body" style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 24 }}>
-            No recorded tests yet for this SWF.
-          </div>
-        ) : (
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Test</th>
-                <th>Status</th>
-                <th>Recorder</th>
-                <th>Frames</th>
-                <th>Message</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tests.map((t) => (
-                <tr
-                  key={t.id}
-                  onClick={() => onSelectTest(t.id)}
-                  style={{ cursor: 'pointer' }}
-                >
-                  <td className="mono" style={{ fontWeight: 600, color: 'var(--accent-hover)' }}>
-                    {t.name}
-                  </td>
-                  <td>
-                    <StatusBadge status={t.status} />
-                  </td>
-                  <td className="mono">{t.recordedWith}</td>
-                  <td className="mono">
-                    {t.frames.recorded} / {t.frames.tested ?? '—'}
-                  </td>
-                  <td style={{ color: 'var(--text-secondary)' }}>{t.message ?? '—'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
+        <div className="card-body" style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 24 }}>
+          No result yet: this test has no recording.
+        </div>
       </div>
 
       {settingsSection ?? (
         <div className="card">
-          <div className="card-header">Merged SWF Settings</div>
+          <div className="card-header">Properties</div>
           <table className="data-table">
             <thead>
               <tr>
-                <th>Setting</th>
+                <th>Property</th>
                 <th>Value</th>
               </tr>
             </thead>

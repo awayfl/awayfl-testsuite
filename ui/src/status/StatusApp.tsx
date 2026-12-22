@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   GitBranch,
   GitCommit,
@@ -19,7 +19,7 @@ import {
   formatDuration,
 } from '../shared/types';
 import { readUrlState, writeUrlState } from '../shared/urlState';
-import { filterTests } from '../shared/filterTests';
+import { buildTestRows, countRows, filterRows } from '../shared/testRows';
 import { SummaryBar } from '../shared/components/SummaryBar';
 import { FilterBar } from '../shared/components/FilterBar';
 import { VirtualTreeList } from '../shared/components/VirtualTreeList';
@@ -41,7 +41,6 @@ export const StatusApp: React.FC = () => {
   const [filters, setFilters] = useState<FilterState>(initialUrl.filters);
   const [selection, setSelection] = useState<Selection>(initialUrl.selection);
   const [tab, setTab] = useState<InspectorTab>(initialUrl.tab);
-  const [collapsedSet, setCollapsedSet] = useState<Set<string>>(() => new Set());
 
   const [detail, setDetail] = useState<TestDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
@@ -97,21 +96,20 @@ export const StatusApp: React.FC = () => {
     return map;
   }, [manifest]);
 
-  const testMap = useMemo(() => {
-    const map = new Map<string, Manifest['tests'][number]>();
-    if (manifest) {
-      for (const t of manifest.tests) map.set(t.id, t);
-    }
-    return map;
-  }, [manifest]);
+  const rows = useMemo(() => (manifest ? buildTestRows(manifest.swfs, manifest.tests) : []), [manifest]);
+  const rowCounts = useMemo(() => countRows(rows), [rows]);
+  const filteredRows = useMemo(() => filterRows(rows, filters, false), [rows, filters]);
 
-  const filteredTests = useMemo(() => {
-    if (!manifest) return [];
-    return filterTests(manifest.tests, swfMap, filters);
-  }, [manifest, swfMap, filters]);
-
-  const selectedTest = selection?.kind === 'test' ? testMap.get(selection.id) : undefined;
-  const selectedSwf = selection?.kind === 'swf' ? swfMap.get(selection.id) : undefined;
+  // one row per SWF; an old "#test=<swf>/<recording>" link selects that SWF's row
+  const selectedId =
+    selection?.kind === 'swf'
+      ? selection.id
+      : selection?.kind === 'test'
+        ? manifest?.tests.find((t) => t.id === selection.id)?.swfId
+        : undefined;
+  const selectedRow = selectedId ? rows.find((r) => r.swf.id === selectedId) : undefined;
+  const selectedSwf = selectedRow?.swf;
+  const selectedTest = selectedRow?.result ?? undefined;
 
   useEffect(() => {
     if (!selectedTest) {
@@ -139,26 +137,6 @@ export const StatusApp: React.FC = () => {
       active = false;
     };
   }, [selectedTest]);
-
-  const onToggleCollapse = useCallback((key: string) => {
-    setCollapsedSet((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
-  }, []);
-
-  const onExpandAll = useCallback(() => {
-    setCollapsedSet(new Set());
-  }, []);
-
-  const onCollapseAll = useCallback(() => {
-    if (!manifest) return;
-    const next = new Set<string>();
-    for (const c of manifest.categories) next.add(`cat:${c.path}`);
-    setCollapsedSet(next);
-  }, [manifest]);
 
   if (loadError) {
     return (
@@ -267,7 +245,7 @@ export const StatusApp: React.FC = () => {
       </div>
 
       <SummaryBar
-        counts={manifest.summary}
+        counts={rowCounts}
         swfCount={manifest.summary.swfs}
         activeStatus={filters.status}
         onSelectStatus={(status) => setFilters((prev) => ({ ...prev, status }))}
@@ -279,21 +257,11 @@ export const StatusApp: React.FC = () => {
             filters={filters}
             categories={manifest.categories}
             tags={manifest.tags ?? []}
-            matchedTests={filteredTests.length}
-            totalTests={manifest.tests.length}
+            matchedTests={filteredRows.length}
+            totalTests={rows.length}
             onChange={setFilters}
-            onExpandAll={onExpandAll}
-            onCollapseAll={onCollapseAll}
           />
-          <VirtualTreeList
-            swfs={manifest.swfs}
-            tests={filteredTests}
-            filters={filters}
-            selection={selection}
-            collapsedSet={collapsedSet}
-            onToggleCollapse={onToggleCollapse}
-            onSelect={setSelection}
-          />
+          <VirtualTreeList rows={filteredRows} selectedSwfId={selectedSwf?.id} onSelect={setSelection} />
         </aside>
 
         <main className="inspector-pane">
@@ -307,14 +275,11 @@ export const StatusApp: React.FC = () => {
               tab={tab}
               onTabChange={setTab}
               onOpenPreview={(title, url) => setPreview({ title, url })}
-              onSelectSwf={(swfId) => setSelection({ kind: 'swf', id: swfId })}
               onSelectTag={(tg) => setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))}
             />
           ) : selectedSwf ? (
             <SwfInspector
               swf={selectedSwf}
-              tests={manifest.tests.filter((t) => t.swfId === selectedSwf.id)}
-              onSelectTest={(id) => setSelection({ kind: 'test', id })}
               onOpenPreview={(title, url) => setPreview({ title, url })}
               onSelectTag={(tg) => setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))}
             />

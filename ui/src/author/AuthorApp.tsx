@@ -19,7 +19,7 @@ import {
   SwfEntry,
 } from '../shared/types';
 import { readUrlState, writeUrlState } from '../shared/urlState';
-import { filterTests } from '../shared/filterTests';
+import { buildTestRows, countRows, filterRows } from '../shared/testRows';
 import { SummaryBar } from '../shared/components/SummaryBar';
 import { FilterBar } from '../shared/components/FilterBar';
 import { VirtualTreeList } from '../shared/components/VirtualTreeList';
@@ -54,7 +54,6 @@ export const AuthorApp: React.FC = () => {
   const [filters, setFilters] = useState<FilterState>(initialUrl.filters);
   const [selection, setSelection] = useState<Selection>(initialUrl.selection);
   const [tab, setTab] = useState<InspectorTab>(initialUrl.tab);
-  const [collapsedSet, setCollapsedSet] = useState<Set<string>>(() => new Set());
   const [preview, setPreview] = useState<{ title: string; url: string } | null>(null);
   const [showAddSwf, setShowAddSwf] = useState(false);
 
@@ -114,36 +113,21 @@ export const AuthorApp: React.FC = () => {
     return map;
   }, [manifest]);
 
-  const testMap = useMemo(() => {
-    const map = new Map<string, NonNullable<typeof manifest>['tests'][number]>();
-    if (manifest) {
-      for (const t of manifest.tests) map.set(t.id, t);
-    }
-    return map;
-  }, [manifest]);
+  const rows = useMemo(() => (manifest ? buildTestRows(manifest.swfs, manifest.tests) : []), [manifest]);
+  const rowCounts = useMemo(() => countRows(rows), [rows]);
+  // authoring also lists SWFs that have no recording yet
+  const filteredRows = useMemo(() => filterRows(rows, filters, true), [rows, filters]);
 
-  const filteredTests = useMemo(() => {
-    if (!manifest) return [];
-    return filterTests(manifest.tests, swfMap, filters);
-  }, [manifest, swfMap, filters]);
-
-  const selectedTest = selection?.kind === 'test' ? testMap.get(selection.id) : undefined;
-  const selectedSwf = selection?.kind === 'swf' ? swfMap.get(selection.id) : undefined;
-
-  const onToggleCollapse = useCallback((key: string) => {
-    setCollapsedSet((prev) => {
-      const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
-  }, []);
-
-  const onExpandAll = useCallback(() => setCollapsedSet(new Set()), []);
-  const onCollapseAll = useCallback(() => {
-    if (!manifest) return;
-    setCollapsedSet(new Set(manifest.categories.map((c) => `cat:${c.path}`)));
-  }, [manifest]);
+  // one row per SWF; an old "#test=<swf>/<recording>" link selects that SWF's row
+  const selectedId =
+    selection?.kind === 'swf'
+      ? selection.id
+      : selection?.kind === 'test'
+        ? manifest?.tests.find((t) => t.id === selection.id)?.swfId
+        : undefined;
+  const selectedRow = selectedId ? rows.find((r) => r.swf.id === selectedId) : undefined;
+  const selectedSwf = selectedRow?.swf;
+  const selectedTest = selectedRow?.result ?? undefined;
 
   const openAwayRecord = (swfId: string, useWatch: boolean) => {
     if (!serverData) return;
@@ -291,7 +275,7 @@ export const AuthorApp: React.FC = () => {
       ) : (
         <>
           <SummaryBar
-            counts={manifest.summary}
+            counts={rowCounts}
             swfCount={manifest.summary.swfs}
             activeStatus={filters.status}
             onSelectStatus={(status) => setFilters((prev) => ({ ...prev, status }))}
@@ -303,22 +287,11 @@ export const AuthorApp: React.FC = () => {
                 filters={filters}
                 categories={manifest.categories}
                 tags={manifest.tags ?? []}
-                matchedTests={filteredTests.length}
-                totalTests={manifest.tests.length}
+                matchedTests={filteredRows.length}
+                totalTests={rows.length}
                 onChange={setFilters}
-                onExpandAll={onExpandAll}
-                onCollapseAll={onCollapseAll}
               />
-              <VirtualTreeList
-                swfs={manifest.swfs}
-                tests={filteredTests}
-                filters={filters}
-                selection={selection}
-                collapsedSet={collapsedSet}
-                onToggleCollapse={onToggleCollapse}
-                onSelect={setSelection}
-                showEmptySwfs
-              />
+              <VirtualTreeList rows={filteredRows} selectedSwfId={selectedSwf?.id} onSelect={setSelection} />
             </aside>
 
             <main className="inspector-pane">
@@ -332,15 +305,46 @@ export const AuthorApp: React.FC = () => {
                   tab={tab}
                   onTabChange={setTab}
                   onOpenPreview={(title, url) => setPreview({ title, url })}
-                  onSelectSwf={(swfId) => setSelection({ kind: 'swf', id: swfId })}
                   onSelectTag={(tg) =>
                     setFilters((prev) => ({
                       ...prev,
                       tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg],
                     }))
                   }
+                  propertiesSection={
+                    <SettingsEditor
+                      apiBase={apiBase}
+                      swfId={selectedTest.swfId}
+                      initialSettings={selectedSwf?.settings ?? {}}
+                      onSaved={refresh}
+                    />
+                  }
                   extraActions={
                     <>
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={() => handleRecordFP(selectedTest.swfId)}
+                        title="Launch Flash Player Debugger to record baseline"
+                      >
+                        <Video size={13} /> Record FP
+                      </button>
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={() => openAwayRecord(selectedTest.swfId, false)}
+                        title="Record baseline in built AwayFL player"
+                      >
+                        <Video size={13} /> Record Away
+                      </button>
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={() => openAwayRecord(selectedTest.swfId, true)}
+                        title="Record baseline in dev watch server"
+                      >
+                        <Eye size={13} /> Away Watch
+                      </button>
                       <button
                         type="button"
                         className="btn"
@@ -371,8 +375,6 @@ export const AuthorApp: React.FC = () => {
               ) : selectedSwf ? (
                 <SwfInspector
                   swf={selectedSwf}
-                  tests={manifest.tests.filter((t) => t.swfId === selectedSwf.id)}
-                  onSelectTest={(id) => setSelection({ kind: 'test', id })}
                   onOpenPreview={(title, url) => setPreview({ title, url })}
                   onSelectTag={(tg) =>
                     setFilters((prev) => ({

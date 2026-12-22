@@ -164,7 +164,6 @@ export interface FilterState {
   recordedWith: 'all' | 'awayfl' | 'flashplayer';
   tags: string[];
   tagMode: 'any' | 'all';
-  view: 'tree' | 'flat';
 }
 
 export type Selection =
@@ -172,7 +171,7 @@ export type Selection =
   | { kind: 'swf'; id: string }
   | null;
 
-export type InspectorTab = 'overview' | 'traces' | 'snapshots' | 'settings';
+export type InspectorTab = 'overview' | 'traces' | 'snapshots' | 'properties';
 
 export function emptyCounts(): Counts {
   return { total: 0, passed: 0, failed: 0, error: 0, untested: 0 };
