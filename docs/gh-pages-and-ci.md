@@ -58,8 +58,8 @@ Malformed nested `settings.settings` (old HelloWorld recordings) is unwrapped. A
 `.github/workflows/run-tests.yml` (template at `docs/workflows/run-tests.yml`) runs on push to `master`, on `workflow_dispatch`, and on
 `repository_dispatch` with type `module-updated`. It installs dependencies, updates
 `@awayjs/*` / `@awayfl/*` to the latest versions on `module-updated`, builds `bin/`, removes stale
-output, runs the headless tests, builds `ui/` if present
-(`cd ui && npm ci && npm run build:status`), builds `dist-pages/` and publishes it to `gh-pages`.
+output, runs the headless tests, builds the status UI
+(`yarn build:status`), builds `dist-pages/` and publishes it to `gh-pages`.
 The job fails at the end if tests failed, after publishing the status.
 
 Enable GitHub Pages for the repository from the `gh-pages` branch.

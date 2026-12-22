@@ -14,5 +14,6 @@
     "paths": {
       "react": [ "./node_modules/@types/react" ]
     }
-  }
+  },
+  "exclude": ["node_modules", "ui"]
 }

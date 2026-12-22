@@ -44,7 +44,7 @@ jobs:
 
       - name: Build status UI
         run: |
-          if [ -f ui/package.json ]; then (cd ui && npm ci && npm run build:status); fi
+          yarn build:status
 
       - name: Build gh-pages bundle
         run: node scripts/build-gh-pages.js --jest-results jest-results.json
