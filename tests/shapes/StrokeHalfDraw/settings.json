@@ -1,0 +1,11 @@
+{
+	"onlyTraces": false,
+	"snapShotFrames": 1,
+	"stopRecAfterFrame": 1,
+	"tags": [
+		"shapes",
+		"pixel_matching",
+		"bitmapdata_draw",
+		"lines"
+	]
+}

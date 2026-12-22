@@ -1,0 +1,11 @@
+{
+	"onlyTraces": false,
+	"snapShotFrames": 1,
+	"stopRecAfterFrame": 1,
+	"tags": [
+		"lines",
+		"pixel_matching",
+		"stage_rendering",
+		"hairlines"
+	]
+}
