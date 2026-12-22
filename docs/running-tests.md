@@ -22,18 +22,7 @@ as `tests/<category>/<name>/<id>/testData.json`. The server compares it with `re
 If port 1111 is already used, jest-puppeteer reuses that server (`usedPortAction: 'ignore'`).
 Make sure it serves this checkout, otherwise new SWFs are missing and tests time out.
 
-## Legacy UI
-
-```bash
-yarn build:dev
-yarn testServer
-```
-
-Open http://localhost:1111/ . It shows the test tree, lets you record and run tests, and shows
-recorded vs. tested traces. If a local authoring UI build exists in `ui/dist-author/`, `/` redirects
-to `/author/` instead.
-
-## New React UIs
+## React UIs
 
 The status UI (static, for GitHub Pages) and the authoring UI (talks to `TestServer.js`) live in `ui/`
 and are built from the root package:
@@ -49,9 +38,13 @@ yarn server:author      # Vite dev server for the authoring UI on port 5174
 yarn export:sample      # sample data/manifest.json in ui/public/data/ for the status dev server
 ```
 
-The new UIs use React 18, installed alongside the legacy UI's React 16 as the aliases `react18` and
-`react-dom18` (Vite maps `react` to them for `ui/` only). `typecheck:ui` runs TypeScript 5, installed
-as the alias `typescript5`, because the root TypeScript 4.9 cannot read `ui/tsconfig.json`.
+To use the authoring UI, run `yarn build:author`, then `yarn build:dev` and `yarn testServer`, and
+open http://localhost:1111/ . `/` redirects to `/author/`, which shows the test tree, lets you
+record and run tests, and shows recorded vs. tested traces. If the authoring UI has not been built,
+`/` returns "Authoring UI not built. Run `yarn build:author`."
+
+The UIs use React 18. `typecheck:ui` runs TypeScript 5, installed as the alias `typescript5`,
+because the root TypeScript 4.9 cannot read `ui/tsconfig.json`.
 
 ## Ports
 

@@ -13,8 +13,7 @@ and compares the result with the baseline.
 | `tests/<category>/<name>/settings.json` | recording settings and optional `tags` |
 | `tests/<category>/<name>/AwayFL_N/` or `FP_N/` | recorded baseline (`recordetData.json`, `recordetSnapshot_*.png`) and last result (`testData.json`) |
 | `bin/` | built test player (`bin/index.html?swf=<category>/<name>`) |
-| `testsuite/` | legacy recording / test UI |
-| `ui/` | new React status UI (`yarn build:status`) and authoring UI (`yarn build:author`) |
+| `ui/` | React status UI (`yarn build:status`) and authoring UI (`yarn build:author`) |
 | `scripts/build-gh-pages.js` | builds the static status bundle in `dist-pages/` |
 
 ## Quick start
@@ -23,7 +22,8 @@ and compares the result with the baseline.
 yarn install
 yarn build:dev          # builds bin/
 yarn test               # headless Jest + Puppeteer (starts TestServer on port 1111)
-yarn testServer         # TestServer + legacy UI at http://localhost:1111/
+yarn build:author       # build the authoring UI
+yarn testServer         # TestServer + authoring UI at http://localhost:1111/
 yarn test:clean         # delete testData.json / testSnapshot_*.png / screenshotDiff_*.png
 yarn build:pages        # static status bundle in dist-pages/
 ```

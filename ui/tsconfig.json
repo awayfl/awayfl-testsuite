@@ -16,14 +16,6 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "strict": true,
-    "baseUrl": ".",
-    "paths": {
-      "react": ["../node_modules/react18-types"],
-      "react/jsx-runtime": ["../node_modules/react18-types/jsx-runtime"],
-      "react/jsx-dev-runtime": ["../node_modules/react18-types/jsx-dev-runtime"],
-      "react-dom": ["../node_modules/react-dom18-types"],
-      "react-dom/client": ["../node_modules/react-dom18-types/client"]
-    },
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true

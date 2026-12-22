@@ -8,7 +8,7 @@ recordAway records the baseline in the AwayFL test player, no Flash Player neede
 2. Optional: create `tests/<category>/<name>/settings.json` (see below). Without it the defaults
    from `TestServerConfig.json` apply: `{"onlyTraces":true,"snapShotFrames":0,"stopRecAfterFrame":10}`.
 3. `yarn build:dev` (rebuild after adding or changing a SWF; `bin/assets` is a copy of `src/tests`).
-4. `yarn testServer`, then open the legacy UI at http://localhost:1111/ and press record (AwayFL)
+4. `yarn testServer`, then open the authoring UI at http://localhost:1111/ and press record (AwayFL)
    for the test. Or open
    `http://localhost:1111/bin/index.html?swf=<category>/<name>&port=1111` directly.
 5. Recording stops after `stopRecAfterFrame` frames and saves automatically. With

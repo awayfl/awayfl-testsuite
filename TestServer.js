@@ -409,7 +409,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 
-// local authoring UI build, when present
+// local authoring UI build
 const authorDir = path.join(root_directory, "ui", "dist-author");
 app.use("/author", express.static(authorDir));
 
@@ -589,7 +589,7 @@ app.get("/", function (req, res) {
 		res.redirect("/author/");
 		return;
 	}
-	res.status(301).redirect(`http://localhost:${TestConfig.port}/${TestConfig.pathToTestSuite}testsuite/TestSuite.html`);
+	res.status(404).type('text/plain').send("Authoring UI not built. Run `yarn build:author`.\n");
 })
 
 // a single path segment: no separators, no "..", no leading dot

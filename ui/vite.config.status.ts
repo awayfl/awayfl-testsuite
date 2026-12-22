@@ -10,12 +10,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@shared': path.resolve(__dirname, 'src/shared'),
-      // the new UI uses React 18, installed as react18 / react-dom18 next to the legacy UI's React 16
-      'react-dom/client': 'react-dom18/client',
-      'react-dom': 'react-dom18',
-      'react/jsx-dev-runtime': 'react18/jsx-dev-runtime',
-      'react/jsx-runtime': 'react18/jsx-runtime',
-      'react': 'react18',
     },
   },
   build: {

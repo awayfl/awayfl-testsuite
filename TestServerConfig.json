@@ -4,7 +4,6 @@
 	"jestPath":"1111/bin/",
 	"awayjsPath":"1111/bin/",
 	"awayjsWatchPath":"8081/",
-	"pathToTestSuite":"",
     "pathToFPLogs":"",
     "pathToFPDebugger":"",
 	"pathToFlashRecorderSWF": "src/flashrecorder/flashrecorder.swf",
