@@ -257,7 +257,7 @@ function exportRealData(outDir) {
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(path.join(outDir, 'tests'), { recursive: true });
 
-  const serverConfig = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'TestServerConfig.json'), 'utf8'));
+  const serverConfig = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'viewer.config.json'), 'utf8'));
   const defaultSettings = serverConfig.defaultSettings || {
     onlyTraces: true,
     snapShotFrames: 0,

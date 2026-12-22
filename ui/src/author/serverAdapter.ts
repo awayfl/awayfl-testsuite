@@ -18,7 +18,6 @@ import {
 
 export interface ServerConfig {
   port: string;
-  port_ws?: string;
   jestPath?: string;
   awayjsPath: string;
   awayjsWatchPath: string;
@@ -93,10 +92,11 @@ export function getDefaultApiBase(): string {
   const saved = localStorage.getItem('awayfl-author-api');
   if (saved) return saved.replace(/\/+$/, '');
 
-  if (window.location.port === '1111') {
+  // served by the viewer itself (port 80 shows no port in the URL)
+  if (!window.location.port || window.location.port === '80') {
     return window.location.origin;
   }
-  return 'http://localhost:1111';
+  return 'http://localhost';
 }
 
 function buildFrameDiffs(
@@ -179,7 +179,7 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
   };
 
   const testsRoot = (raw.config.testsDirectoryRoot || 'tests/').replace(/^\/+|\/+$/g, '');
-  const awayjsPath = raw.config.awayjsPath || `${raw.config.port || '1111'}/bin/`;
+  const awayjsPath = raw.config.awayjsPath || `${raw.config.port || '80'}/bin/`;
 
   const walk = (node: RawTreeNode, dirSegments: string[], treePath: string[]) => {
     if (node.dirs) {
@@ -444,7 +444,7 @@ export async function saveSettingsOnServer(
       ok: false,
       unsupported: true,
       error:
-        'This TestServer.js instance does not implement POST /saveSettings yet. Update TestServer.js to enable saving settings.',
+        'This viewer.js instance does not implement POST /saveSettings yet. Update viewer.js to enable saving settings.',
     };
   }
 
@@ -486,7 +486,7 @@ export async function addSwfOnServer(
       ok: false,
       unsupported: true,
       error:
-        'This TestServer.js instance does not implement POST /addSwf yet. Update TestServer.js to enable uploading SWFs.',
+        'This viewer.js instance does not implement POST /addSwf yet. Update viewer.js to enable uploading SWFs.',
     };
   }
 

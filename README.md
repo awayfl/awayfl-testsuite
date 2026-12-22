@@ -21,9 +21,9 @@ and compares the result with the baseline.
 ```bash
 yarn install
 yarn build:dev          # builds bin/
-yarn test               # headless Jest + Puppeteer (starts TestServer on port 1111)
+yarn test               # headless Jest + Puppeteer (starts the viewer on port 80)
 yarn build:author       # build the authoring UI
-yarn testServer         # TestServer + authoring UI at http://localhost:1111/
+yarn viewer             # viewer + authoring UI at http://localhost/
 yarn test:clean         # delete testData.json / testSnapshot_*.png / screenshotDiff_*.png
 yarn build:pages        # static status bundle in dist-pages/
 ```

@@ -12,21 +12,20 @@ const { exec } = require('child_process');
 //const ba64 = require("ba64");
 const { spawn } = require('child_process');
 const { chunksToLinesAsync, chomp } = require('@rauschma/stringio');
-const WebSocket = require('ws');
 const rimraf = require("rimraf");
 const pixelmatch = require('pixelmatch');
 
 let root_directory = process.env.INIT_CWD || process.cwd();//, args[0]);
 //console.log("root_directory", root_directory);
 
-let TestConfig = require('./TestServerConfig');
+let TestConfig = require('./viewer.config.json');
 
 function getTestConfig(){
-	TestConfig = require('./TestServerConfig');
+	TestConfig = require('./viewer.config.json');
 	try {
-		let TestConfig2 = require(path.join(root_directory, 'TestServerConfig'));
-		// TestConfig is TestServerConfig loaded from same directory as TestServer.js
-		// TestConfig2 is TestServerConfig loaded from project that called TestServer.js
+		let TestConfig2 = require(path.join(root_directory, 'viewer.config.json'));
+		// TestConfig is viewer.config.json loaded from same directory as viewer.js
+		// TestConfig2 is viewer.config.json loaded from project that called viewer.js
 		// if both are the same, we do not need to do anything,
 		// if they are different, we overwrite all props on TestConfig with values from TestConfig2
 		if (TestConfig === TestConfig2) {
@@ -44,7 +43,7 @@ function getTestConfig(){
 
 
 // Flash Player debug projector and flashlog.txt paths.
-// Order: FP_DEBUGGER_PATH / FP_LOGS_PATH env vars, then TestServerConfig.json, then platform defaults.
+// Order: FP_DEBUGGER_PATH / FP_LOGS_PATH env vars, then viewer.config.json, then platform defaults.
 function defaultFPDebuggerPath() {
 	if (process.platform == "win32")
 		return "test_helpers/flashplayer_32_sa_debug.exe";
@@ -254,7 +253,7 @@ function getTestsSettingsNoMerge(pathToTest) {
 	return {};
 }
 function getTestsSettings(pathToTest) {
-	const settings = require('./TestServerConfig').defaultSettings;
+	const settings = require('./viewer.config.json').defaultSettings;
 	const pathToTestSetting = path.join(pathToTest, "settings.json");
 	if (fs.existsSync(pathToTestSetting)) {
 		const testSettings = JSON.parse(fs.readFileSync(pathToTestSetting));
@@ -836,28 +835,3 @@ app.post("/saveTestData", function (req, res) {
 app.listen(TestConfig.port, function () {
 	console.log('Server running at http://127.0.0.1:' + TestConfig.port + '/');
 });
-
-
-let wss=new WebSocket.Server({ port: TestConfig.port_ws });
-wss.on('connection', function connection(ws, req) {	
-	ws.on('message', function incoming(message) {
-		console.log("recieved message from ws: ", message);
-	});
-	ws.on('close',function(){
-		console.log("disconnect a ws");
-	});
-	ws.on('error', function(er) {
-		console.log("Error in Websocket connection", er);
-	})
-});
-wss.on('error', function(er) {
-	console.log("Error in Websocket connection", er);
-});
-
-function broadCastMessageToAllWS(message){
-	wss.clients.forEach(function each(client) {
-		if (client.readyState === WebSocket.OPEN) {
-            ws.send(JSON.stringify(message));
-		}
-	}); 
-}

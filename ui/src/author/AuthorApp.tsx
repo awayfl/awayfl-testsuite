@@ -133,7 +133,7 @@ export const AuthorApp: React.FC = () => {
     if (!serverData) return;
     const base = useWatch ? serverData.config.awayjsWatchPath : serverData.config.awayjsPath;
     const player = serverData.swfPlayers.get(swfId) || 'index';
-    const port = serverData.config.port || '1111';
+    const port = serverData.config.port || '80';
     const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&testURL=${encodeURIComponent(player)}`;
     window.open(url, '_blank');
     showToast(`Opened ${useWatch ? 'Away Watch' : 'Record Away'} for ${swfId}. Refresh after recording completes.`);
@@ -143,7 +143,7 @@ export const AuthorApp: React.FC = () => {
     if (!serverData) return;
     const base = useWatch ? serverData.config.awayjsWatchPath : serverData.config.awayjsPath;
     const player = serverData.swfPlayers.get(swfId) || 'index';
-    const port = serverData.config.port || '1111';
+    const port = serverData.config.port || '80';
     const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&test=${encodeURIComponent(testName)}&testURL=${encodeURIComponent(player)}`;
     window.open(url, '_blank');
     showToast(`Running ${swfId}/${testName} in ${useWatch ? 'dev watch' : 'built'} player. Click Refresh when done.`);
@@ -152,7 +152,7 @@ export const AuthorApp: React.FC = () => {
   const handleRecordFP = async (swfId: string) => {
     if (!serverData) return;
     const player = serverData.swfPlayers.get(swfId) || 'index';
-    const port = serverData.config.port || '1111';
+    const port = serverData.config.port || '80';
     try {
       await triggerFlashRecorder(apiBase, swfId, port, player);
       showToast(`Launched Flash Player debugger for ${swfId}. Close FP when done, then click Refresh.`);
@@ -194,7 +194,7 @@ export const AuthorApp: React.FC = () => {
           <span
             className={`mini-badge ${connected ? 'passed' : 'failed'}`}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 7px' }}
-            title={`TestServer API: ${apiBase}`}
+            title={`Viewer API: ${apiBase}`}
           >
             {connected ? <Wifi size={11} /> : <WifiOff size={11} />}
             {connected ? apiBase.replace(/^https?:\/\//, '') : 'Disconnected'}
@@ -247,7 +247,7 @@ export const AuthorApp: React.FC = () => {
             <>
               <AlertTriangle size={30} style={{ color: 'var(--error)' }} />
               <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-primary)' }}>
-                Cannot connect to local TestServer.js
+                Cannot connect to local viewer.js
               </div>
               <div className="mono" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                 {loadError}

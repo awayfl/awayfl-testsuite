@@ -8,7 +8,7 @@ does not write `trace()` output to `flashlog.txt`).
 The debugger and log locations are resolved in this order:
 
 1. environment variables `FP_DEBUGGER_PATH` and `FP_LOGS_PATH`
-2. `pathToFPDebugger` / `pathToFPLogs` in `TestServerConfig.json`, which are committed as `""` so the platform defaults apply
+2. `pathToFPDebugger` / `pathToFPLogs` in `viewer.config.json`, which are committed as `""` so the platform defaults apply
 3. platform defaults:
 
 | platform | debugger | flashlog.txt |
@@ -27,8 +27,8 @@ containing `TraceOutputFileEnable=1` (`ErrorReportingEnable=1` is useful too):
 ## Steps
 
 1. Put the SWF at `src/tests/<category>/<name>.swf` and set its `settings.json`.
-2. `yarn testServer`, then press record (Flash Player) in the authoring UI, or call
-   `GET /FlashRecorder?swf=<category>/<name>&port=1111`.
+2. `yarn viewer`, then press record (Flash Player) in the authoring UI, or call
+   `GET /FlashRecorder?swf=<category>/<name>&port=80`.
 3. The debug projector opens the SWF. Close it when the SWF has finished.
 4. The server reads `flashlog.txt` and writes `tests/<category>/<name>/FP_N/recordetData.json`.
 

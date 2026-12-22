@@ -4,7 +4,7 @@ const PNG = require('pngjs').PNG;
 const pixelmatch = require('pixelmatch');
 
 //todo: this will not work when using testsuite in another project:
-const TestConfig = require('../TestServerConfig');
+const TestConfig = require('../viewer.config.json');
 
 function loadTestResults(testData) {
 

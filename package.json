@@ -40,7 +40,7 @@
 		"addVersion": "git add ./package.json && cross-var git commit -m \"$npm_package_name v$npm_package_version\"",
 		"version": "npm run yarnImport && npm run copyVersionToIndex && npm run build:prod",
 		"postversion": "npm run addVersion && git push",
-		"testServer": "node ./TestServer.js",
+		"viewer": "node ./viewer.js",
 		"pretest": "webpack --config webpack.config.js",
 		"test": "jest",
 		"test:clean": "node ./scripts/build-gh-pages.js --clean",
@@ -73,7 +73,6 @@
 		"@tanstack/react-virtual": "^3.10.8",
 		"@types/react": "^18.3.12",
 		"@types/react-dom": "^18.3.1",
-		"@types/ws": "^7.2.6",
 		"blueimp-canvas-to-blob": "^3.27.0",
 		"child_process": "^1.0.2",
 		"cors": "^2.8.5",
@@ -90,8 +89,7 @@
 		"react-dom": "^18.3.1",
 		"source-map-loader": "^1.0.0",
 		"tslib": "^2.3.0",
-		"url": "^0.11.0",
-		"ws": "^7.3.0"
+		"url": "^0.11.0"
 	},
 	"devDependencies": {
 		"@rollup/plugin-commonjs": "^18.0.0",
