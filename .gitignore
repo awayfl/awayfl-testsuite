@@ -25,10 +25,7 @@ deploy_key
 deploy_key.pub
 # static gh-pages bundle
 dist-pages/
-jest-results.json
-
-# React UI build artifacts & local sample data
 ui/node_modules/
 ui/dist-status/
 ui/dist-author/
-ui/public/data/
+jest-results.json
