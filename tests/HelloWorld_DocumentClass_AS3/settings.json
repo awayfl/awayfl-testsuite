@@ -2,5 +2,6 @@
 	"tags": [
 		"traces",
 		"document_class"
-	]
+	],
+	"baseline": "FP_0"
 }

@@ -28,7 +28,7 @@ containing `TraceOutputFileEnable=1` (`ErrorReportingEnable=1` is useful too):
 
 - Windows: `%USERPROFILE%\mm.cfg`
 - macOS: `~/Library/Preferences/Macromedia/Flash Player/mm.cfg` or `~/mm.cfg`
-- Linux: `~/.macromedia/Flash_Player/mm.cfg`
+- Linux: `~/mm.cfg`
 
 ## Steps
 
@@ -48,6 +48,7 @@ another location. The server keeps running.
 
 - `src/flashrecorder/Main.as` never reads the `settings` parameter, and `captureScreen()` is
   fully commented out, so Flash Player recordings contain no snapshots.
-- On the Linux box the standalone "Adobe Flash Player 32,0,0,465" (a debug build) started, but
-  wrote no `flashlog.txt` with any of the usual `mm.cfg` locations, so recordFP could not be
-  verified end to end there. Recording in AwayFL works.
+- On Linux the standalone "Adobe Flash Player 32,0,0,465" (`flashplayer`) is the release build and
+  never writes `flashlog.txt`. Use the debug projector (`flashplayerdebugger`).
+- For snapshot tests the recorder loads the shell by local file path, which the Linux projector
+  rejects ("Invalid SWF file name").

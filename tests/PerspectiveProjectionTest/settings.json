@@ -6,5 +6,6 @@
 		"geom",
 		"perspective",
 		"traces"
-	]
+	],
+	"baseline": "FP_0"
 }
