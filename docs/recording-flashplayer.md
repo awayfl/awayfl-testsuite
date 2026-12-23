@@ -33,7 +33,7 @@ containing `TraceOutputFileEnable=1` (`ErrorReportingEnable=1` is useful too):
 
 1. Put the SWF at `src/tests/<name>.swf` and set its `settings.json`.
 2. `yarn viewer`, then press record (Flash Player) in the authoring UI, or call
-   `GET /FlashRecorder?swf=<name>&port=80`.
+   `GET /FlashRecorder?swf=<name>&port=8080`.
 3. The debug projector opens the SWF. Close it when the SWF has finished.
 4. The server reads `flashlog.txt` and writes `tests/<name>/FP_0/recordetData.json (re-recording overwrites the existing FP_* folder)`.
 

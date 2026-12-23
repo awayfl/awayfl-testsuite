@@ -93,11 +93,11 @@ export function getDefaultApiBase(): string {
   const saved = localStorage.getItem('awayfl-author-api');
   if (saved) return saved.replace(/\/+$/, '');
 
-  // served by the viewer itself (port 80 shows no port in the URL)
-  if (!window.location.port || window.location.port === '80') {
+  // served by the viewer itself on its default port 8080
+  if (window.location.port === '8080') {
     return window.location.origin;
   }
-  return 'http://localhost';
+  return 'http://localhost:8080';
 }
 
 function buildFrameDiffs(
@@ -179,7 +179,7 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
   };
 
   const testsRoot = (raw.config.testsDirectoryRoot || 'tests/').replace(/^\/+|\/+$/g, '');
-  const awayjsPath = raw.config.awayjsPath || `${raw.config.port || '80'}/bin/`;
+  const awayjsPath = raw.config.awayjsPath || `${raw.config.port || '8080'}/bin/`;
 
   const walk = (node: RawTreeNode, dirSegments: string[], treePath: string[]) => {
     if (node.dirs) {

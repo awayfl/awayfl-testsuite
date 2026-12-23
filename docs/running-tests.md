@@ -9,8 +9,8 @@ yarn test
 ```
 
 `yarn test` first builds `bin/` (the `pretest` script), then Jest starts `viewer.js`
-(port 80) and opens each test's active baseline in headless Chrome. Each test loads
-`bin/index.html?swf=<name>&test=<baseline>&port=80`, replays the SWF and uploads its result
+(port 8080) and opens each test's active baseline in headless Chrome. Each test loads
+`bin/index.html?swf=<name>&test=<baseline>&port=8080`, replays the SWF and uploads its result
 as `tests/<name>/<baseline>/testData.json`. The server compares it with `recordetData.json`.
 
 - `HEADLESS=false yarn test` shows the browser.
@@ -19,7 +19,7 @@ as `tests/<name>/<baseline>/testData.json`. The server compares it with `recorde
   `scripts/build-gh-pages.js --jest-results jest-results.json` uses them to mark timeouts and crashes as `error`.
 - On Linux, Chrome runs with `--no-sandbox` and software WebGL (SwiftShader), see `jest-puppeteer.config.js`.
 
-If port 80 is already used, jest-puppeteer reuses that server (`usedPortAction: 'ignore'`).
+If port 8080 is already used, jest-puppeteer reuses that server (`usedPortAction: 'ignore'`).
 Make sure it serves this checkout, otherwise new SWFs are missing and tests time out.
 
 ## React UIs
@@ -39,7 +39,7 @@ yarn export:sample      # sample data/manifest.json in ui/public/data/ for the s
 ```
 
 To use the authoring UI, run `yarn build:author`, then `yarn build:dev` and `yarn viewer`, and
-open http://localhost/ . `/` redirects to `/author/`, which shows the test tree, lets you
+open http://localhost:8080/ . `/` redirects to `/author/`, which shows the test tree, lets you
 record and run tests, and shows recorded vs. tested traces. If the authoring UI has not been built,
 `/` returns "Authoring UI not built. Run `yarn build:author`."
 
@@ -48,7 +48,7 @@ because the root TypeScript 4.9 cannot read `ui/tsconfig.json`.
 
 ## Ports
 
-`viewer.config.json` sets `port` (80) and `jestPath` (`80/bin/`),
+`viewer.config.json` sets `port` (8080) and `jestPath` (`8080/bin/`),
 which tells the browser where the player is served.
 
 ## Current known failures

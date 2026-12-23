@@ -234,7 +234,7 @@ export const AuthorApp: React.FC = () => {
       if (!serverData) return '';
       const base = serverData.config.awayjsPath;
       const player = serverData.swfPlayers.get(swfId) || 'index';
-      const port = serverData.config.port || '80';
+      const port = serverData.config.port || '8080';
       const testPart = test ? `&test=${encodeURIComponent(test)}` : '';
       return `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}${testPart}&testURL=${encodeURIComponent(player)}`;
     },
@@ -317,7 +317,7 @@ export const AuthorApp: React.FC = () => {
     if (!serverData) return;
     const base = useDevServer ? serverData.config.awayjsWatchPath : serverData.config.awayjsPath;
     const player = serverData.swfPlayers.get(swfId) || 'index';
-    const port = serverData.config.port || '80';
+    const port = serverData.config.port || '8080';
     const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&testURL=${encodeURIComponent(player)}`;
     const win = window.open(url, '_blank');
     const label = useDevServer ? 'Record Dev Away' : 'Record Away';
@@ -333,7 +333,7 @@ export const AuthorApp: React.FC = () => {
     if (!serverData) return;
     const base = useDevServer ? serverData.config.awayjsWatchPath : serverData.config.awayjsPath;
     const player = serverData.swfPlayers.get(swfId) || 'index';
-    const port = serverData.config.port || '80';
+    const port = serverData.config.port || '8080';
     // always run against the active baseline
     const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&test=active&testURL=${encodeURIComponent(player)}`;
     const win = window.open(url, '_blank');
@@ -349,7 +349,7 @@ export const AuthorApp: React.FC = () => {
   const handleRecordFP = async (swfId: string) => {
     if (!serverData) return;
     const player = serverData.swfPlayers.get(swfId) || 'index';
-    const port = serverData.config.port || '80';
+    const port = serverData.config.port || '8080';
     try {
       await triggerFlashRecorder(apiBase, swfId, port, player);
       markPendingRecord(swfId);

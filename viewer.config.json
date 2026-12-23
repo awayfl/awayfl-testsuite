@@ -1,7 +1,7 @@
 {
-	"port":"80",
-	"jestPath":"80/bin/",
-	"awayjsPath":"80/bin/",
+	"port":"8080",
+	"jestPath":"8080/bin/",
+	"awayjsPath":"8080/bin/",
 	"awayjsWatchPath":"8081/",
     "pathToFPLogs":"",
     "pathToFPDebugger":"",
