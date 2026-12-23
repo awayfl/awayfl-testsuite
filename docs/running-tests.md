@@ -50,6 +50,8 @@ because the root TypeScript 4.9 cannot read `ui/tsconfig.json`.
 
 `viewer.config.json` sets `port` (8080) and `jestPath` (`8080/bin/`),
 which tells the browser where the player is served.
+The `PORT` environment variable overrides the port, for example `PORT=8161 node viewer.js`.
+`/all` then reports that port, and the authoring UI at `/author/` connects to it.
 
 ## Current known failures
 
