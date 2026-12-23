@@ -1,46 +1,30 @@
 const http = require('http');
 const express = require('express');
-const cors = require('cors')
+const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 const formidable = require('formidable');
-const rootPath = "tests";
-//const util = require('util')
 const { PNG } = require('pngjs');
-const url = require('url');
-const { exec } = require('child_process');
-//const ba64 = require("ba64");
-const { spawn } = require('child_process');
+const { spawn, execFile } = require('child_process');
 const { chunksToLinesAsync, chomp } = require('@rauschma/stringio');
-const rimraf = require("rimraf");
+const rimraf = require('rimraf');
 const pixelmatch = require('pixelmatch');
+const { getActiveBaseline, prepareRecordingFolder } = require('./test_helpers/baseline');
 
-let root_directory = process.env.INIT_CWD || process.cwd();//, args[0]);
-//console.log("root_directory", root_directory);
-
+let root_directory = process.env.INIT_CWD || process.cwd();
 let TestConfig = require('./viewer.config.json');
 
-function getTestConfig(){
+function getTestConfig() {
 	TestConfig = require('./viewer.config.json');
 	try {
 		let TestConfig2 = require(path.join(root_directory, 'viewer.config.json'));
-		// TestConfig is viewer.config.json loaded from same directory as viewer.js
-		// TestConfig2 is viewer.config.json loaded from project that called viewer.js
-		// if both are the same, we do not need to do anything,
-		// if they are different, we overwrite all props on TestConfig with values from TestConfig2
-		if (TestConfig === TestConfig2) {
-			//console.log("configs are the same");
-		}
-		else {
+		if (TestConfig !== TestConfig2) {
 			for (var key in TestConfig2) {
 				TestConfig[key] = TestConfig2[key];
 			}
 		}
-	
-	}
-	catch (e) { }
+	} catch (e) {}
 }
-
 
 // Flash Player debug projector and flashlog.txt paths.
 // Order: FP_DEBUGGER_PATH / FP_LOGS_PATH env vars, then viewer.config.json, then platform defaults.
@@ -70,72 +54,41 @@ function getFPLogsPath() {
 }
 let flashrecorder_swf_path = path.join(root_directory, TestConfig.pathToFlashRecorderSWF);
 
-
 const testsDirectoryRoot = TestConfig.testsDirectoryRoot;
 const testsDirectory = path.join(root_directory, testsDirectoryRoot);
 const srcDirectoryRoot = TestConfig.srcDirectoryRoot;
 const swfDirectory = path.join(root_directory, srcDirectoryRoot);
-
+const testSourcesDirectory = path.join(root_directory, "test_sources");
 
 function readSrcDirectory(dir, data) {
 	if (!fs.existsSync(dir)) {
 		fs.mkdirSync(dir, { recursive: true });
 	}
-	//console.log("readSrcDirectory", data);
 	let files = fs.readdirSync(dir);
 	for (let i = 0; i < files.length; i++) {
-		let filePath = path.join(dir, files[i])
+		let filePath = path.join(dir, files[i]);
 		if (fs.lstatSync(filePath).isDirectory()) {
 			readSrcDirectory(filePath, data);
-		}
-		else if (path.extname(filePath) == ".swf") {
-			//console.log("readSrcDirectory", data);
-			let swfPath = filePath.replace(".swf", "").replace(swfDirectory, "");
+		} else if (path.extname(filePath) == ".swf") {
+			let swfPath = path.relative(swfDirectory, filePath).replace(/\.swf$/i, "").replace(/\\/g, "/");
+			const testDir = path.join(testsDirectory, swfPath);
+			const settings = getTestsSettingsNoMerge(testDir);
 			data.swfs[swfPath] = {
 				name: swfPath,
 				swfPath: swfPath,
 				awayflPlayer: TestConfig.awayflEntryHtml,
 				tests: {},
-				settings: getTestsSettingsNoMerge(path.join(testsDirectory, swfPath))
+				activeBaseline: getActiveBaseline(testDir, settings),
+				settings: settings,
 			};
-			// check if a settings file exists, and read it in if it doesnt
-
 		}
 	}
 }
 
-/**
- * used when saving a new test. gets the next valid directory name with form "prefix + i" in dir
- * @param {*} dir 
- * @param {*} prefix 
- */
-function getNextTestName(dir, prefix) {
-	if (!fs.existsSync(dir)) {
-		fs.mkdirSync(dir, { recursive: true });
-		let newPath = path.join(dir, prefix + 0);
-		fs.mkdirSync(newPath, { recursive: true });
-		return 0;
-	}
-	let cnt = 0;
-	while (true) {
-		let newPath = path.join(dir, prefix + cnt);
-		if (fs.existsSync(newPath)) {
-			cnt++;
-		}
-		else {
-			fs.mkdirSync(newPath, { recursive: true });
-			return cnt;
-		}
-	}
-}
 function readTestDirectory2(dir, data, name) {
-	//	this is a directory containing data for swf
-	//	each test will be in its own directory
-	//	we can identify those directories by checking if a recordetData.json exists:
-
 	let files = fs.readdirSync(dir);
 	for (let i = 0; i < files.length; i++) {
-		let filePath = path.join(dir, files[i])
+		let filePath = path.join(dir, files[i]);
 		if (fs.lstatSync(filePath).isDirectory()) {
 			let filePathJson = path.join(filePath, "recordetData.json");
 			if (fs.existsSync(filePathJson)) {
@@ -145,30 +98,30 @@ function readTestDirectory2(dir, data, name) {
 				obj.swfPath = data.swfPath;
 				obj.test = files[i];
 				obj.awayflPlayer = data.awayflPlayer;
-				obj.recordetData = JSON.parse(fs.readFileSync(filePathJson));
+				obj.recordetData = JSON.parse(fs.readFileSync(filePathJson, "utf-8"));
 				filePathJson = path.join(filePath, "testData.json");
 				if (fs.existsSync(filePathJson)) {
-					obj.testData = JSON.parse(fs.readFileSync(filePathJson));
+					obj.testData = JSON.parse(fs.readFileSync(filePathJson, "utf-8"));
 				}
 			}
 		}
 	}
+	data.activeBaseline = getActiveBaseline(dir, data.settings);
 }
+
 function readTestDirectory(dir, data) {
 	if (!fs.existsSync(dir)) {
 		fs.mkdirSync(dir, { recursive: true });
 	}
 	let files = fs.readdirSync(dir);
 	for (let i = 0; i < files.length; i++) {
-		let filePath = path.join(dir, files[i])
+		if (files[i].startsWith(".") || files[i].startsWith("_")) continue;
+		let filePath = path.join(dir, files[i]);
 		if (fs.lstatSync(filePath).isDirectory()) {
-			let name = filePath.replace(testsDirectory, "");
-			//console.log("splitname", splitname);
-			//if(splitname.length==2){
+			let name = path.relative(testsDirectory, filePath).replace(/\\/g, "/");
 			if (data.swfs[name]) {
 				readTestDirectory2(filePath, data.swfs[name], name);
-			}
-			else {
+			} else {
 				readTestDirectory(filePath, data);
 			}
 		}
@@ -187,44 +140,35 @@ function getAllTestsData() {
 		},
 		config: Object.assign({}, TestConfig),
 		defaultSettings: TestConfig.defaultSettings
-
 	};
-	//	create a entry for every swf found 
+
 	if (TestConfig.useGameConfigForSrc) {
-		//	only use swfs that have a entry in gameconfig
 		try {
 			const gameConfigPath = path.join(root_directory, "pokiGame.config.js");
 			let rootObj = require(gameConfigPath);
-			//console.log(gameConfigRaw)
-			//var rootObj = JSON.parse(gameConfigRaw);
 			for (var i = 0; i < rootObj.fileconfigs.length; i++) {
-				data.swfs[path.join(rootObj.fileconfigs[i].rt_filename)] = {
-					swfPath: rootObj.fileconfigs[i].rt_filename,
-					awayflPlayer: rootObj.fileconfigs[i].rt_filename,
-					settings: getTestsSettingsNoMerge(path.join(testsDirectory, rootObj.fileconfigs[i].rt_filename)),
+				const fn = rootObj.fileconfigs[i].rt_filename;
+				const testDir = path.join(testsDirectory, fn);
+				const settings = getTestsSettingsNoMerge(testDir);
+				data.swfs[fn] = {
+					swfPath: fn,
+					awayflPlayer: fn,
+					activeBaseline: getActiveBaseline(testDir, settings),
+					settings: settings,
 					tests: {}
-				}
-				//console.log("url",  srcDirectoryRoot, rootObj.fileconfigs[i].rt_filename, path.join(srcDirectoryRoot, rootObj.fileconfigs[i].rt_filename));
+				};
 			}
-
+		} catch (e) {
+			console.log("error reading pokiGame.config.js", e);
 		}
-		catch (e) {
-			console.log("error reading pokiGame.config.js", e)
-		}
-
-	}
-	else {
-		//	search for all SWF in srcDirectoryRoot
+	} else {
 		readSrcDirectory(swfDirectory, data);
 	}
-	//	collect all tests found in testsDirectory and assign them to the corresponding swf-entry
-	//	tests-folders that do not have a corresponing swf-entry are considered invalid and are ignored
-	//	todo: collect invalideTest-folders, so that we can easy remove them
+
 	readTestDirectory(testsDirectory, data);
 
-	//	from the swf-pathes that are stored for each swf-entry, we rebuild the directory-tree:
 	for (var key in data.swfs) {
-		let directories = key.split(path.sep);
+		let directories = key.split("/");
 		let treeNode = data.tree;
 		for (let i = 0; i < directories.length - 1; i++) {
 			if (directories[i] != "") {
@@ -239,24 +183,25 @@ function getAllTestsData() {
 		}
 		treeNode.swfs[directories[directories.length - 1]] = data.swfs[key];
 	}
-	// remove stuff not needed to send to website:
 	delete data.swfs;
 	delete data.config.defaultSettings;
 
 	return data;
 }
+
 function getTestsSettingsNoMerge(pathToTest) {
 	const pathToTestSetting = path.join(pathToTest, "settings.json");
 	if (fs.existsSync(pathToTestSetting)) {
-		return JSON.parse(fs.readFileSync(pathToTestSetting));
+		return JSON.parse(fs.readFileSync(pathToTestSetting, "utf-8"));
 	}
 	return {};
 }
+
 function getTestsSettings(pathToTest) {
-	const settings = require('./viewer.config.json').defaultSettings;
+	const settings = Object.assign({}, TestConfig.defaultSettings);
 	const pathToTestSetting = path.join(pathToTest, "settings.json");
 	if (fs.existsSync(pathToTestSetting)) {
-		const testSettings = JSON.parse(fs.readFileSync(pathToTestSetting));
+		const testSettings = JSON.parse(fs.readFileSync(pathToTestSetting, "utf-8"));
 		for (var key in testSettings) {
 			settings[key] = testSettings[key];
 		}
@@ -264,20 +209,26 @@ function getTestsSettings(pathToTest) {
 	return settings;
 }
 
-function evaluateTest(testData, recordetData, dir) {
+function syncSwfToBin(swfName) {
+	const srcSwf = path.join(swfDirectory, swfName + ".swf");
+	const binAssets = path.join(root_directory, "bin", "assets");
+	if (fs.existsSync(srcSwf) && fs.existsSync(binAssets)) {
+		fs.copyFileSync(srcSwf, path.join(binAssets, swfName + ".swf"));
+	}
+}
 
-	//console.log("evaluateTest", recordetData, testData, dir);
+function evaluateTest(testData, recordetData, dir) {
 	if (!testData) {
-		testData={
-			result:"failed",
-			message:"no valid testData"
-		}
+		testData = {
+			result: "failed",
+			message: "no valid testData"
+		};
 		console.log("ERROR: can evaluateTest when testData is undefined");
 		return;
 	}
 	if (!recordetData) {
 		testData.result = "failed";
-		testData.message = "no valid recordetData"
+		testData.message = "no valid recordetData";
 		return;
 	}
 	if (!testData.frames || testData.frames.length == 0) {
@@ -286,42 +237,37 @@ function evaluateTest(testData, recordetData, dir) {
 		return;
 	}
 	if (!recordetData.settings.onlyTraces) {
-		if(!recordetData.swfInfos){
+		if (!recordetData.swfInfos) {
 			testData.result = "failed";
 			testData.message = "no recordet swf-info";
 			return;
 		}
-		if(!testData.swfInfos){
+		if (!testData.swfInfos) {
 			testData.result = "failed";
 			testData.message = "no test swf-info";
 			return;
 		}
-		if(recordetData.swfInfos.frameRate!=testData.swfInfos.frameRate){
+		if (recordetData.swfInfos.frameRate != testData.swfInfos.frameRate) {
 			testData.result = "failed";
 			testData.message = "reported frameRate does not match";
 			return;
 		}
-		if(recordetData.swfInfos.swfVersion!=testData.swfInfos.swfVersion){
+		if (recordetData.swfInfos.swfVersion != testData.swfInfos.swfVersion) {
 			testData.result = "failed";
 			testData.message = "reported swfVersion does not match";
 			return;
 		}
-		if(recordetData.swfInfos.swfVersion!=testData.swfInfos.swfVersion){
-			testData.result = "failed";
-			testData.message = "reported swfVersion does not match";
-			return;
-		}
-		if(recordetData.swfInfos.asVersion!=testData.swfInfos.asVersion){
+		if (recordetData.swfInfos.asVersion != testData.swfInfos.asVersion) {
 			testData.result = "failed";
 			testData.message = "reported asVersion does not match";
 			return;
 		}
-		if(recordetData.swfInfos.width!=testData.swfInfos.width){
+		if (recordetData.swfInfos.width != testData.swfInfos.width) {
 			testData.result = "failed";
 			testData.message = "reported width does not match";
 			return;
 		}
-		if(recordetData.swfInfos.height!=testData.swfInfos.height){
+		if (recordetData.swfInfos.height != testData.swfInfos.height) {
 			testData.result = "failed";
 			testData.message = "reported height does not match";
 			return;
@@ -338,17 +284,17 @@ function evaluateTest(testData, recordetData, dir) {
 		testData.message = "number of recordet frames do not match";
 		return;
 	}
-	for (let i=0; i<recordetData.frames.length; i++) {
+	for (let i = 0; i < recordetData.frames.length; i++) {
 		let frame_rec = recordetData.frames[i];
 		let frame_test = testData.frames[i];
-		if(!frame_test){
+		if (!frame_test) {
 			testData.result = "failed";
 			testData.message = "testData has no frame for frameIdx " + frame_rec.frameIdx;
 			return;
 		}
 		if (frame_rec.frameIdx != frame_test.frameIdx) {
 			testData.result = "failed";
-			testData.message = "frameIdx of frame "+frame_rec.frameIdx+" does not match";
+			testData.message = "frameIdx of frame " + frame_rec.frameIdx + " does not match";
 			return;
 		}
 		if (frame_rec.messages.length != frame_test.messages.length) {
@@ -363,32 +309,29 @@ function evaluateTest(testData, recordetData, dir) {
 				return;
 			}
 			if (frame_rec.messages[m].indexOf("AWAYFLTEST SNAPSHOT ") == 0) {
-				// todo: not tested yet
-				let snapshotResult=compareSnapshot(dir, frame_rec.messages[m].replace("AWAYFLTEST SNAPSHOT ", ""));
-				if (snapshotResult!="") {
-					frame_test.messages[m]=frame_test.messages[m]+"#FAILED";
+				let snapshotResult = compareSnapshot(dir, frame_rec.messages[m].replace("AWAYFLTEST SNAPSHOT ", ""));
+				if (snapshotResult != "") {
+					frame_test.messages[m] = frame_test.messages[m] + "#FAILED";
 					testData.result = "failed";
-					testData.message = " frame " + i + " "+snapshotResult;
+					testData.message = " frame " + i + " " + snapshotResult;
 					return;
-				};
+				}
 			}
 		}
 	}
-
 }
+
 function compareSnapshot(dir, snapshot) {
 	let recordetSnapshotPath = path.join(dir, "recordetSnapshot_" + snapshot + ".png");
 	let testSnapshotPath = path.join(dir, "testSnapshot_" + snapshot + ".png");
 	if (!fs.existsSync(recordetSnapshotPath))
-		return "recordet snapshot "+snapshot+" not found";
+		return "recordet snapshot " + snapshot + " not found";
 	if (!fs.existsSync(testSnapshotPath))
-		return "test snapshot "+snapshot+" not found";
-
+		return "test snapshot " + snapshot + " not found";
 
 	let recSnapShot = PNG.sync.read(fs.readFileSync(recordetSnapshotPath));
 	let testSnapShot = PNG.sync.read(fs.readFileSync(testSnapshotPath));
 
-	// all consoleMessages should match
 	const { width, height } = recSnapShot;
 	const diff = new PNG({ width, height });
 	var numDiffPixels = pixelmatch(recSnapShot.data, testSnapShot.data, diff.data, width, height, { threshold: 0.1 });
@@ -396,23 +339,20 @@ function compareSnapshot(dir, snapshot) {
 	if (numDiffPixels != 0) {
 		var pngFilePath = path.join(dir, "screenshotDiff_" + snapshot + ".png");
 		fs.writeFileSync(pngFilePath, PNG.sync.write(diff));
-		return numDiffPixels+ " pixels in snapshot "+snapshot+" do not match ";
+		return numDiffPixels + " pixels in snapshot " + snapshot + " do not match ";
 	}
 	return "";
 }
 
-
 const app = express();
 app.use(express.urlencoded({ extended: false }));
-
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 
 // local authoring UI build
 const authorDir = path.join(root_directory, "ui", "dist-author");
 app.use("/author", express.static(authorDir));
-
-app.use(express.static('./'))
+app.use(express.static('./'));
 
 app.get("/all", function (req, res) {
 	res.writeHead(200, { 'Content-Type': 'text/html' });
@@ -420,32 +360,25 @@ app.get("/all", function (req, res) {
 	return;
 });
 
-
 app.get("/deleteTest", function (req, res) {
 	console.log("delete test", req.query.test);
-	let pathSplit=req.query.test.split("__");
-	let pathToFolder=testsDirectory;
-	for(let i=0; i<pathSplit.length; i++){
-		if(pathSplit[i]=="dirs" || pathSplit[i]=="tree" || pathSplit[i]=="swfs" || pathSplit[i]=="tests"){
-
+	let pathSplit = String(req.query.test || "").split("__");
+	let pathToFolder = testsDirectory;
+	for (let i = 0; i < pathSplit.length; i++) {
+		if (pathSplit[i] == "dirs" || pathSplit[i] == "tree" || pathSplit[i] == "swfs" || pathSplit[i] == "tests" || pathSplit[i] == "") {
+			continue;
 		}
-		else{
-			pathToFolder=path.join(pathToFolder, pathSplit[i]);
-		}
-
+		pathToFolder = path.join(pathToFolder, pathSplit[i]);
 	}
-	try{
+	try {
 		rimraf.sync(pathToFolder);
-
-	}
-	catch(e){
+	} catch (e) {
 		console.log("could not delete test", pathToFolder);
 	}
 	res.end();
 });
-app.get("/FlashRecorder", function (req, res) {
-	// record data from FP player
 
+app.get("/FlashRecorder", function (req, res) {
 	getTestConfig();
 	let fp_player_path = getFPDebuggerPath();
 	let fp_logs_path = getFPLogsPath();
@@ -455,32 +388,27 @@ app.get("/FlashRecorder", function (req, res) {
 		return;
 	}
 
-	// first, try to delete the flash-logs file
 	try {
 		fs.unlinkSync(fp_logs_path);
-	}
-	catch (e) {
-		console.log("COULD NOT DELETE FLASHLOG.txt")
+	} catch (e) {
+		console.log("COULD NOT DELETE FLASHLOG.txt");
 	}
 	console.log("### open FP Player to record test:", fp_player_path);
 
-	let swfUrl = path.join(srcDirectoryRoot, req.query.swf);
+	let swfName = String(req.query.swf || "").replace(/\\/g, "/").replace(/^\/+/, "");
+	let swfUrl = path.posix.join(srcDirectoryRoot.replace(/\\/g, "/"), swfName);
 	let swfPath = "http://localhost:" + req.query.port + "/" + swfUrl + ".swf";
 
-	let testPath = path.join(testsDirectory, req.query.swf);
-	let settings = getTestsSettings(testPath);
+	let testDir = path.join(testsDirectory, swfName);
+	let settings = getTestsSettings(testDir);
 	let startRecTime = Date.now();
-	// if no shell is used, we can not apply any settings for recording
-	// in this case, we only record the trace-logs and thats all we can do
 	if (!settings.onlyTraces) {
 		console.log("use swf-shell:", flashrecorder_swf_path);
-		// get settings for swf
 		swfPath = flashrecorder_swf_path + "?swf=" + swfUrl + "&port=" + req.query.port;
 		swfPath += "&settings=" + JSON.stringify(settings);
 	}
 
 	console.log("load swf:", swfPath);
-	// open FPDebugger.exe and record playback for a swf
 	async function main() {
 		const childProcess = spawn(fp_player_path, [swfPath],
 			{ stdio: ['ignore', 'pipe', process.stderr] });
@@ -488,126 +416,120 @@ app.get("/FlashRecorder", function (req, res) {
 
 		await echoReadable(childProcess.stdout);
 
-		// get the output from the FP-Player from the Flash-logs
 		try {
-			//console.log("log", TestConfig.pathToFPLogs)
 			let log = fs.readFileSync(fp_logs_path, "utf-8");
-			//console.log("log", log.toString())
 			let logSplit = log.split(/\r\n|\n|\r/);
 			let lastFrameIdx = 0;
-			let lastValidKey = 0;
 			let frames = [];
 			let events = {};
 			let swfInfos = null;
-			// sort the output into frames if possible
-			// if swf was loaded directly and not into swf-shell, we will only have one frame
 			for (let i = 0; i < logSplit.length; i++) {
-				//console.log(logSplit[i]);
 				if (!logSplit[i] || logSplit[i] == "")
 					continue;
 				if (logSplit[i].indexOf("SWFFRAME") == 0) {
 					lastFrameIdx = parseInt(logSplit[i].split(" ")[1]);
-				}
-				else if (logSplit[i].indexOf("SWFTestInfos:") == 0) {
+				} else if (logSplit[i].indexOf("SWFTestInfos:") == 0) {
 					swfInfos = JSON.parse(logSplit[i].replace("SWFTestInfos:", ""));
-				}
-				
-				else {
-					if (logSplit[i].indexOf("AWAYFL_KEYEVENT") == 0) {
-						if(!events[lastFrameIdx])
-							events[lastFrameIdx]=[];
-						events[lastFrameIdx].push(logSplit[i].replace("AWAYFL_KEYEVENT ", ""));
+				} else if (logSplit[i].indexOf("AWAYFL_KEYEVENT") == 0) {
+					if (!events[lastFrameIdx]) events[lastFrameIdx] = [];
+					events[lastFrameIdx].push(logSplit[i].replace("AWAYFL_KEYEVENT ", ""));
+				} else if (logSplit[i].indexOf("AWAYFL_MOUSEEVENT") == 0) {
+					if (!events[lastFrameIdx]) events[lastFrameIdx] = [];
+					events[lastFrameIdx].push(logSplit[i].replace("AWAYFL_MOUSEEVENT ", ""));
+				} else {
+					if (frames.length == 0 || frames[frames.length - 1].frameIdx != lastFrameIdx) {
+						frames.push({
+							messages: [],
+							frameIdx: lastFrameIdx
+						});
 					}
-					else if (logSplit[i].indexOf("AWAYFL_MOUSEEVENT") == 0) {
-						if(!events[lastFrameIdx])
-							events[lastFrameIdx]=[];
-						events[lastFrameIdx].push(logSplit[i].replace("AWAYFL_MOUSEEVENT ", ""));
-					}
-					else {
-						if (frames.length==0 || frames[frames.length-1].frameIdx!=lastFrameIdx) {
-							frames.push({
-								messages: [],
-								frameIdx: lastFrameIdx
-							});
-						}
-						frames[frames.length-1].messages.push(logSplit[i]);
-					}
+					frames[frames.length - 1].messages.push(logSplit[i]);
 				}
 			}
 			let flashRecordetData = {
 				player: "flashplayer",
 				duration: Date.now() - startRecTime,
 				date: new Date().toLocaleString(),
-				url:req.query.testURL,
-				swf: req.query.swf,
+				url: req.query.testURL,
+				swf: swfName,
 				settings: settings,
 				frames: frames,
 				events: events,
-				swfInfos:swfInfos
+				swfInfos: swfInfos
 			};
-			//console.log("num frames", Object.keys(frames).length);
-			//console.log("last frame", lastValidKey);
-			//console.log(flashRecordetData);
 			try {
-				//console.log("outputPath", outputPath);
-				let newTestNr = getNextTestName(testPath, "FP_");
-				flashRecordetData.test="FP_" + newTestNr;
-				testPath = path.join(testPath, "FP_" + newTestNr, "recordetData.json");
-				fs.writeFileSync(testPath, JSON.stringify(flashRecordetData));
-			}
-			catch (e) {
+				const { folderName, folderPath } = prepareRecordingFolder(testDir, "FP_");
+				flashRecordetData.test = folderName;
+				fs.writeFileSync(path.join(folderPath, "recordetData.json"), JSON.stringify(flashRecordetData));
+			} catch (e) {
 				console.log("COULD NOT WRITE RECORDING RESULT", e);
 			}
-		}
-		catch (e) {
-			console.log("COULD NOT READ FLASHLOG.txt", e)
+		} catch (e) {
+			console.log("COULD NOT READ FLASHLOG.txt", e);
 		}
 		console.log('### FP Player test recording done');
 	}
 	async function echoReadable(readable) {
-		//  this doesnt work to get the console-output from FlashPlayer
-		//  we will get the console.log from the flash-logfile once FlashPlayer is closed
 		for await (const line of chunksToLinesAsync(readable)) {
-			console.log('LINE: ' + chomp(line))
+			console.log('LINE: ' + chomp(line));
 		}
 	}
 	res.end();
 	main();
-})
-app.get("/getSettings", function (req, res) {
-	res.writeHead(200, { 'Content-Type': 'text/html' });
-	if (!req.query.test)
-		res.end(JSON.stringify(getTestsSettings(path.join(testsDirectory, req.query.swf))), 'utf-8');
-	else {
-		res.end(fs.readFileSync(path.join(testsDirectory, req.query.swf, req.query.test, "recordetData.json")), 'utf-8');
-	}
-	return;
 });
+
+app.get("/getSettings", function (req, res) {
+	const swf = String(req.query.swf || "").replace(/\\/g, "/").replace(/^\/+/, "");
+	const testDir = path.join(testsDirectory, swf);
+	if (!req.query.test) {
+		res.writeHead(200, { 'Content-Type': 'application/json' });
+		res.end(JSON.stringify(getTestsSettings(testDir)), 'utf-8');
+		return;
+	}
+	let recName = String(req.query.test);
+	if (recName == "active" || recName == "baseline") {
+		recName = getActiveBaseline(testDir, getTestsSettingsNoMerge(testDir));
+		if (!recName) {
+			fail(res, 404, "no active baseline found for " + swf);
+			return;
+		}
+	}
+	const recPath = path.join(testDir, recName, "recordetData.json");
+	if (!fs.existsSync(recPath)) {
+		fail(res, 404, "recording not found: " + swf + "/" + recName);
+		return;
+	}
+	res.writeHead(200, { 'Content-Type': 'application/json' });
+	res.end(fs.readFileSync(recPath), 'utf-8');
+});
+
 app.get("/", function (req, res) {
 	if (fs.existsSync(path.join(authorDir, "index.html"))) {
 		res.redirect("/author/");
 		return;
 	}
 	res.status(404).type('text/plain').send("Authoring UI not built. Run `yarn build:author`.\n");
-})
+});
 
 // a single path segment: no separators, no "..", no leading dot
 function isSafeSegment(seg) {
 	return typeof seg == "string" && /^[A-Za-z0-9_][A-Za-z0-9_.\- ]*$/.test(seg) && seg.indexOf("..") == -1;
 }
+function isValidAs3Name(name) {
+	return typeof name == "string" && /^[A-Za-z_][A-Za-z0-9_]*$/.test(name);
+}
 function isValidTags(tags) {
 	return Array.isArray(tags) && tags.every((t) => typeof t == "string" && /^[a-z0-9][a-z0-9_\-]*$/.test(t));
 }
-function fail(res, status, error) {
-	res.status(status).json({ ok: false, error: error });
+function fail(res, status, error, extra) {
+	res.status(status).json(Object.assign({ ok: false, error: error }, extra || {}));
 }
 
 app.post("/saveSettings", function (req, res) {
 	const body = req.body || {};
-	const swf = typeof body.swf == "string" ? body.swf.replace(/\\/g, "/") : "";
-	const parts = swf.split("/");
-	if (parts.length < 2 || !parts.every(isSafeSegment)) {
-		fail(res, 400, "invalid swf path");
+	const swf = typeof body.swf == "string" ? body.swf.replace(/\\/g, "/").replace(/^\/+/, "") : "";
+	if (!isSafeSegment(swf)) {
+		fail(res, 400, "invalid swf id (expected flat test name)");
 		return;
 	}
 	if (!body.settings || typeof body.settings != "object" || Array.isArray(body.settings)) {
@@ -618,23 +540,31 @@ app.post("/saveSettings", function (req, res) {
 		fail(res, 400, "settings.tags must be an array of lowercase slug strings");
 		return;
 	}
-	try {
-		const dir = path.join(testsDirectory, ...parts);
-		fs.mkdirSync(dir, { recursive: true });
-		fs.writeFileSync(path.join(dir, "settings.json"), JSON.stringify(body.settings, null, "\t"));
-		res.json({ ok: true, swf: parts.join("/"), settings: body.settings });
+	if (body.settings.baseline !== undefined && body.settings.baseline !== null && body.settings.baseline !== "" && !isSafeSegment(body.settings.baseline)) {
+		fail(res, 400, "settings.baseline must be a valid recording folder name or empty");
+		return;
 	}
-	catch (e) {
+	try {
+		const dir = path.join(testsDirectory, swf);
+		fs.mkdirSync(dir, { recursive: true });
+		fs.writeFileSync(path.join(dir, "settings.json"), JSON.stringify(body.settings, null, "\t") + "\n");
+		res.json({
+			ok: true,
+			swf: swf,
+			settings: body.settings,
+			activeBaseline: getActiveBaseline(dir, body.settings),
+		});
+	} catch (e) {
 		fail(res, 500, "could not write settings: " + e.message);
 	}
 });
 
+// Upload an existing compiled SWF (separate from /createTest)
 app.post("/addSwf", function (req, res) {
 	const body = req.body || {};
-	const category = body.category;
 	let name = typeof body.name == "string" ? body.name.replace(/\.swf$/i, "") : body.name;
-	if (!isSafeSegment(category) || !isSafeSegment(name)) {
-		fail(res, 400, "invalid category or name");
+	if (!isSafeSegment(name)) {
+		fail(res, 400, "invalid name");
 		return;
 	}
 	if (typeof body.dataBase64 != "string" || !body.dataBase64.length) {
@@ -652,33 +582,187 @@ app.post("/addSwf", function (req, res) {
 		return;
 	}
 	try {
-		const dir = path.join(swfDirectory, category);
-		fs.mkdirSync(dir, { recursive: true });
-		fs.writeFileSync(path.join(dir, name + ".swf"), data);
+		fs.mkdirSync(swfDirectory, { recursive: true });
+		fs.writeFileSync(path.join(swfDirectory, name + ".swf"), data);
+		syncSwfToBin(name);
 		if (body.tags !== undefined) {
-			const testDir = path.join(testsDirectory, category, name);
+			const testDir = path.join(testsDirectory, name);
 			fs.mkdirSync(testDir, { recursive: true });
 			const settingsPath = path.join(testDir, "settings.json");
 			const settings = fs.existsSync(settingsPath) ? JSON.parse(fs.readFileSync(settingsPath, "utf-8")) : {};
 			settings.tags = body.tags;
-			fs.writeFileSync(settingsPath, JSON.stringify(settings, null, "\t"));
+			fs.writeFileSync(settingsPath, JSON.stringify(settings, null, "\t") + "\n");
 		}
-		res.json({ ok: true, swf: category + "/" + name, path: path.posix.join(srcDirectoryRoot, category, name + ".swf") });
-	}
-	catch (e) {
+		res.json({ ok: true, swf: name, path: path.posix.join(srcDirectoryRoot.replace(/\\/g, "/"), name + ".swf") });
+	} catch (e) {
 		fail(res, 500, "could not write swf: " + e.message);
 	}
 });
+
+// Create a new AS3 test using scripts/new_test.py (GridTestBase template + mxmlc build)
+app.post("/createTest", function (req, res) {
+	const body = req.body || {};
+	const name = typeof body.name == "string" ? body.name.trim() : "";
+	if (!isValidAs3Name(name)) {
+		fail(res, 400, "invalid test name (must be a valid AS3 class identifier)");
+		return;
+	}
+	if (!isValidTags(body.tags) || body.tags.length === 0) {
+		fail(res, 400, "tags must be a non-empty array of lowercase slug strings");
+		return;
+	}
+	const asVersion = body.asVersion === undefined ? 3 : Number(body.asVersion);
+	if (asVersion !== 3) {
+		fail(res, 400, "only asVersion 3 is supported by mxmlc");
+		return;
+	}
+	const scriptPath = path.join(root_directory, "scripts", "new_test.py");
+	const args = [scriptPath, name, "--tags", body.tags.join(","), "--as", String(asVersion), "--json"];
+	if (body.build === false) args.push("--no-build");
+	if (body.force === true) args.push("--force");
+
+	execFile("python3", args, { cwd: root_directory, maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
+		let parsed = null;
+		try {
+			parsed = JSON.parse((stdout || "").trim());
+		} catch (e) {}
+
+		if (err) {
+			const status = err.code === 2 ? 400 : 500;
+			const errorMsg = (parsed && parsed.error) || (stderr || err.message || "createTest failed").trim();
+			fail(res, status, errorMsg, parsed ? {
+				swf: parsed.swf,
+				sourcePath: parsed.sourcePath,
+				compilerOutput: parsed.compilerOutput || (stderr || "").trim(),
+			} : { compilerOutput: (stdout + "\n" + stderr).trim() });
+			return;
+		}
+		if (parsed && parsed.ok) {
+			syncSwfToBin(name);
+			res.json(parsed);
+			return;
+		}
+		fail(res, 500, "unexpected response from new_test.py", { compilerOutput: (stdout + "\n" + stderr).trim() });
+	});
+});
+
+// List and read AS3 source files for a test
+app.get("/source", function (req, res) {
+	const swf = String(req.query.swf || "").trim();
+	if (!isSafeSegment(swf)) {
+		fail(res, 400, "invalid swf id");
+		return;
+	}
+	const dir = path.join(testSourcesDirectory, swf);
+	const singleFile = path.join(testSourcesDirectory, swf + ".as");
+	let files = [];
+	let baseDir = dir;
+	if (fs.existsSync(dir) && fs.lstatSync(dir).isDirectory()) {
+		files = fs.readdirSync(dir)
+			.filter((f) => f.endsWith(".as"))
+			.sort()
+			.map((f) => ({ name: f, path: path.posix.join("test_sources", swf, f) }));
+	} else if (fs.existsSync(singleFile)) {
+		baseDir = testSourcesDirectory;
+		files = [{ name: swf + ".as", path: path.posix.join("test_sources", swf + ".as") }];
+	}
+	if (!files.length) {
+		fail(res, 404, "no editable AS3 source found for " + swf);
+		return;
+	}
+	const preferred = files.find((f) => f.name === swf + ".as") || files[0];
+	const requested = typeof req.query.file === "string" && req.query.file ? req.query.file : preferred.name;
+	if (!isSafeSegment(requested) || !files.some((f) => f.name === requested)) {
+		fail(res, 404, "source file not found: " + requested);
+		return;
+	}
+	const content = fs.readFileSync(path.join(baseDir, requested), "utf-8");
+	const hasBuildScript = fs.existsSync(path.join(dir, "build.sh"));
+	res.json({
+		ok: true,
+		swf: swf,
+		files: files,
+		mainFile: preferred.name,
+		file: requested,
+		content: content,
+		hasBuildScript: hasBuildScript,
+	});
+});
+
+// Save edits to an AS3 source file
+app.post("/saveSource", function (req, res) {
+	const body = req.body || {};
+	const swf = typeof body.swf === "string" ? body.swf.trim() : "";
+	if (!isSafeSegment(swf)) {
+		fail(res, 400, "invalid swf id");
+		return;
+	}
+	if (typeof body.content !== "string") {
+		fail(res, 400, "content must be a string");
+		return;
+	}
+	const file = typeof body.file === "string" && body.file.trim() ? body.file.trim() : swf + ".as";
+	if (!isSafeSegment(file) || !file.endsWith(".as")) {
+		fail(res, 400, "file must be a valid .as filename");
+		return;
+	}
+	const dir = path.join(testSourcesDirectory, swf);
+	if (!fs.existsSync(dir) || !fs.lstatSync(dir).isDirectory()) {
+		fail(res, 404, "test source directory not found: test_sources/" + swf);
+		return;
+	}
+	try {
+		const target = path.join(dir, file);
+		fs.writeFileSync(target, body.content, "utf-8");
+		res.json({ ok: true, swf: swf, file: file, path: path.posix.join("test_sources", swf, file) });
+	} catch (e) {
+		fail(res, 500, "could not write source: " + e.message);
+	}
+});
+
+// Compile a test's AS3 source with its build.sh (mxmlc)
+app.post("/buildTest", function (req, res) {
+	const body = req.body || {};
+	const swf = typeof body.swf === "string" ? body.swf.trim() : "";
+	if (!isSafeSegment(swf)) {
+		fail(res, 400, "invalid swf id");
+		return;
+	}
+	const dir = path.join(testSourcesDirectory, swf);
+	const buildSh = path.join(dir, "build.sh");
+	if (!fs.existsSync(buildSh)) {
+		fail(res, 404, "build script not found: test_sources/" + swf + "/build.sh");
+		return;
+	}
+	const env = Object.assign({}, process.env);
+	if (!env.FLEX_HOME && fs.existsSync("/workspace/scratch/sdks/apache-flex-sdk-4.16.1-bin/bin/mxmlc")) {
+		env.FLEX_HOME = "/workspace/scratch/sdks/apache-flex-sdk-4.16.1-bin";
+	}
+	if (!env.JAVA_HOME && fs.existsSync("/workspace/jre/bin/java")) {
+		env.PATH = "/workspace/jre/bin:" + (env.PATH || "");
+	}
+	execFile("bash", [buildSh], { cwd: dir, env: env, maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
+		const output = ((stdout || "") + (stderr ? "\n" + stderr : "")).trim();
+		if (err) {
+			fail(res, 500, "Build failed (exit " + (err.code || 1) + ")", { swf: swf, output: output });
+			return;
+		}
+		syncSwfToBin(swf);
+		res.json({
+			ok: true,
+			swf: swf,
+			swfPath: path.posix.join(srcDirectoryRoot.replace(/\\/g, "/"), swf + ".swf"),
+			output: output,
+		});
+	});
+});
+
 app.post('/uploadImage', function (req, res) {
 	console.log("uploadImage");
 	var form = new formidable.IncomingForm();
-	//form.multiples = true;
 	form.parse(req, function (err, fields, files) {
-		//console.log('File read!', files.file);
 		var oldpath = files.file.path;
-		//console.log(files.file);
 		var newpath = path.join(testsDirectory, "_temp");
-		
 		fs.mkdirSync(newpath, { recursive: true });
 		newpath = path.join(newpath, files.file.name);
 		console.log("saved screenshot", newpath);
@@ -686,106 +770,92 @@ app.post('/uploadImage', function (req, res) {
 		fs.writeFileSync(newpath, screenshotData);
 		fs.unlinkSync(oldpath);
 		res.end();
-
 	});
 });
+
 app.post('/upload', function (req, res) {
 	var form = new formidable.IncomingForm();
-	//form.multiples = true;
 	form.parse(req, function (err, fields, files) {
-		//console.log('File read!', files.file);
 		var oldpath = files.file.path;
 		let record = fields["record"];
-		//console.log(files.file);
-		var newpath = path.join(testsDirectory, files.file.name);
-		//console.log(newpath);
+		let fileName = String(files.file.name || "").replace(/\\/g, "/").replace(/^\/+/, "");
 		if (record == "true") {
-			// new recording
-			// we create a new folder for "recordetData.json"
-			var testNR = getNextTestName(newpath, "AwayFL_");
-			newpath = path.join(newpath, "AwayFL_" + testNR);
-			fs.mkdirSync(newpath, { recursive: true });
-			// save the file, and delete the temporary file
-			let data = JSON.parse(fs.readFileSync(oldpath));
-			for(let i=0; i<data.frames.length; i++){
-				for(let m=0; m<data.frames[i].messages.length; m++){
-					//console.log("data.frames[i].messages[m]", data.frames[i].messages[m])
-					if(data.frames[i].messages[m].indexOf("AWAYFLTEST SNAPSHOT ")==0){
-						let snapShotIdx=data.frames[i].messages[m].replace("AWAYFLTEST SNAPSHOT ", "");
-						try{
-							let tmpPath = path.join(testsDirectory, "_temp", "snapshot_"+snapShotIdx+".png");
-							let snapShotPath = path.join(newpath, "recordetSnapshot_"+snapShotIdx+".png");
-							try{
-								fs.unlinkSync(snapShotPath);
-							}
-							catch(e){}
+			// Overwrite existing AwayFL_* recording (or create AwayFL_0).
+			// Never fabricate testData.json; the caller runs the test once if it is the active baseline.
+			const testDir = path.join(testsDirectory, fileName);
+			const { folderName, folderPath } = prepareRecordingFolder(testDir, "AwayFL_");
+			let data = JSON.parse(fs.readFileSync(oldpath, "utf-8"));
+			for (let i = 0; i < data.frames.length; i++) {
+				for (let m = 0; m < data.frames[i].messages.length; m++) {
+					if (data.frames[i].messages[m].indexOf("AWAYFLTEST SNAPSHOT ") == 0) {
+						let snapShotIdx = data.frames[i].messages[m].replace("AWAYFLTEST SNAPSHOT ", "");
+						try {
+							let tmpPath = path.join(testsDirectory, "_temp", "snapshot_" + snapShotIdx + ".png");
+							let snapShotPath = path.join(folderPath, "recordetSnapshot_" + snapShotIdx + ".png");
 							fs.writeFileSync(snapShotPath, fs.readFileSync(tmpPath));
-						}
-						catch(e){
-							console.log("error saving recordet-snapshot")
+						} catch (e) {
+							console.log("error saving recordet-snapshot");
 						}
 					}
 				}
 			}
-			try{
-				let tmpPath = path.join(testsDirectory, "_temp");
-				rimraf.sync(tmpPath);
+			try {
+				rimraf.sync(path.join(testsDirectory, "_temp"));
+			} catch (e) {
+				console.log("could not delete temp folder");
 			}
-			catch(e){
-				console.log("could not delete temp folder")
-			}
-			newpath = path.join(newpath, "recordetData.json");
-			data.test="AwayFL_" + testNR;
-			fs.writeFileSync(newpath, JSON.stringify(data));
+			data.swf = fileName;
+			data.test = folderName;
+			const outJson = path.join(folderPath, "recordetData.json");
+			fs.writeFileSync(outJson, JSON.stringify(data));
 			fs.unlinkSync(oldpath);
 			res.end();
-			
-			console.log("saved recorded data", newpath);
-		}
-		else {
-			// testrun
-			// compare recieved data with "recordetData.json" and save as "testData.json"
-			let recordetData = JSON.parse(fs.readFileSync(path.join(newpath, "recordetData.json")));
-			let testData = JSON.parse(fs.readFileSync(oldpath));
+			console.log("saved recorded data", outJson);
+		} else {
+			// testrun: compare received data with recordetData.json and save as testData.json
+			let parts = fileName.split("/").filter(Boolean);
+			let swfName = parts[0];
+			let recName = parts.slice(1).join("/");
+			const testDir = path.join(testsDirectory, swfName);
+			if (!recName || recName == "active" || recName == "baseline") {
+				recName = getActiveBaseline(testDir, getTestsSettingsNoMerge(testDir));
+			}
+			var targetDir = path.join(testDir, recName);
+			let recordetData = JSON.parse(fs.readFileSync(path.join(targetDir, "recordetData.json"), "utf-8"));
+			let testData = JSON.parse(fs.readFileSync(oldpath, "utf-8"));
 
-			for(let i=0; i<testData.frames.length; i++){
-				for(let m=0; m<testData.frames[i].messages.length; m++){
-					//console.log("testData.frames[i].messages[m]", testData.frames[i].messages[m])
-					if(testData.frames[i].messages[m].indexOf("AWAYFLTEST SNAPSHOT ")==0){
-						let snapShotIdx=testData.frames[i].messages[m].replace("AWAYFLTEST SNAPSHOT ", "");
-						try{
-							let tmpPath = path.join(testsDirectory, "_temp", "snapshot_"+snapShotIdx+".png");
-							let snapShotPath = path.join(newpath, "testSnapshot_"+snapShotIdx+".png");
-							try{
+			for (let i = 0; i < testData.frames.length; i++) {
+				for (let m = 0; m < testData.frames[i].messages.length; m++) {
+					if (testData.frames[i].messages[m].indexOf("AWAYFLTEST SNAPSHOT ") == 0) {
+						let snapShotIdx = testData.frames[i].messages[m].replace("AWAYFLTEST SNAPSHOT ", "");
+						try {
+							let tmpPath = path.join(testsDirectory, "_temp", "snapshot_" + snapShotIdx + ".png");
+							let snapShotPath = path.join(targetDir, "testSnapshot_" + snapShotIdx + ".png");
+							try {
 								fs.unlinkSync(snapShotPath);
-							}
-							catch(e){}
+							} catch (e) {}
 							fs.writeFileSync(snapShotPath, fs.readFileSync(tmpPath));
-						}
-						catch(e){
-							console.log("error saving test-snapshot")
+						} catch (e) {
+							console.log("error saving test-snapshot");
 						}
 					}
 				}
 			}
-			evaluateTest(testData, recordetData, newpath);
+			evaluateTest(testData, recordetData, targetDir);
 
-			newpath = path.join(newpath, "testData.json")
-			fs.writeFileSync(newpath, JSON.stringify(testData));
+			const outJson = path.join(targetDir, "testData.json");
+			fs.writeFileSync(outJson, JSON.stringify(testData));
 			fs.unlinkSync(oldpath);
 			res.end();
-			console.log("saved test data", newpath);
-
+			console.log("saved test data", outJson);
 		}
-
 	});
 });
 
-// todo: not used anymore (needed for screenshot upload ?):
 app.post('/uploadFromFlash', function (req, res) {
-	var data = new Buffer.alloc(0);
+	var data = Buffer.alloc(0);
 	req.on('data', chunk => {
-		data = Buffer.concat([data, chunk])
+		data = Buffer.concat([data, chunk]);
 	});
 	req.on('end', () => {
 		var testDataPath = path.join(testsDirectory, req.query.filePath);
@@ -794,6 +864,7 @@ app.post('/uploadFromFlash', function (req, res) {
 		res.end();
 	});
 });
+
 app.post("/saveTestData", function (req, res) {
 	console.log("saveTestData");
 	var body = "";
@@ -812,7 +883,6 @@ app.post("/saveTestData", function (req, res) {
 					console.log("IPathAction provides no path!");
 					return;
 				}
-
 				for (var i = 0; i < body.path.length - 1; i++) {
 					if (!obj[body.path[i]]) {
 						console.log("IPathAction provides no valid path!");
@@ -823,15 +893,14 @@ app.post("/saveTestData", function (req, res) {
 				obj[body.path[body.path.length - 1]] = body.value;
 				fs.writeFileSync(testDataPath, JSON.stringify(rootObj));
 			}
-		}
-		catch (e) {
+		} catch (e) {
 			console.log("COULD NOT READ testData.json file");
 		}
 	});
 	res.end();
 });
 
-
-app.listen(TestConfig.port, function () {
-	console.log('Server running at http://127.0.0.1:' + TestConfig.port + '/');
+const listenPort = process.env.PORT || TestConfig.port;
+app.listen(listenPort, function () {
+	console.log('Server running at http://127.0.0.1:' + listenPort + '/');
 });
