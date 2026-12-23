@@ -1,0 +1,12 @@
+{
+	"onlyTraces": false,
+	"snapShotFrames": 4,
+	"stopRecAfterFrame": 6,
+	"tags": [
+		"masks",
+		"bitmapdata_draw",
+		"stage_rendering",
+		"pixel_matching"
+	],
+	"baseline": "AwayFL_0"
+}

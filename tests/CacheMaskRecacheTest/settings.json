@@ -1,0 +1,12 @@
+{
+	"onlyTraces": true,
+	"snapShotFrames": 0,
+	"stopRecAfterFrame": 73,
+	"tags": [
+		"cache_as_bitmap",
+		"masks",
+		"bitmapdata_draw",
+		"traces"
+	],
+	"baseline": "AwayFL_0"
+}

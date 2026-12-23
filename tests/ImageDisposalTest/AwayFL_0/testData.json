@@ -1,0 +1,1 @@
+{"player":"awayflplayer","duration":597,"date":"12/23/2026, 2:37:33 AM","url":"index","swf":"ImageDisposalTest","settings":{"onlyTraces":true,"snapShotFrames":0,"stopRecAfterFrame":10,"tags":["bitmaps","memory","traces"]},"frames":[{"messages":["IDT ready","IDT step 1 begin","IDT step 1","IDT step 2 begin","IDT step 2"],"frameIdx":0}],"events":{},"result":"success"}

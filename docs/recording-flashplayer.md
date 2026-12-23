@@ -8,7 +8,7 @@ does not write `trace()` output to `flashlog.txt`).
 The debugger and log locations are resolved in this order:
 
 1. environment variables `FP_DEBUGGER_PATH` and `FP_LOGS_PATH`
-2. `pathToFPDebugger` / `pathToFPLogs` in `viewer.config.json`, which are committed as `""` so the platform defaults apply
+2. `pathToFPDebugger` / `pathToFPLogs` in the gitignored `viewer.config.local.json` (created automatically when you save paths in the authoring UI's **Local Settings** dialog), falling back to `viewer.config.json` (committed as `""` so platform defaults apply)
 3. platform defaults:
 
 | platform | debugger | flashlog.txt |
@@ -17,8 +17,9 @@ The debugger and log locations are resolved in this order:
 | macOS | `/Applications/Flash Player Debugger.app/Contents/MacOS/Flash Player Debugger` | `~/Library/Preferences/Macromedia/Flash Player/Logs/flashlog.txt` |
 | Linux | `test_helpers/flashplayer_debugger` | `~/.macromedia/Flash_Player/Logs/flashlog.txt` |
 
-If the debugger is installed somewhere else, set the `FP_DEBUGGER_PATH` environment variable or
-`pathToFPDebugger` in `viewer.config.json`, for example
+If the debugger is installed somewhere else, set the `FP_DEBUGGER_PATH` environment variable, save
+it in the authoring UI's **Local Settings** dialog (which writes `viewer.config.local.json`), or
+set `pathToFPDebugger` in `viewer.config.local.json`, for example
 `"pathToFPDebugger": "/Users/me/Applications/Flash Player Debugger.app/Contents/MacOS/Flash Player Debugger"`
 on macOS.
 
