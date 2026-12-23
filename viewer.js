@@ -199,6 +199,15 @@ function getAllTestsData() {
 	delete data.swfs;
 	delete data.config.defaultSettings;
 
+	// PORT overrides the configured port
+	if (process.env.PORT) {
+		const port = String(process.env.PORT);
+		const swap = (p) => typeof p == "string" ? p.replace(/^\d+/, port) : p;
+		data.config.port = port;
+		data.config.jestPath = swap(data.config.jestPath);
+		data.config.awayjsPath = swap(data.config.awayjsPath);
+	}
+
 	return data;
 }
 
@@ -222,13 +231,6 @@ function getTestsSettings(pathToTest) {
 	return settings;
 }
 
-function syncSwfToBin(swfName) {
-	const srcSwf = path.join(swfDirectory, swfName + ".swf");
-	const binAssets = path.join(root_directory, "bin", "assets");
-	if (fs.existsSync(srcSwf) && fs.existsSync(binAssets)) {
-		fs.copyFileSync(srcSwf, path.join(binAssets, swfName + ".swf"));
-	}
-}
 
 function evaluateTest(testData, recordetData, dir) {
 	if (!testData) {
@@ -637,7 +639,6 @@ app.post("/addSwf", function (req, res) {
 	try {
 		fs.mkdirSync(swfDirectory, { recursive: true });
 		fs.writeFileSync(path.join(swfDirectory, name + ".swf"), data);
-		syncSwfToBin(name);
 		if (body.tags !== undefined) {
 			const testDir = path.join(testsDirectory, name);
 			fs.mkdirSync(testDir, { recursive: true });
@@ -691,7 +692,6 @@ app.post("/createTest", function (req, res) {
 			return;
 		}
 		if (parsed && parsed.ok) {
-			syncSwfToBin(name);
 			res.json(parsed);
 			return;
 		}
@@ -760,14 +760,21 @@ app.post("/saveSource", function (req, res) {
 		return;
 	}
 	const dir = path.join(testSourcesDirectory, swf);
-	if (!fs.existsSync(dir) || !fs.lstatSync(dir).isDirectory()) {
-		fail(res, 404, "test source directory not found: test_sources/" + swf);
+	const singleFile = path.join(testSourcesDirectory, swf + ".as");
+	let target, relPath;
+	if (fs.existsSync(dir) && fs.lstatSync(dir).isDirectory()) {
+		target = path.join(dir, file);
+		relPath = path.posix.join("test_sources", swf, file);
+	} else if (file === swf + ".as" && fs.existsSync(singleFile)) {
+		target = singleFile;
+		relPath = path.posix.join("test_sources", swf + ".as");
+	} else {
+		fail(res, 404, "source file not found: test_sources/" + swf + "/" + file);
 		return;
 	}
 	try {
-		const target = path.join(dir, file);
 		fs.writeFileSync(target, body.content, "utf-8");
-		res.json({ ok: true, swf: swf, file: file, path: path.posix.join("test_sources", swf, file) });
+		res.json({ ok: true, swf: swf, file: file, path: relPath });
 	} catch (e) {
 		fail(res, 500, "could not write source: " + e.message);
 	}
@@ -787,20 +794,12 @@ app.post("/buildTest", function (req, res) {
 		fail(res, 404, "build script not found: test_sources/" + swf + "/build.sh");
 		return;
 	}
-	const env = Object.assign({}, process.env);
-	if (!env.FLEX_HOME && fs.existsSync("/workspace/scratch/sdks/apache-flex-sdk-4.16.1-bin/bin/mxmlc")) {
-		env.FLEX_HOME = "/workspace/scratch/sdks/apache-flex-sdk-4.16.1-bin";
-	}
-	if (!env.JAVA_HOME && fs.existsSync("/workspace/jre/bin/java")) {
-		env.PATH = "/workspace/jre/bin:" + (env.PATH || "");
-	}
-	execFile("bash", [buildSh], { cwd: dir, env: env, maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
+	execFile("bash", [buildSh], { cwd: dir, maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
 		const output = ((stdout || "") + (stderr ? "\n" + stderr : "")).trim();
 		if (err) {
 			fail(res, 500, "Build failed (exit " + (err.code || 1) + ")", { swf: swf, output: output });
 			return;
 		}
-		syncSwfToBin(swf);
 		res.json({
 			ok: true,
 			swf: swf,
@@ -808,6 +807,34 @@ app.post("/buildTest", function (req, res) {
 			output: output,
 		});
 	});
+});
+
+// Copy a test SWF from src/tests to bin/tests (authoring UI button)
+app.post("/copySwfToBin", function (req, res) {
+	const body = req.body || {};
+	const swf = typeof body.swf === "string" ? body.swf.trim().replace(/\.swf$/i, "") : "";
+	if (!isSafeSegment(swf)) {
+		fail(res, 400, "invalid swf id");
+		return;
+	}
+	const srcSwf = path.join(swfDirectory, swf + ".swf");
+	if (!fs.existsSync(srcSwf)) {
+		fail(res, 404, "swf not found: src/tests/" + swf + ".swf");
+		return;
+	}
+	const binDir = path.join(root_directory, "bin");
+	if (!fs.existsSync(binDir)) {
+		fail(res, 404, "bin/ not found, run yarn build:dev first");
+		return;
+	}
+	try {
+		const binTests = path.join(binDir, "tests");
+		fs.mkdirSync(binTests, { recursive: true });
+		fs.copyFileSync(srcSwf, path.join(binTests, swf + ".swf"));
+		res.json({ ok: true, swf: swf, path: "bin/tests/" + swf + ".swf" });
+	} catch (e) {
+		fail(res, 500, "could not copy swf: " + e.message);
+	}
 });
 
 app.post('/uploadImage', function (req, res) {

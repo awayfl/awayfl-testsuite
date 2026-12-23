@@ -360,7 +360,7 @@ function build() {
 				name: swfId,
 				category: '',
 				tags: tagList,
-				swf: 'player/assets/' + swfId + '.swf',
+				swf: 'player/tests/' + swfId + '.swf',
 				meta,
 				settings: Object.assign({}, swfLevel),
 				tests: [],

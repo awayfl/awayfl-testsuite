@@ -6,6 +6,7 @@ import {
   Video,
   Play,
   Trash2,
+  Copy,
   Wifi,
   WifiOff,
   Sun,
@@ -31,6 +32,7 @@ import { PreviewModal } from '../shared/components/PreviewModal';
 import {
   NormalizedServerData,
   deleteTestOnServer,
+  copySwfToBinOnServer,
   fetchServerAll,
   getDefaultApiBase,
   triggerFlashRecorder,
@@ -362,6 +364,15 @@ export const AuthorApp: React.FC = () => {
     }
   };
 
+  const handleCopySwfToBin = async (swfId: string) => {
+    try {
+      const res = await copySwfToBinOnServer(apiBase, swfId);
+      showToast(res.ok && res.data ? `Copied src/tests/${swfId}.swf to ${res.data.path}.` : `Copy failed: ${res.error}`);
+    } catch (err) {
+      showToast(`Copy failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  };
+
   const handleDeleteTest = async (testId: string) => {
     if (!serverData) return;
     const delPath = serverData.deletePaths.get(testId);
@@ -614,6 +625,14 @@ export const AuthorApp: React.FC = () => {
                       />
                       <button
                         type="button"
+                        className="btn"
+                        onClick={() => handleCopySwfToBin(selectedTest.swfId)}
+                        title="Copy src/tests/<name>.swf to bin/tests/<name>.swf for the built player"
+                      >
+                        <Copy size={13} /> Copy SWF to bin
+                      </button>
+                      <button
+                        type="button"
                         className="btn btn-danger"
                         onClick={() => handleDeleteTest(selectedTest.id)}
                         title="Delete this baseline recording"
@@ -647,6 +666,14 @@ export const AuthorApp: React.FC = () => {
                         <Video size={13} /> Record Away
                       </button>
                       <DevServerMenu onRecordDevAway={() => openAwayRecord(selectedSwf.id, true)} />
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={() => handleCopySwfToBin(selectedSwf.id)}
+                        title="Copy src/tests/<name>.swf to bin/tests/<name>.swf for the built player"
+                      >
+                        <Copy size={13} /> Copy SWF to bin
+                      </button>
                     </>
                   }
                   sourceSection={sourceSectionFor(selectedSwf.id)}

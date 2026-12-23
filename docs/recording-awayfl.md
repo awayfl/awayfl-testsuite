@@ -7,13 +7,13 @@ recordAway records the baseline in the AwayFL test player, no Flash Player neede
 1. Put the SWF at `src/tests/<name>.swf`.
 2. Optional: create `tests/<name>/settings.json` (see below). Without it the defaults
    from `viewer.config.json` apply: `{"onlyTraces":true,"snapShotFrames":0,"stopRecAfterFrame":10}`.
-3. `yarn build:dev` (rebuild after adding or changing a SWF; `bin/assets` is a copy of `src/tests`).
+3. `yarn build:dev` (rebuild after adding or changing a SWF; `bin/tests` is a copy of `src/tests`).
 4. `yarn viewer`, then open the authoring UI at http://localhost:8080/ and press record (AwayFL)
    for the test. Or open
    `http://localhost:8080/bin/index.html?swf=<name>&port=8080` directly.
 5. Recording stops after `stopRecAfterFrame` frames and saves automatically. With
    `stopRecAfterFrame: 0` it runs until you press **Ctrl+E**.
-6. The baseline is saved as `tests/<name>/AwayFL_0/recordetData.json (re-recording overwrites the existing AwayFL_* folder)`
+6. The baseline is saved as `tests/<name>/AwayFL_0/recordetData.json` (re-recording overwrites the existing `AwayFL_*` folder)
    (plus `recordetSnapshot_*.png` for snapshots).
 7. Check it: `yarn test -t "<name>"`.
 

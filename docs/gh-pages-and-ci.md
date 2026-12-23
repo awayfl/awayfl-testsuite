@@ -16,8 +16,8 @@ dist-pages/
   index.html                      ui/dist-status/ if built, otherwise a fallback page reading data/manifest.json
   assets/...                      files of ui/dist-status/
   data/manifest.json
-  data/tests/<category>/<swf>/<test>.json
-  data/tests/<category>/<swf>/<test>/{recordetSnapshot_N,testSnapshot_N,screenshotDiff_N}.png
+  data/tests/<swf>/<test>.json
+  data/tests/<swf>/<test>/{recordetSnapshot_N,testSnapshot_N,screenshotDiff_N}.png
   player/                         copy of bin/
   .nojekyll
 ```
@@ -30,7 +30,7 @@ Options:
 - `--clean`: delete `testData.json`, `testSnapshot_*.png` and `screenshotDiff_*.png` of all tests
   (run before the tests).
 
-Preview links are `player/index.html?swf=<category>/<swf>` without a `port` parameter, so the
+Preview links are `player/index.html?swf=<swf>` without a `port` parameter, so the
 player just plays the SWF.
 
 ## Manifest (`schemaVersion: 1`)

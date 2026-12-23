@@ -35,7 +35,7 @@ containing `TraceOutputFileEnable=1` (`ErrorReportingEnable=1` is useful too):
 2. `yarn viewer`, then press record (Flash Player) in the authoring UI, or call
    `GET /FlashRecorder?swf=<name>&port=8080`.
 3. The debug projector opens the SWF. Close it when the SWF has finished.
-4. The server reads `flashlog.txt` and writes `tests/<name>/FP_0/recordetData.json (re-recording overwrites the existing FP_* folder)`.
+4. The server reads `flashlog.txt` and writes `tests/<name>/FP_0/recordetData.json` (re-recording overwrites the existing `FP_*` folder).
 
 With `onlyTraces: true` the SWF is loaded directly and all traces go into one frame.
 With `onlyTraces: false` the server loads the shell `src/flashrecorder/flashrecorder.swf`.

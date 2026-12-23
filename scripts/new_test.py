@@ -4,7 +4,6 @@
 import argparse
 import json
 import re
-import shutil
 import stat
 import subprocess
 import sys
@@ -54,16 +53,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 
-# Resolve mxmlc: $FLEX_HOME/bin/mxmlc, PATH, or default box SDK
+# Resolve mxmlc: $FLEX_HOME/bin/mxmlc or PATH
 if [ -n "${{FLEX_HOME:-}}" ]; then
   MXMLC="$FLEX_HOME/bin/mxmlc"
   SDK_HOME="$FLEX_HOME"
 elif command -v mxmlc >/dev/null 2>&1; then
   MXMLC="$(command -v mxmlc)"
   SDK_HOME="$(cd "$(dirname "$MXMLC")/.." && pwd)"
-elif [ -x "/workspace/scratch/sdks/apache-flex-sdk-4.16.1-bin/bin/mxmlc" ]; then
-  SDK_HOME="/workspace/scratch/sdks/apache-flex-sdk-4.16.1-bin"
-  MXMLC="$SDK_HOME/bin/mxmlc"
 else
   echo "mxmlc not found. Install Apache Flex SDK 4.16.1 and set FLEX_HOME to its directory, or put mxmlc on PATH." >&2
   exit 1
@@ -71,8 +67,6 @@ fi
 
 if [ -n "${{JAVA_HOME:-}}" ]; then
   export PATH="$JAVA_HOME/bin:$PATH"
-elif ! command -v java >/dev/null 2>&1 && [ -x "/workspace/jre/bin/java" ]; then
-  export PATH="/workspace/jre/bin:$PATH"
 fi
 
 export PLAYERGLOBAL_HOME="${{PLAYERGLOBAL_HOME:-$SDK_HOME/frameworks/libs/player}}"
@@ -181,9 +175,6 @@ def main() -> int:
                     print(compiler_output, file=sys.stderr)
             return proc.returncode
         built = True
-        bin_assets = ROOT / "bin" / "assets"
-        if bin_assets.is_dir() and swf_path.exists():
-            shutil.copy2(swf_path, bin_assets / f"{name}.swf")
 
     result = {
         "ok": True,

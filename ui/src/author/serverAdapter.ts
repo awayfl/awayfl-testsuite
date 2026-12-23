@@ -93,11 +93,12 @@ export function getDefaultApiBase(): string {
   const saved = localStorage.getItem('awayfl-author-api');
   if (saved) return saved.replace(/\/+$/, '');
 
-  // served by the viewer itself on its default port 8080
-  if (window.location.port === '8080') {
-    return window.location.origin;
+  // Vite dev servers are not the viewer
+  if (window.location.port === '5173' || window.location.port === '5174') {
+    return 'http://localhost:8080';
   }
-  return 'http://localhost:8080';
+  // served by the viewer itself (any port)
+  return window.location.origin;
 }
 
 function buildFrameDiffs(
@@ -664,6 +665,21 @@ export async function buildTestOnServer(
       swfPath: String(body.swfPath ?? `src/tests/${swf}.swf`),
       output: output ?? '',
     },
+  };
+}
+
+/** POST /copySwfToBin { swf } - copies src/tests/<swf>.swf to bin/tests/<swf>.swf */
+export async function copySwfToBinOnServer(
+  apiBase: string,
+  swf: string
+): Promise<ApiResult<{ swf: string; path: string }>> {
+  const { status, body } = await postJson(`${apiBase}/copySwfToBin`, { swf });
+  if (status < 200 || status >= 300 || body.ok === false) {
+    return { ok: false, error: errorText(body, `HTTP ${status} copying SWF`) };
+  }
+  return {
+    ok: true,
+    data: { swf: String(body.swf ?? swf), path: String(body.path ?? `bin/tests/${swf}.swf`) },
   };
 }
 

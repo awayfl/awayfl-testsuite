@@ -101,7 +101,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({
     setFeedback(null);
     try {
       if (await save()) {
-        setFeedback({ kind: 'success', text: `Saved test_sources/${swfId}/${file}` });
+        setFeedback({ kind: 'success', text: `Saved ${files.find((f) => f.name === file)?.path ?? `test_sources/${swfId}/${file}`}` });
       }
     } catch (err) {
       setFeedback({ kind: 'error', text: err instanceof Error ? err.message : String(err) });
@@ -166,7 +166,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({
             ))}
           </select>
         ) : (
-          file && <span className="mono" style={{ fontWeight: 400, color: 'var(--text-muted)' }}>test_sources/{swfId}/{file}</span>
+          file && <span className="mono" style={{ fontWeight: 400, color: 'var(--text-muted)' }}>{files.find((f) => f.name === file)?.path ?? `test_sources/${swfId}/${file}`}</span>
         )}
         {dirty && <span className="mini-badge untested">unsaved</span>}
         <span style={{ flex: 1 }} />

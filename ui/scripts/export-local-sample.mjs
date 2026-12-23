@@ -4,10 +4,12 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UI_DIR = path.resolve(__dirname, '..');
 const REPO_ROOT = path.resolve(UI_DIR, '..');
+const { getActiveBaseline } = createRequire(import.meta.url)(path.join(REPO_ROOT, 'test_helpers', 'baseline.js'));
 
 function parseArgs(argv) {
   const args = { out: path.join(UI_DIR, 'public', 'data'), synthetic: 0 };
@@ -28,29 +30,6 @@ function emptyCounts() {
 function addCount(c, status) {
   c.total += 1;
   c[status] += 1;
-}
-
-// Same rule as test_helpers/baseline.js: settings.baseline if present, else latest FP_*, else latest AwayFL_*.
-function pickActiveBaseline(testDir, settings) {
-  if (!fs.existsSync(testDir)) return null;
-  const folders = fs
-    .readdirSync(testDir)
-    .filter((n) => !n.startsWith('.') && !n.startsWith('_'))
-    .filter((n) => {
-      const p = path.join(testDir, n);
-      return fs.lstatSync(p).isDirectory() && fs.existsSync(path.join(p, 'recordetData.json'));
-    })
-    .sort();
-  if (!folders.length) return null;
-  const explicit = typeof settings.baseline === 'string' ? settings.baseline.trim() : '';
-  if (explicit && folders.includes(explicit)) return explicit;
-  const latest = (prefix) => {
-    const m = folders.filter((n) => n.startsWith(prefix));
-    if (!m.length) return null;
-    m.sort((a, b) => (parseInt(a.slice(prefix.length), 10) || 0) - (parseInt(b.slice(prefix.length), 10) || 0) || a.localeCompare(b));
-    return m[m.length - 1];
-  };
-  return latest('FP_') || latest('AwayFL_') || folders[0];
 }
 
 function unwrapSettings(raw) {
@@ -314,7 +293,7 @@ function exportRealData(outDir) {
     const swfCounts = emptyCounts();
     const swfTestIds = [];
     const preview = `player/index.html?swf=${encodeURIComponent(swfFile.id)}`;
-    const activeBaseline = pickActiveBaseline(swfTestDir, mergedSettings);
+    const activeBaseline = getActiveBaseline(swfTestDir, mergedSettings);
 
     if (fs.existsSync(swfTestDir)) {
       for (const entryName of fs.readdirSync(swfTestDir).sort()) {
@@ -434,7 +413,7 @@ function exportRealData(outDir) {
       id: swfFile.id,
       name,
       category: '',
-      swf: `player/assets/${swfFile.id}.swf`,
+      swf: `player/tests/${swfFile.id}.swf`,
       swfBytes: swfFile.size,
       meta: {
         asVersion: headerInfo?.asVersion ?? null,
@@ -604,7 +583,7 @@ function exportSyntheticData(outDir, count) {
       id: swfId,
       name: swfName,
       category: '',
-      swf: `player/assets/${swfId}.swf`,
+      swf: `player/tests/${swfId}.swf`,
       swfBytes: 4096 + (i % 50) * 1024,
       meta: { asVersion, swfVersion: asVersion === 3 ? 32 : 15, frameRate: 24, width: 550, height: 400, source: 'swfHeader' },
       settings: { onlyTraces: true, snapShotFrames: 0, stopRecAfterFrame: 10, tags: itemTags },

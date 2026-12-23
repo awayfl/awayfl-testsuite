@@ -96,15 +96,20 @@ Lists and reads editable `.as` source files in `test_sources/<name>/`.
 - `404`: no editable AS3 source found.
 
 ### `POST /saveSource`
-Saves edited AS3 source back to `test_sources/<swf>/<file>`.
+Saves edited AS3 source back to `test_sources/<swf>/<file>` or the single-file source `test_sources/<swf>.as`.
 - Request JSON: `{ "swf": "<name>", "file": "<name>.as", "content": "..." }` (`file` defaults to `<swf>.as`)
 - `200`: `{ "ok": true, "swf": "<name>", "file": "<name>.as", "path": "test_sources/<name>/<name>.as" }`
 
 ### `POST /buildTest`
-Runs `test_sources/<swf>/build.sh` (`mxmlc`) and syncs `src/tests/<swf>.swf` to `bin/assets/` if built.
+Runs `test_sources/<swf>/build.sh` (`mxmlc`). The SWF is written to `src/tests/<swf>.swf`; use `POST /copySwfToBin` to copy it to `bin/tests/`.
 - Request JSON: `{ "swf": "<name>" }`
 - `200`: `{ "ok": true, "swf": "<name>", "swfPath": "src/tests/<name>.swf", "output": "..." }`
 - `500`: `{ "ok": false, "error": "Build failed (exit N)", "swf": "<name>", "output": "<full compiler stdout+stderr>" }`
+
+### `POST /copySwfToBin`
+Copies `src/tests/<swf>.swf` to `bin/tests/<swf>.swf` for the built player. Nothing copies automatically; the authoring UI has a **Copy SWF to bin** button.
+- Request JSON: `{ "swf": "<name>" }`
+- `200`: `{ "ok": true, "swf": "<name>", "path": "bin/tests/<name>.swf" }`
 
 ### `POST /addSwf`
 Uploads an existing compiled SWF (separate from `/createTest`).
