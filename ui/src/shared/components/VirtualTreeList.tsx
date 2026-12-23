@@ -12,6 +12,18 @@ interface VirtualTreeListProps {
   onSelect: (sel: Selection) => void;
 }
 
+/** FP for FP_* recordings, AFL for AwayFL_*, none without an active baseline. */
+function baselineKind(name: string | undefined): 'fp' | 'afl' | 'none' {
+  if (name?.startsWith('FP_')) return 'fp';
+  if (name?.startsWith('AwayFL_')) return 'afl';
+  return 'none';
+}
+
+function baselineLabel(name: string | undefined): string {
+  const kind = baselineKind(name);
+  return kind === 'fp' ? 'FP' : kind === 'afl' ? 'AFL' : 'none';
+}
+
 export const VirtualTreeList: React.FC<VirtualTreeListProps> = ({ rows, selectedSwfId, onSelect }) => {
   const parentRef = useRef<HTMLDivElement | null>(null);
 
@@ -66,6 +78,12 @@ export const VirtualTreeList: React.FC<VirtualTreeListProps> = ({ rows, selected
                     {result.message}
                   </span>
                 )}
+              </span>
+              <span
+                className={`mini-badge baseline-${baselineKind(result?.name)}`}
+                title={result ? `Active baseline: ${result.name}` : 'No baseline'}
+              >
+                {baselineLabel(result?.name)}
               </span>
               {asVersion && <span className={`mini-badge as${asVersion}`}>AS{asVersion}</span>}
             </div>

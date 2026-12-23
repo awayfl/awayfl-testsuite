@@ -465,7 +465,7 @@ app.get("/FlashRecorder", function (req, res) {
 				player: "flashplayer",
 				duration: Date.now() - startRecTime,
 				date: new Date().toLocaleString(),
-				url: req.query.testURL,
+				url: req.query.testURL || "index",
 				swf: swfName,
 				settings: settings,
 				frames: frames,

@@ -1,0 +1,11 @@
+{
+	"onlyTraces": true,
+	"snapShotFrames": 0,
+	"stopRecAfterFrame": 25,
+	"tags": [
+		"masks",
+		"bitmapdata_draw",
+		"traces"
+	],
+	"baseline": "FP_0"
+}

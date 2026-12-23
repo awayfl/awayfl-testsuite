@@ -1,0 +1,12 @@
+{
+	"onlyTraces": true,
+	"snapShotFrames": 0,
+	"stopRecAfterFrame": 12,
+	"tags": [
+		"scale9",
+		"hit_test",
+		"shapes",
+		"traces"
+	],
+	"baseline": "FP_0"
+}

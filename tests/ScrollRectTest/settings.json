@@ -1,0 +1,13 @@
+{
+	"onlyTraces": false,
+	"snapShotFrames": 6,
+	"stopRecAfterFrame": 8,
+	"tags": [
+		"scroll_rect",
+		"masks",
+		"cache_as_bitmap",
+		"filters",
+		"pixel_matching"
+	],
+	"baseline": "AwayFL_0"
+}

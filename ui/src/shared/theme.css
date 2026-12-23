@@ -540,6 +540,9 @@ a:hover {
 .mini-badge.untested { background: var(--untested-bg); color: var(--untested); }
 .mini-badge.as2 { background: rgba(167, 139, 250, 0.14); color: var(--as2); }
 .mini-badge.as3 { background: rgba(56, 189, 248, 0.14); color: var(--as3); }
+.mini-badge.baseline-fp { background: rgba(251, 146, 60, 0.16); color: #fb923c; }
+.mini-badge.baseline-afl { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+.mini-badge.baseline-none { background: var(--untested-bg); color: var(--untested); }
 
 /* Buttons */
 .btn {

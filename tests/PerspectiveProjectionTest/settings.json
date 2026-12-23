@@ -1,0 +1,11 @@
+{
+	"onlyTraces": true,
+	"snapShotFrames": 0,
+	"stopRecAfterFrame": 5,
+	"tags": [
+		"geom",
+		"perspective",
+		"traces"
+	],
+	"baseline": "FP_0"
+}

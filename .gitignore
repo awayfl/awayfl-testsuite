@@ -36,3 +36,4 @@ tests/_temp/
 
 # Machine-specific viewer settings
 viewer.config.local.json
+test_helpers/flashplayer_debugger

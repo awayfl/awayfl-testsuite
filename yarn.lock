@@ -12,26 +12,26 @@
     random-seed "^0.3.0"
 
 "@awayfl/avm2@^0.2.0":
-  version "0.2.244"
-  resolved "https://registry.yarnpkg.com/@awayfl/avm2/-/avm2-0.2.244.tgz#5dd542f224b6b108acb9c503b38f22049d18725b"
-  integrity sha512-GIyc5wJux8OGajfTkKkBMhPvexoGYrc1v3ECA+G5AwClMDwQ50VxQdWDmQch9erEf4FyODZGkTAcRy8G+ihphw==
+  version "0.2.246"
+  resolved "https://registry.yarnpkg.com/@awayfl/avm2/-/avm2-0.2.246.tgz#f421994054e4089061b9f6962ca39e23326067f3"
+  integrity sha512-EGkC/Roq8Zrb9gWLMewQb/ZzneaSWZfEsK/FkqXgTfnEV0mSi24HZRpA3kV1lGLYc8c3h/dNyYjrpatcUL413Q==
   dependencies:
     xregexp "^4.4.0"
 
 "@awayfl/awayfl-player@^0.2.0":
-  version "0.2.56"
-  resolved "https://registry.yarnpkg.com/@awayfl/awayfl-player/-/awayfl-player-0.2.56.tgz#acb275052ebaf9c1b0ffd59faceefbfa2a83eaec"
-  integrity sha512-y3k9D1pAEgfDGW3ocsZihW/fqGBRlcymLb/a/uviexnHgEirW4TyMuUJIALgYOYkwR9+Owbl0i0+WY5SVTcXdg==
+  version "0.2.57"
+  resolved "https://registry.yarnpkg.com/@awayfl/awayfl-player/-/awayfl-player-0.2.57.tgz#ab6756bdf23ebc22bece06c2c0ec348b7bef45b6"
+  integrity sha512-dE2sxQ+KYXLigFTVSGgoJTanGsSvB8NkzAay/c5sbGKblXIt7ASIPN9pjMoHQo7fdSydtUO7isuw/IljFNolhg==
 
 "@awayfl/playerglobal@^0.2.0":
-  version "0.2.473"
-  resolved "https://registry.yarnpkg.com/@awayfl/playerglobal/-/playerglobal-0.2.473.tgz#e5cf47156caacaae9bf214781b89c01016c93810"
-  integrity sha512-Nz+C5EIcQOOHFQ6CLNawoBhPpw/KR15c4/BzDTztUjWk+/B0NsYJhceWLjMXvVPLoSkDGnFEorLRkmwAcX6ivQ==
+  version "0.2.475"
+  resolved "https://registry.yarnpkg.com/@awayfl/playerglobal/-/playerglobal-0.2.475.tgz#25d28d6a9bed76c370eba516fb6dac04ee8ea3ec"
+  integrity sha512-NyOo5vO4SPYcexo4N4vD1JmGeyDH4XiDHKGZ812kgm7aTt2Yg3OYfiCtvG9XLdujYG34+AP1EyvwCok9WPhncQ==
 
 "@awayfl/swf-loader@^0.4.0":
-  version "0.4.139"
-  resolved "https://registry.yarnpkg.com/@awayfl/swf-loader/-/swf-loader-0.4.139.tgz#0f43a2e77613752e34e0617179622b100ee7e184"
-  integrity sha512-fxNB+GoTEWszVMs2ih8/n0HVrZ1yJjrc9iVA5P2aygqnMiXN1OkmlGUrTMlNfpGZGovYad7jHB7dRWDQz3WByQ==
+  version "0.4.140"
+  resolved "https://registry.yarnpkg.com/@awayfl/swf-loader/-/swf-loader-0.4.140.tgz#ffa04ef240ceb163d72c154e7bddc8c7f6fa23cf"
+  integrity sha512-lYjN9j5iyzvEMI6xZTSy8Hm0SYzUxwsK46MMt5BEhGzr7LdiwBgFKzsufwxNykqhG2xzdOmWCfL0NwoxQQAK9Q==
 
 "@awayjs/core@^0.9.0":
   version "0.9.68"
@@ -69,9 +69,9 @@
   integrity sha512-hlMXXjH4zdxUZZw9pgdfnVYbA/r89llJpx+xKNB57ui0IAYRvYFhpa0zpmSKEzGNJUaiwon/xVeHsLPaMWRfpg==
 
 "@awayjs/view@^0.6.0":
-  version "0.6.105"
-  resolved "https://registry.yarnpkg.com/@awayjs/view/-/view-0.6.105.tgz#417a7ae4f75bba59ae213143a274ce8cf22a12c6"
-  integrity sha512-m5o8HBZpdiPZaieeM/MRmtHUjXpwFpjvHAJIjozQw1w4EUbI4I4QUAn/nEoVXPLbMoR2j6LbxZSTfhg3/D+o8w==
+  version "0.6.106"
+  resolved "https://registry.yarnpkg.com/@awayjs/view/-/view-0.6.106.tgz#2813d6bad220f5eb907877cf012160cd743d912c"
+  integrity sha512-qFyn0sD9gokp9nrI5giNPVKmgWhul0twgUnImwi73xsTBOo+hV5viaMEEnNGNLuxDu9Q9MPQa7xOt15asfrn1A==
 
 "@babel/code-frame@^7.0.0", "@babel/code-frame@^7.10.4":
   version "7.10.4"

@@ -1,0 +1,13 @@
+{
+	"onlyTraces": false,
+	"snapShotFrames": 4,
+	"stopRecAfterFrame": 6,
+	"tags": [
+		"color_transform",
+		"filters",
+		"masks",
+		"stage_rendering",
+		"pixel_matching"
+	],
+	"baseline": "AwayFL_0"
+}

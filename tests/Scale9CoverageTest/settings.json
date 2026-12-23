@@ -1,0 +1,13 @@
+{
+	"onlyTraces": false,
+	"snapShotFrames": 4,
+	"stopRecAfterFrame": 6,
+	"tags": [
+		"scale9",
+		"shapes",
+		"strokes",
+		"stage_rendering",
+		"pixel_matching"
+	],
+	"baseline": "AwayFL_0"
+}

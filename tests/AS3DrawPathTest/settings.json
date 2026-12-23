@@ -1,0 +1,12 @@
+{
+	"onlyTraces": false,
+	"snapShotFrames": 1,
+	"stopRecAfterFrame": 3,
+	"tags": [
+		"shapes",
+		"graphics",
+		"stage_rendering",
+		"pixel_matching"
+	],
+	"baseline": "FP_0"
+}

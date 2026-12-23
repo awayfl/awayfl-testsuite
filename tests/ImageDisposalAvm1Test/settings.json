@@ -1,0 +1,12 @@
+{
+	"onlyTraces": true,
+	"snapShotFrames": 0,
+	"stopRecAfterFrame": 10,
+	"tags": [
+		"bitmaps",
+		"memory",
+		"avm1",
+		"traces"
+	],
+	"baseline": "FP_0"
+}

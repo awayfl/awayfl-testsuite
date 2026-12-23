@@ -1,0 +1,1 @@
+{"player":"awayflplayer","duration":846,"date":"12/23/2026, 3:19:12 AM","url":"index","swf":"ImageDisposalAvm1Test","settings":{"onlyTraces":true,"snapShotFrames":0,"stopRecAfterFrame":10,"tags":["bitmaps","memory","avm1","traces"],"baseline":"AwayFL_0"},"frames":[{"messages":["IDT1 ready","IDT1 step 1 begin","IDT1 step 1"],"frameIdx":0}],"events":{},"test":"AwayFL_0"}
