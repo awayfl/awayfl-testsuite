@@ -8,9 +8,9 @@ package
    import flash.events.Event;
 
    /**
-    * Equivalent document class for cacheFilterPadTest.swf.
-    * The published SWF is a timeline version of this display list
-    * (see write_swf.py). Stage 550x400, background 0x2266BB.
+    * Document class of the published CacheFilterPadTest.swf (mxmlc build).
+    * Ported from the timeline version in write_swf.py.
+    * Stage 550x400, background 0x2266BB.
     */
    public class CacheFilterPadTest extends Sprite
    {

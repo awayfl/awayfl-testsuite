@@ -4,9 +4,9 @@
 Each BitmapData has a unique size (130 + n) x (80 + n) for case n.
 (The timeline variables are nulled rather than deleted: delete did not
 remove them in the player at the time of writing.)
-Frame 1 creates the cases, stops, and sets _root.onMouseDown. The first click
-runs the release (like imageDisposalTest, which releases on a click) and
-removes the handler. An empty _root.onMouseMove makes the player drop the clips it
+Frame 1 creates the cases, stops, and sets _root.onMouseDown and
+_root.onEnterFrame. The release runs on the third enterFrame, or on the first
+click if that comes earlier, and only once. An empty _root.onMouseMove makes the player drop the clips it
 kept from the click once the pointer moves.
   1 attached to a clip, clip removed and variable set to null -> expect cleared
   2 attached to a clip that stays                         -> expect kept
@@ -22,6 +22,7 @@ def bo(v): return b'\x05' + (b'\x01' if v else b'\x00')
 def null(): return b'\x02'
 def push(*items): d = b''.join(items); return b'\x96' + struct.pack('<H', len(d)) + d
 GETVAR, SETVAR, GETMEM, SETMEM = b'\x1c', b'\x1d', b'\x4e', b'\x4f'
+ADD2, EQUALS2, NOT, RETURN = b'\x47', b'\x49', b'\x12', b'\x3e'
 CALLMETH, NEWMETH, POP, DELETE2, TRACE, STOP = b'\x52', b'\x53', b'\x17', b'\x3b', b'\x26', b'\x07'
 
 def call(obj, meth, *args):
@@ -67,7 +68,11 @@ def root_call(name, meth):
 def root_null(name):
     return push(s('_root')) + GETVAR + push(s(name), null()) + SETMEM
 
-release = trace('IDT1 step 1 begin')
+# run once: if (_root.idtDone) return; _root.idtDone = true;
+release = push(s('_root')) + GETVAR + push(s('idtDone')) + GETMEM + NOT
+release += b'\x9d' + struct.pack('<Hh', 2, 1) + RETURN
+release += push(s('_root')) + GETVAR + push(s('idtDone'), bo(True)) + SETMEM
+release += trace('IDT1 step 1 begin')
 release += root_call('mc1', 'removeMovieClip') + root_null('bm1')
 release += root_call('bm3', 'dispose') + root_call('mc3', 'removeMovieClip') + root_null('bm3')
 release += root_call('mc4', 'clear') + root_null('bm4')
@@ -76,9 +81,28 @@ release += trace('IDT1 step 1')
 # one click only
 release += root_null('onMouseDown')
 
-# _root.onMouseDown = function () { release }
-frame1 += push(s('_root')) + GETVAR + push(s('onMouseDown'))
+frame1 += push(s('idtDone'), bo(False)) + SETVAR
+frame1 += push(s('idtFrame'), i(0)) + SETVAR
+
+# _root.idtRelease = function () { release }
+frame1 += push(s('_root')) + GETVAR + push(s('idtRelease'))
 frame1 += b'\x9b' + struct.pack('<H', 5) + b'\x00' + struct.pack('<HH', 0, len(release)) + release
+frame1 += SETMEM
+
+# _root.onMouseDown = _root.idtRelease
+frame1 += push(s('_root')) + GETVAR + push(s('onMouseDown'))
+frame1 += push(s('_root')) + GETVAR + push(s('idtRelease')) + GETMEM
+frame1 += SETMEM
+
+# _root.onEnterFrame: count frames, call _root.idtRelease() on the third
+enter = push(s('_root')) + GETVAR + push(s('idtFrame'))
+enter += push(s('_root')) + GETVAR + push(s('idtFrame')) + GETMEM
+enter += push(i(1)) + ADD2 + SETMEM
+call_release = push(i(0), s('_root')) + GETVAR + push(s('idtRelease')) + CALLMETH + POP
+enter += push(s('_root')) + GETVAR + push(s('idtFrame')) + GETMEM + push(i(3)) + EQUALS2 + NOT
+enter += b'\x9d' + struct.pack('<Hh', 2, len(call_release)) + call_release
+frame1 += push(s('_root')) + GETVAR + push(s('onEnterFrame'))
+frame1 += b'\x9b' + struct.pack('<H', 5) + b'\x00' + struct.pack('<HH', 0, len(enter)) + enter
 frame1 += SETMEM
 
 # The player keeps the clips it collected for the last mouse event until the next mouse event of a type
