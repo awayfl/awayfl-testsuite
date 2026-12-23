@@ -1,0 +1,11 @@
+{
+	"onlyTraces": true,
+	"snapShotFrames": 0,
+	"stopRecAfterFrame": 5,
+	"tags": [
+		"avm2",
+		"stage3d",
+		"traces"
+	],
+	"baseline": "FP_0"
+}
