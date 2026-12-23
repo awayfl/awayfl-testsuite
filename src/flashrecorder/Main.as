@@ -108,7 +108,7 @@ import flash.system.ApplicationDomain;
 			}
 			else{
 				
-				request = new URLRequest("http://localhost:1111/test.swf?x");
+				request = new URLRequest("http://localhost:8080/test.swf?x");
 			}
 			//var loader_context:LoaderContext = new LoaderContext();
 			//if (Security.sandboxType!='localTrusted') 
@@ -192,7 +192,7 @@ import flash.system.ApplicationDomain;
 				 var header:URLRequestHeader = new URLRequestHeader("Content-type", "application/octet-stream")
 				var url_request:URLRequest = new URLRequest();
 				 url_request.requestHeaders.push(header)
-				url_request.url = "http://localhost:1111/uploadFromFlash?name=something/test/test";
+				url_request.url = "http://localhost:8080/uploadFromFlash?name=something/test/test";
 				url_request.contentType = "binary/octet-stream";
 				url_request.method = URLRequestMethod.POST;				
 				url_request.data = myByteArray;

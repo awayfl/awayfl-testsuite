@@ -1,0 +1,19 @@
+{
+	"port":"8080",
+	"jestPath":"8080/bin/",
+	"awayjsPath":"8080/bin/",
+	"awayjsWatchPath":"8081/",
+    "pathToFPLogs":"",
+    "pathToFPDebugger":"",
+	"pathToFlashRecorderSWF": "src/flashrecorder/flashrecorder.swf",
+	"testsDirectoryRoot":"tests/",
+	"srcDirectoryRoot":"src/tests/",
+	"awayflEntryHtml":"index",
+	"useGameConfigForSrc":false,
+	"defaultSettings":{
+		"onlyTraces":true,
+		"snapShotFrames":0,
+		"stopRecAfterFrame":10
+	}
+
+}

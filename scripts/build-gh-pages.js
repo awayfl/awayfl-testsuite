@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const { execSync } = require('child_process');
+const { getActiveBaseline, listRecordingFolders } = require('../test_helpers/baseline');
 
 const root = path.join(__dirname, '..');
 const out = path.join(root, 'dist-pages');
@@ -41,27 +42,35 @@ function git(cmd) {
 
 // ---------- test discovery ----------
 
-function listTests() {
+function listActiveBaselines() {
 	const found = [];
-	const walk = (dir) => {
-		for (const name of fs.readdirSync(dir).sort()) {
-			const p = path.join(dir, name);
-			if (!fs.statSync(p).isDirectory()) continue;
-			if (fs.existsSync(path.join(p, 'recordetData.json'))) found.push(p);
-			else walk(p);
-		}
-	};
-	walk(testsRoot);
+	if (!fs.existsSync(testsRoot)) return found;
+	for (const name of fs.readdirSync(testsRoot).sort()) {
+		if (name.startsWith('.') || name.startsWith('_')) continue;
+		const testDir = path.join(testsRoot, name);
+		if (!fs.statSync(testDir).isDirectory()) continue;
+		const swfSettings = readJSON(path.join(testDir, 'settings.json')) || {};
+		const baseline = getActiveBaseline(testDir, unwrapSettings(swfSettings));
+		if (!baseline) continue;
+		found.push({ swfId: name, testName: baseline, dir: path.join(testDir, baseline), testDir });
+	}
 	return found;
 }
 
 function cleanOutputs() {
 	let n = 0;
-	for (const dir of listTests()) {
-		for (const f of fs.readdirSync(dir)) {
-			if (f == 'testData.json' || /^(testSnapshot_|screenshotDiff_).*\.png$/.test(f)) {
-				fs.unlinkSync(path.join(dir, f));
-				n++;
+	if (!fs.existsSync(testsRoot)) return;
+	for (const name of fs.readdirSync(testsRoot).sort()) {
+		if (name.startsWith('.') || name.startsWith('_')) continue;
+		const testDir = path.join(testsRoot, name);
+		if (!fs.statSync(testDir).isDirectory()) continue;
+		for (const rec of listRecordingFolders(testDir)) {
+			const dir = path.join(testDir, rec);
+			for (const f of fs.readdirSync(dir)) {
+				if (f == 'testData.json' || /^(testSnapshot_|screenshotDiff_).*\.png$/.test(f)) {
+					fs.unlinkSync(path.join(dir, f));
+					n++;
+				}
 			}
 		}
 	}
@@ -96,12 +105,12 @@ function parseSWFHeader(file) {
 		let body;
 		if (sig == 'FWS') body = raw.slice(8);
 		else if (sig == 'CWS') body = zlib.inflateSync(raw.slice(8));
-		else if (sig == 'ZWS') body = zlib.unzipSync ? null : null;
+		else if (sig == 'ZWS') body = null;
 		if (!body) return null;
 		const rect = readRect(body, 0);
 		let p = rect.bytes;
 		const frameRate = body.readUInt16LE(p) / 256;
-		p += 4; // frameRate + frameCount
+		p += 4;
 		let asVersion = null;
 		let sawFileAttributes = false;
 		while (p + 2 <= body.length) {
@@ -134,8 +143,8 @@ function unwrapSettings(s) {
 	if (s && s.settings && typeof s.settings == 'object') return s.settings;
 	return s || {};
 }
-function tagsFor(settings, category) {
-	return Array.isArray(settings.tags) && settings.tags.length ? settings.tags.slice() : [category];
+function tagsFor(settings) {
+	return Array.isArray(settings.tags) && settings.tags.length ? settings.tags.slice() : [];
 }
 function emptyCounts() {
 	return { total: 0, passed: 0, failed: 0, error: 0, untested: 0 };
@@ -153,9 +162,9 @@ function isoDate(d) {
 		const a = +m[1], b = +m[2];
 		let day, month;
 		if (dottedMatch) { day = a; month = b; }
-		else if (m[7]) { month = a; day = b; } // US format with AM/PM
+		else if (m[7]) { month = a; day = b; }
 		else if (b > 12) { month = a; day = b; }
-		else { day = a; month = b; } // DD/MM/YYYY
+		else { day = a; month = b; }
 		let h = +m[4];
 		if (m[7]) h = (h % 12) + (m[7].toUpperCase() == 'PM' ? 12 : 0);
 		const t = new Date(+m[3], month - 1, day, h, +m[5], +(m[6] || 0));
@@ -165,7 +174,7 @@ function isoDate(d) {
 	return isNaN(t) ? d : new Date(t).toISOString();
 }
 
-// Jest --json results: map "<category>/<swf>/<test>" -> assertion status / failure
+// Jest --json results: map "<swf>/<test>" -> assertion status / failure
 function readJestResults(file) {
 	const map = {};
 	const json = file ? readJSON(file) : null;
@@ -231,23 +240,18 @@ function build() {
 
 	const jestResults = readJestResults(opt('--jest-results'));
 	const summary = Object.assign(emptyCounts(), { swfs: 0, byCategory: {}, byAsVersion: {}, byTag: {} });
-	const categories = {};
 	const tags = {};
 	const swfs = {};
 	const tests = [];
 
-	for (const dir of listTests()) {
-		const rel = path.relative(testsRoot, dir).split(path.sep);
-		const testName = rel.pop();
-		const swfId = rel.join('/');
-		const category = rel.length > 1 ? rel.slice(0, -1).join('/') : rel[0];
+	for (const { swfId, testName, dir, testDir } of listActiveBaselines()) {
 		const id = swfId + '/' + testName;
 		const recorded = readJSON(path.join(dir, 'recordetData.json'));
 		let tested = readJSON(path.join(dir, 'testData.json'));
-		const swfSettings = readJSON(path.join(testsRoot, swfId, 'settings.json')) || {};
+		const swfSettings = readJSON(path.join(testDir, 'settings.json')) || {};
 		const swfLevel = unwrapSettings(swfSettings);
 		const settings = Object.assign({}, unwrapSettings(recorded.settings), swfLevel);
-		const tagList = tagsFor(swfLevel, category);
+		const tagList = tagsFor(swfLevel);
 
 		const swfFile = path.join(srcRoot, swfId + '.swf');
 		const header = parseSWFHeader(swfFile);
@@ -261,7 +265,7 @@ function build() {
 		const crashed = jestFailed && /Exceeded timeout|Protocol error|page crashed|Target closed|Session closed|Navigation/i.test(jr.message);
 		if (crashed) {
 			status = 'error';
-			tested = null; // ignore stale output from an earlier run
+			tested = null;
 			message = /Exceeded timeout/i.test(jr.message) ? 'test timed out' : jr.message.split('\n')[0];
 		} else if (tested) {
 			status = tested.result == 'success' ? 'passed' : 'failed';
@@ -288,7 +292,6 @@ function build() {
 				if (!tested || !hasActual) st = 'missing';
 				else if (testedMessages.indexOf('AWAYFLTEST SNAPSHOT ' + idx + '#FAILED') >= 0) st = 'failed';
 				else st = 'passed';
-				// diff only when this snapshot failed in the current run
 				const failed = st == 'failed' && fs.existsSync(path.join(dir, diff));
 				snapshots.push({
 					index: idx,
@@ -330,7 +333,7 @@ function build() {
 			id,
 			swfId,
 			name: testName,
-			category,
+			category: '',
 			tags: tagList,
 			recordedWith: recorded.player == 'flashplayer' ? 'flashplayer' : 'awayfl',
 			status,
@@ -354,13 +357,14 @@ function build() {
 				: { asVersion: null, swfVersion: null, frameRate: null, width: null, height: null, source: 'recorded' };
 			swfs[swfId] = {
 				id: swfId,
-				name: rel[rel.length - 1],
-				category,
+				name: swfId,
+				category: '',
 				tags: tagList,
-				swf: 'player/assets/' + swfId + '.swf',
+				swf: 'player/tests/' + swfId + '.swf',
 				meta,
 				settings: Object.assign({}, swfLevel),
 				tests: [],
+				activeBaseline: testName,
 				preview,
 				counts: emptyCounts(),
 			};
@@ -369,10 +373,6 @@ function build() {
 		swfs[swfId].tests.push(testName);
 		addCount(swfs[swfId].counts, status);
 
-		if (!categories[category]) categories[category] = { path: category, name: category.split('/').pop(), counts: emptyCounts() };
-		addCount(categories[category].counts, status);
-		if (!summary.byCategory[category]) summary.byCategory[category] = emptyCounts();
-		addCount(summary.byCategory[category], status);
 		const av = asVersion === null ? 'unknown' : String(asVersion);
 		if (!summary.byAsVersion[av]) summary.byAsVersion[av] = emptyCounts();
 		addCount(summary.byAsVersion[av], status);
@@ -407,7 +407,7 @@ function build() {
 			packages,
 		},
 		summary,
-		categories: Object.values(categories),
+		categories: [],
 		tags: Object.values(tags).sort((a, b) => a.name < b.name ? -1 : 1),
 		swfs: Object.values(swfs),
 		tests,
@@ -420,7 +420,7 @@ function build() {
 }
 
 function fallbackHTML() {
-	return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>AwayFL TestSuite status</title>\n<style>\nbody{font-family:sans-serif;margin:20px;color:#222}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left}\n.passed{color:#090}.failed,.error{color:#c00}.untested{color:#888}\n</style>\n</head>\n<body>\n<h1>AwayFL TestSuite status</h1>\n<div id="summary"></div>\n<p><input id="q" placeholder="filter tests" style="width:300px"></p>\n<table><thead><tr><th>test</th><th>status</th><th>tags</th><th>message</th><th></th></tr></thead><tbody id="rows"></tbody></table>\n<script>\nfetch("data/manifest.json").then(r => r.json()).then(m => {\n  const s = m.summary;\n  document.getElementById("summary").textContent = s.total + " tests: " + s.passed + " passed, " + s.failed + " failed, " + s.error + " error, " + s.untested + " untested (commit " + m.run.commit.slice(0, 8) + ")";\n  const rows = document.getElementById("rows");\n  const render = (q) => {\n    rows.innerHTML = "";\n    for (const t of m.tests) {\n      const hay = (t.id + " " + t.tags.join(" ") + " " + t.status).toLowerCase();\n      if (q && !hay.includes(q)) continue;\n      const tr = document.createElement("tr");\n      tr.innerHTML = "<td></td><td class=\\"" + t.status + "\\"></td><td></td><td></td><td><a>preview</a></td>";\n      const td = tr.children;\n      td[0].textContent = t.id; td[1].textContent = t.status; td[2].textContent = t.tags.join(", "); td[3].textContent = t.message || "";\n      td[4].firstChild.href = t.preview;\n      rows.appendChild(tr);\n    }\n  };\n  document.getElementById("q").oninput = (e) => render(e.target.value.toLowerCase());\n  render("");\n});\n<\/script>\n</body>\n</html>\n';
+	return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>AwayFL TestSuite status</title>\n<style>\nbody{font-family:sans-serif;margin:20px;color:#222}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left}\n.passed{color:#090}.failed,.error{color:#c00}.untested{color:#888}\n</style>\n</head>\n<body>\n<h1>AwayFL TestSuite status</h1>\n<div id="summary"></div>\n<p><input id="q" placeholder="filter tests" style="width:300px"></p>\n<table><thead><tr><th>test</th><th>status</th><th>tags</th><th>message</th><th></th></tr></thead><tbody id="rows"></tbody></table>\n<script>\nfetch("data/manifest.json").then(r => r.json()).then(m => {\n  const s = m.summary;\n  document.getElementById("summary").textContent = s.total + " tests: " + s.passed + " passed, " + s.failed + " failed, " + s.error + " error, " + s.untested + " untested (commit " + m.run.commit.slice(0, 8) + ")";\n  const rows = document.getElementById("rows");\n  const render = (q) => {\n    rows.innerHTML = "";\n    for (const t of m.tests) {\n      const hay = (t.id + " " + t.tags.join(" ") + " " + t.status).toLowerCase();\n      if (q && !hay.includes(q)) continue;\n      const tr = document.createElement("tr");\n      tr.innerHTML = "<td></td><td class=\\"" + t.status + "\\"></td><td></td><td></td><td><a>preview</a></td>";\n      const td = tr.children;\n      td[0].textContent = t.id; td[1].textContent = t.status; td[2].textContent = t.tags.join(", "); td[3].textContent = t.message || "";\n      td[4].firstChild.href = t.preview;\n      rows.appendChild(tr);\n    }\n  };\n  document.getElementById("q").oninput = (e) => render(e.target.value.toLowerCase());\n  render("");\n});\n</script>\n</body>\n</html>\n';
 }
 
 if (args.includes('--clean')) cleanOutputs();

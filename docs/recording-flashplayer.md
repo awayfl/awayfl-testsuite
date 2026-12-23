@@ -8,7 +8,7 @@ does not write `trace()` output to `flashlog.txt`).
 The debugger and log locations are resolved in this order:
 
 1. environment variables `FP_DEBUGGER_PATH` and `FP_LOGS_PATH`
-2. `pathToFPDebugger` / `pathToFPLogs` in `TestServerConfig.json`, which are committed as `""` so the platform defaults apply
+2. `pathToFPDebugger` / `pathToFPLogs` in `viewer.config.json`, which are committed as `""` so the platform defaults apply
 3. platform defaults:
 
 | platform | debugger | flashlog.txt |
@@ -16,6 +16,11 @@ The debugger and log locations are resolved in this order:
 | Windows | `test_helpers/flashplayer_32_sa_debug.exe` | `%APPDATA%\Macromedia\Flash Player\Logs\flashlog.txt` |
 | macOS | `/Applications/Flash Player Debugger.app/Contents/MacOS/Flash Player Debugger` | `~/Library/Preferences/Macromedia/Flash Player/Logs/flashlog.txt` |
 | Linux | `test_helpers/flashplayer_debugger` | `~/.macromedia/Flash_Player/Logs/flashlog.txt` |
+
+If the debugger is installed somewhere else, set the `FP_DEBUGGER_PATH` environment variable or
+`pathToFPDebugger` in `viewer.config.json`, for example
+`"pathToFPDebugger": "/Users/me/Applications/Flash Player Debugger.app/Contents/MacOS/Flash Player Debugger"`
+on macOS.
 
 Relative paths are resolved against the project root. Enable trace logging with an `mm.cfg`
 containing `TraceOutputFileEnable=1` (`ErrorReportingEnable=1` is useful too):
@@ -26,17 +31,17 @@ containing `TraceOutputFileEnable=1` (`ErrorReportingEnable=1` is useful too):
 
 ## Steps
 
-1. Put the SWF at `src/tests/<category>/<name>.swf` and set its `settings.json`.
-2. `yarn testServer`, then press record (Flash Player) in the legacy UI, or call
-   `GET /FlashRecorder?swf=<category>/<name>&port=1111`.
+1. Put the SWF at `src/tests/<name>.swf` and set its `settings.json`.
+2. `yarn viewer`, then press record (Flash Player) in the authoring UI, or call
+   `GET /FlashRecorder?swf=<name>&port=8080`.
 3. The debug projector opens the SWF. Close it when the SWF has finished.
-4. The server reads `flashlog.txt` and writes `tests/<category>/<name>/FP_N/recordetData.json`.
+4. The server reads `flashlog.txt` and writes `tests/<name>/FP_0/recordetData.json` (re-recording overwrites the existing `FP_*` folder).
 
 With `onlyTraces: true` the SWF is loaded directly and all traces go into one frame.
 With `onlyTraces: false` the server loads the shell `src/flashrecorder/flashrecorder.swf`.
 
-If the debugger is not found, `/FlashRecorder` returns HTTP 500 with the path it tried and the
-server keeps running.
+If the debugger is not found, `/FlashRecorder` returns HTTP 500 with the path it tried and how to set
+another location. The server keeps running.
 
 ## Known limitations
 

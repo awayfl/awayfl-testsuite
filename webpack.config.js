@@ -157,7 +157,7 @@ const processConfig = (config, rootPath, CopyWebPackPlugin, HTMLWebPackPlugin, B
 	// copy all test swfs
 	plugins.push(new CopyWebPackPlugin({
 		patterns: [
-			{ from: path.join(rootPath, "src", "tests"), to: "assets" },
+			{ from: path.join(rootPath, "src", "tests"), to: "tests" },
 		],
 	}));
 

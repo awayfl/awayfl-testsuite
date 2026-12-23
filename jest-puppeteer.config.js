@@ -17,10 +17,10 @@ module.exports = {
             ...linuxArgs,
         ],
     },
-    // starts the TestServer, or uses the one already running for the UI
+    // starts the viewer, or uses the one already running for the UI
     server: {
-        command: 'node ./TestServer.js',
-        port: 1111,
+        command: 'node ./viewer.js',
+        port: Number(process.env.PORT) || 8080,
         launchTimeout: 30000,
         usedPortAction: 'ignore',
     },

@@ -1,0 +1,9 @@
+{
+	"onlyTraces": false,
+	"snapShotFrames": 1,
+	"stopRecAfterFrame": 1,
+	"tags": [
+		"shapes",
+		"stage_rendering"
+	]
+}

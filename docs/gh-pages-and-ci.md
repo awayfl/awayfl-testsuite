@@ -16,8 +16,8 @@ dist-pages/
   index.html                      ui/dist-status/ if built, otherwise a fallback page reading data/manifest.json
   assets/...                      files of ui/dist-status/
   data/manifest.json
-  data/tests/<category>/<swf>/<test>.json
-  data/tests/<category>/<swf>/<test>/{recordetSnapshot_N,testSnapshot_N,screenshotDiff_N}.png
+  data/tests/<swf>/<test>.json
+  data/tests/<swf>/<test>/{recordetSnapshot_N,testSnapshot_N,screenshotDiff_N}.png
   player/                         copy of bin/
   .nojekyll
 ```
@@ -30,7 +30,7 @@ Options:
 - `--clean`: delete `testData.json`, `testSnapshot_*.png` and `screenshotDiff_*.png` of all tests
   (run before the tests).
 
-Preview links are `player/index.html?swf=<category>/<swf>` without a `port` parameter, so the
+Preview links are `player/index.html?swf=<swf>` without a `port` parameter, so the
 player just plays the SWF.
 
 ## Manifest (`schemaVersion: 1`)
@@ -58,8 +58,8 @@ Malformed nested `settings.settings` (old HelloWorld recordings) is unwrapped. A
 `.github/workflows/run-tests.yml` (template at `docs/workflows/run-tests.yml`) runs on push to `master`, on `workflow_dispatch`, and on
 `repository_dispatch` with type `module-updated`. It installs dependencies, updates
 `@awayjs/*` / `@awayfl/*` to the latest versions on `module-updated`, builds `bin/`, removes stale
-output, runs the headless tests, builds `ui/` if present
-(`cd ui && npm ci && npm run build:status`), builds `dist-pages/` and publishes it to `gh-pages`.
+output, runs the headless tests, builds the status UI
+(`yarn build:status`), builds `dist-pages/` and publishes it to `gh-pages`.
 The job fails at the end if tests failed, after publishing the status.
 
 Enable GitHub Pages for the repository from the `gh-pages` branch.
