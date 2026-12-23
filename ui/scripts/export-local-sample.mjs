@@ -30,6 +30,29 @@ function addCount(c, status) {
   c[status] += 1;
 }
 
+// Same rule as test_helpers/baseline.js: settings.baseline if present, else latest FP_*, else latest AwayFL_*.
+function pickActiveBaseline(testDir, settings) {
+  if (!fs.existsSync(testDir)) return null;
+  const folders = fs
+    .readdirSync(testDir)
+    .filter((n) => !n.startsWith('.') && !n.startsWith('_'))
+    .filter((n) => {
+      const p = path.join(testDir, n);
+      return fs.lstatSync(p).isDirectory() && fs.existsSync(path.join(p, 'recordetData.json'));
+    })
+    .sort();
+  if (!folders.length) return null;
+  const explicit = typeof settings.baseline === 'string' ? settings.baseline.trim() : '';
+  if (explicit && folders.includes(explicit)) return explicit;
+  const latest = (prefix) => {
+    const m = folders.filter((n) => n.startsWith(prefix));
+    if (!m.length) return null;
+    m.sort((a, b) => (parseInt(a.slice(prefix.length), 10) || 0) - (parseInt(b.slice(prefix.length), 10) || 0) || a.localeCompare(b));
+    return m[m.length - 1];
+  };
+  return latest('FP_') || latest('AwayFL_') || folders[0];
+}
+
 function unwrapSettings(raw) {
   if (!raw || typeof raw !== 'object') return {};
   if (raw.settings && typeof raw.settings === 'object' && !Array.isArray(raw.settings)) {
@@ -276,9 +299,7 @@ function exportRealData(outDir) {
   const byAsVersion = { '2': emptyCounts(), '3': emptyCounts() };
 
   for (const swfFile of swfFiles) {
-    const parts = swfFile.id.split('/');
-    const name = parts.pop();
-    const category = parts.join('/') || 'uncategorized';
+    const name = swfFile.id;
 
     const headerInfo = parseSwfHeader(swfFile.fullPath);
     const swfTestDir = path.join(testsRootDir, swfFile.id);
@@ -287,12 +308,13 @@ function exportRealData(outDir) {
       ? unwrapSettings(JSON.parse(fs.readFileSync(settingsPath, 'utf8')))
       : {};
     const mergedSettings = { ...defaultSettings, ...localSettings };
-    const explicitTags = normalizeTags(mergedSettings.tags);
-    const effectiveTags = explicitTags.length > 0 ? explicitTags : [category];
+    // tags come only from settings.json; never fall back to a folder/category name
+    const effectiveTags = normalizeTags(mergedSettings.tags);
 
     const swfCounts = emptyCounts();
     const swfTestIds = [];
     const preview = `player/index.html?swf=${encodeURIComponent(swfFile.id)}`;
+    const activeBaseline = pickActiveBaseline(swfTestDir, mergedSettings);
 
     if (fs.existsSync(swfTestDir)) {
       for (const entryName of fs.readdirSync(swfTestDir).sort()) {
@@ -335,7 +357,7 @@ function exportRealData(outDir) {
           id: testId,
           swfId: swfFile.id,
           name: entryName,
-          category,
+          category: '',
           recordedWith,
           tags: effectiveTags,
           status,
@@ -361,8 +383,6 @@ function exportRealData(outDir) {
         addCount(swfCounts, status);
         addCount(summary, status);
 
-        if (!byCategory[category]) byCategory[category] = emptyCounts();
-        addCount(byCategory[category], status);
 
         for (const tg of effectiveTags) {
           if (!byTag[tg]) byTag[tg] = emptyCounts();
@@ -409,12 +429,11 @@ function exportRealData(outDir) {
       }
     }
 
-    if (!byCategory[category]) byCategory[category] = emptyCounts();
 
     swfs.push({
       id: swfFile.id,
       name,
-      category,
+      category: '',
       swf: `player/assets/${swfFile.id}.swf`,
       swfBytes: swfFile.size,
       meta: {
@@ -428,6 +447,7 @@ function exportRealData(outDir) {
       settings: mergedSettings,
       tests: swfTestIds,
       tags: effectiveTags,
+      activeBaseline,
       preview,
       counts: swfCounts,
     });
@@ -517,8 +537,8 @@ function exportSyntheticData(outDir, count) {
   const sampleDetailRel = 'data/tests/synthetic_sample.json';
   const sampleDetail = {
     schemaVersion: 1,
-    id: 'shapes/Synthetic_0/AwayFL_0',
-    swfId: 'shapes/Synthetic_0',
+    id: 'Synthetic_0/AwayFL_0',
+    swfId: 'Synthetic_0',
     status: 'failed',
     message: 'messages 1 for frame 2 does not match',
     settings: { onlyTraces: false, snapShotFrames: 0, stopRecAfterFrame: 30, tags: ['shapes', 'lines'] },
@@ -553,14 +573,14 @@ function exportSyntheticData(outDir, count) {
       ],
     })),
     snapshots: [],
-    preview: 'player/index.html?swf=basics/SimpleShapes',
+    preview: 'player/index.html?swf=SimpleShapes',
   };
   fs.writeFileSync(path.join(outDir, 'tests', 'synthetic_sample.json'), JSON.stringify(sampleDetail));
 
   for (let i = 0; i < count; i++) {
     const category = categories[i % categories.length];
     const swfName = `TestCase_${String(i).padStart(4, '0')}`;
-    const swfId = `${category}/${swfName}`;
+    const swfId = swfName;
     const testName = i % 3 === 0 ? 'FP_0' : 'AwayFL_0';
     const testId = `${swfId}/${testName}`;
     const status = statuses[i % statuses.length];
@@ -573,9 +593,7 @@ function exportSyntheticData(outDir, count) {
     addCount(swfCounts, status);
     addCount(summary, status);
 
-    if (!byCategory[category]) byCategory[category] = emptyCounts();
-    addCount(byCategory[category], status);
-
+    
     for (const tg of itemTags) {
       if (!byTag[tg]) byTag[tg] = emptyCounts();
       addCount(byTag[tg], status);
@@ -585,7 +603,7 @@ function exportSyntheticData(outDir, count) {
     swfs.push({
       id: swfId,
       name: swfName,
-      category,
+      category: '',
       swf: `player/assets/${swfId}.swf`,
       swfBytes: 4096 + (i % 50) * 1024,
       meta: { asVersion, swfVersion: asVersion === 3 ? 32 : 15, frameRate: 24, width: 550, height: 400, source: 'swfHeader' },
@@ -600,7 +618,7 @@ function exportSyntheticData(outDir, count) {
       id: testId,
       swfId,
       name: testName,
-      category,
+      category: '',
       recordedWith: i % 3 === 0 ? 'flashplayer' : 'awayfl',
       tags: itemTags,
       status,

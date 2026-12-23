@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   RefreshCw,
   Plus,
+  Upload,
   Video,
   Play,
-  Eye,
   Trash2,
   Wifi,
   WifiOff,
@@ -19,13 +19,13 @@ import {
   SwfEntry,
 } from '../shared/types';
 import { readUrlState, writeUrlState } from '../shared/urlState';
-import { buildTestRows, countRows, filterRows } from '../shared/testRows';
+import { buildTestRows, countRows, filterRows, TestRow } from '../shared/testRows';
 import { SummaryBar } from '../shared/components/SummaryBar';
 import { FilterBar } from '../shared/components/FilterBar';
 import { VirtualTreeList } from '../shared/components/VirtualTreeList';
 import { TestInspector } from '../shared/components/TestInspector';
 import { SwfInspector } from '../shared/components/SwfInspector';
-import { CategoryOverview } from '../shared/components/CategoryOverview';
+import { TagOverview } from '../shared/components/TagOverview';
 import { PreviewModal } from '../shared/components/PreviewModal';
 import {
   NormalizedServerData,
@@ -36,6 +36,56 @@ import {
 } from './serverAdapter';
 import { SettingsEditor } from './SettingsEditor';
 import { AddSwfModal } from './AddSwfModal';
+import { CreateTestModal } from './CreateTestModal';
+import { SourceEditor } from './SourceEditor';
+import { DevServerMenu } from './DevServerMenu';
+
+/** How long to keep polling after a record/run tab was opened. */
+const POLL_WINDOW_MS = 3 * 60 * 1000;
+const POLL_INTERVAL_MS = 3000;
+const PENDING_KEY = 'awayfl-author-pending-records';
+
+interface BaselineSnapshot {
+  baseline: string | null;
+  recordedAt: string | null;
+  hasResult: boolean;
+}
+
+interface BlockedRun {
+  swfId: string;
+  baseline: string;
+  url: string;
+}
+
+function readPendingRecords(): Set<string> {
+  try {
+    const raw = sessionStorage.getItem(PENDING_KEY);
+    const arr = raw ? (JSON.parse(raw) as unknown) : [];
+    return new Set(Array.isArray(arr) ? arr.filter((x): x is string => typeof x === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function writePendingRecords(set: Set<string>): void {
+  try {
+    sessionStorage.setItem(PENDING_KEY, JSON.stringify([...set]));
+  } catch {
+    // sessionStorage unavailable
+  }
+}
+
+function snapshotRows(rows: TestRow[]): Map<string, BaselineSnapshot> {
+  const map = new Map<string, BaselineSnapshot>();
+  for (const row of rows) {
+    map.set(row.swf.id, {
+      baseline: row.result?.name ?? null,
+      recordedAt: row.result?.recordedAt ?? null,
+      hasResult: Boolean(row.result && row.result.status !== 'untested'),
+    });
+  }
+  return map;
+}
 
 export const AuthorApp: React.FC = () => {
   const initialUrl = useMemo(() => readUrlState(), []);
@@ -56,6 +106,16 @@ export const AuthorApp: React.FC = () => {
   const [tab, setTab] = useState<InspectorTab>(initialUrl.tab);
   const [preview, setPreview] = useState<{ title: string; url: string } | null>(null);
   const [showAddSwf, setShowAddSwf] = useState(false);
+  const [showCreateTest, setShowCreateTest] = useState(false);
+  const [pollUntil, setPollUntil] = useState(0);
+  const [blockedRuns, setBlockedRuns] = useState<BlockedRun[]>([]);
+  const [sourceNotice, setSourceNotice] = useState<{ swfId: string; output: string | null; failed: boolean } | null>(null);
+
+  // baseline tracking for "run a new baseline once"
+  const prevSnapshot = useRef<Map<string, BaselineSnapshot> | null>(null);
+  const pendingRecords = useRef<Set<string>>(readPendingRecords());
+  const autoRunAttempted = useRef<Set<string>>(new Set());
+  const inFlight = useRef(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -84,24 +144,64 @@ export const AuthorApp: React.FC = () => {
     }, 4000);
   }, []);
 
-  const refresh = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await fetchServerAll(apiBase);
-      setServerData(data);
-      setConnected(true);
-      setLoadError(null);
-    } catch (err) {
-      setConnected(false);
-      setLoadError(err instanceof Error ? err.message : String(err));
-    } finally {
-      setLoading(false);
-    }
-  }, [apiBase]);
+  const refresh = useCallback(
+    async (opts?: { quiet?: boolean }) => {
+      if (inFlight.current) return;
+      inFlight.current = true;
+      if (!opts?.quiet) setLoading(true);
+      try {
+        const data = await fetchServerAll(apiBase);
+        setServerData(data);
+        setConnected(true);
+        setLoadError(null);
+      } catch (err) {
+        setConnected(false);
+        setLoadError(err instanceof Error ? err.message : String(err));
+      } finally {
+        inFlight.current = false;
+        if (!opts?.quiet) setLoading(false);
+      }
+    },
+    [apiBase]
+  );
 
   useEffect(() => {
+    prevSnapshot.current = null;
     refresh();
   }, [refresh]);
+
+  // auto refresh when the window gets focus / becomes visible again
+  useEffect(() => {
+    const onFocus = () => {
+      refresh({ quiet: true });
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh({ quiet: true });
+    };
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [refresh]);
+
+  // poll briefly while a record or run tab was opened
+  useEffect(() => {
+    if (!pollUntil) return;
+    const id = window.setInterval(() => {
+      if (Date.now() > pollUntil) {
+        setPollUntil(0);
+        return;
+      }
+      refresh({ quiet: true });
+    }, POLL_INTERVAL_MS);
+    return () => window.clearInterval(id);
+  }, [pollUntil, refresh]);
+
+  const startPolling = useCallback(() => {
+    setPollUntil(Date.now() + POLL_WINDOW_MS);
+  }, []);
 
   const manifest = serverData?.manifest ?? null;
 
@@ -129,24 +229,121 @@ export const AuthorApp: React.FC = () => {
   const selectedSwf = selectedRow?.swf;
   const selectedTest = selectedRow?.result ?? undefined;
 
-  const openAwayRecord = (swfId: string, useWatch: boolean) => {
+  const builtPlayerUrl = useCallback(
+    (swfId: string, test?: string) => {
+      if (!serverData) return '';
+      const base = serverData.config.awayjsPath;
+      const player = serverData.swfPlayers.get(swfId) || 'index';
+      const port = serverData.config.port || '80';
+      const testPart = test ? `&test=${encodeURIComponent(test)}` : '';
+      return `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}${testPart}&testURL=${encodeURIComponent(player)}`;
+    },
+    [serverData]
+  );
+
+  /**
+   * After a new baseline is recorded the viewer no longer writes testData.json, so run the
+   * built player once against the active baseline (test=active) to produce its real result.
+   * Each (test, baseline, recording time) is attempted at most once, so this never loops.
+   */
+  useEffect(() => {
+    if (!serverData || !manifest) return;
+    const current = snapshotRows(rows);
+    const prev = prevSnapshot.current;
+    prevSnapshot.current = current;
+    if (!prev) return; // first load: never auto-run existing tests
+
+    const newlyBlocked: BlockedRun[] = [];
+    for (const row of rows) {
+      const id = row.swf.id;
+      const result = row.result;
+      if (!result) continue;
+      const before = prev.get(id);
+      const pending = pendingRecords.current.has(id);
+      const changed =
+        !before ||
+        before.baseline !== result.name ||
+        before.recordedAt !== (result.recordedAt ?? null) ||
+        (before.hasResult && result.status === 'untested');
+
+      if (result.status !== 'untested') {
+        if (pending && changed) {
+          pendingRecords.current.delete(id);
+          writePendingRecords(pendingRecords.current);
+        }
+        continue;
+      }
+      if (!pending && !changed) continue;
+
+      const key = `${id}|${result.name}|${result.recordedAt ?? ''}`;
+      if (autoRunAttempted.current.has(key)) continue;
+      autoRunAttempted.current.add(key);
+      if (pending) {
+        pendingRecords.current.delete(id);
+        writePendingRecords(pendingRecords.current);
+      }
+
+      const url = builtPlayerUrl(id, 'active');
+      const win = window.open(url, '_blank');
+      if (win) {
+        showToast(`New baseline ${result.name} for ${id}: running it once in the built player.`);
+        startPolling();
+      } else {
+        newlyBlocked.push({ swfId: id, baseline: result.name, url });
+      }
+    }
+    if (newlyBlocked.length > 0) {
+      setBlockedRuns((cur) => [
+        ...cur.filter((b) => !newlyBlocked.some((n) => n.swfId === b.swfId)),
+        ...newlyBlocked,
+      ]);
+    }
+    // drop blocked prompts whose baseline now has a result
+    setBlockedRuns((cur) =>
+      cur.filter((b) => {
+        const row = rows.find((r) => r.swf.id === b.swfId);
+        return row?.result && row.result.status === 'untested';
+      })
+    );
+  }, [rows, serverData, manifest, builtPlayerUrl, showToast, startPolling]);
+
+  const markPendingRecord = (swfId: string) => {
+    pendingRecords.current.add(swfId);
+    writePendingRecords(pendingRecords.current);
+    startPolling();
+  };
+
+  const openAwayRecord = (swfId: string, useDevServer: boolean) => {
     if (!serverData) return;
-    const base = useWatch ? serverData.config.awayjsWatchPath : serverData.config.awayjsPath;
+    const base = useDevServer ? serverData.config.awayjsWatchPath : serverData.config.awayjsPath;
     const player = serverData.swfPlayers.get(swfId) || 'index';
     const port = serverData.config.port || '80';
     const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&testURL=${encodeURIComponent(player)}`;
-    window.open(url, '_blank');
-    showToast(`Opened ${useWatch ? 'Away Watch' : 'Record Away'} for ${swfId}. Refresh after recording completes.`);
+    const win = window.open(url, '_blank');
+    const label = useDevServer ? 'Record Dev Away' : 'Record Away';
+    if (!win) {
+      showToast(`Popup blocked: allow popups for this page to open ${label}.`);
+      return;
+    }
+    markPendingRecord(swfId);
+    showToast(`Opened ${label} for ${swfId}. Results refresh automatically.`);
   };
 
-  const openAwayRunTest = (swfId: string, testName: string, useWatch: boolean) => {
+  const openAwayRunTest = (swfId: string, useDevServer: boolean) => {
     if (!serverData) return;
-    const base = useWatch ? serverData.config.awayjsWatchPath : serverData.config.awayjsPath;
+    const base = useDevServer ? serverData.config.awayjsWatchPath : serverData.config.awayjsPath;
     const player = serverData.swfPlayers.get(swfId) || 'index';
     const port = serverData.config.port || '80';
-    const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&test=${encodeURIComponent(testName)}&testURL=${encodeURIComponent(player)}`;
-    window.open(url, '_blank');
-    showToast(`Running ${swfId}/${testName} in ${useWatch ? 'dev watch' : 'built'} player. Click Refresh when done.`);
+    // always run against the active baseline
+    const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&test=active&testURL=${encodeURIComponent(player)}`;
+    const win = window.open(url, '_blank');
+    const label = useDevServer ? 'Run Dev Test' : 'Run Test';
+    if (!win) {
+      showToast(`Popup blocked: allow popups for this page to open ${label}.`);
+      return;
+    }
+    startPolling();
+    showToast(`${label}: running ${swfId} against its active baseline in the ${useDevServer ? 'dev-server' : 'built'} player. Results refresh automatically.`);
   };
 
   const handleRecordFP = async (swfId: string) => {
@@ -155,7 +352,8 @@ export const AuthorApp: React.FC = () => {
     const port = serverData.config.port || '80';
     try {
       await triggerFlashRecorder(apiBase, swfId, port, player);
-      showToast(`Launched Flash Player debugger for ${swfId}. Close FP when done, then click Refresh.`);
+      markPendingRecord(swfId);
+      showToast(`Launched Flash Player debugger for ${swfId}. Close FP when done; results refresh automatically.`);
     } catch (err) {
       showToast(`FlashRecorder failed: ${err instanceof Error ? err.message : String(err)}`);
     }
@@ -177,6 +375,32 @@ export const AuthorApp: React.FC = () => {
       showToast(`Delete failed: ${err instanceof Error ? err.message : String(err)}`);
     }
   };
+
+  const runBlocked = (b: BlockedRun) => {
+    const win = window.open(b.url, '_blank');
+    if (!win) {
+      showToast('Popup still blocked: allow popups for this page and try again.');
+      return;
+    }
+    setBlockedRuns((cur) => cur.filter((x) => x.swfId !== b.swfId));
+    startPolling();
+  };
+
+  const sourceSectionFor = (swfId: string) => (
+    <SourceEditor
+      apiBase={apiBase}
+      swfId={swfId}
+      initialOutput={sourceNotice?.swfId === swfId ? sourceNotice.output : null}
+      initialOutputFailed={sourceNotice?.swfId === swfId ? sourceNotice.failed : false}
+      onBuilt={() => refresh({ quiet: true })}
+    />
+  );
+
+  const addTagFilter = (tg: string) =>
+    setFilters((prev) => ({
+      ...prev,
+      tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg],
+    }));
 
   return (
     <div className="app-shell">
@@ -205,15 +429,25 @@ export const AuthorApp: React.FC = () => {
           <button
             type="button"
             className="btn btn-primary btn-sm"
-            onClick={() => setShowAddSwf(true)}
+            onClick={() => setShowCreateTest(true)}
             disabled={!connected}
+            title="Create a new AS3 test from source and build it"
           >
-            <Plus size={13} /> Add SWF
+            <Plus size={13} /> New Test
           </button>
           <button
             type="button"
             className="btn btn-sm"
-            onClick={refresh}
+            onClick={() => setShowAddSwf(true)}
+            disabled={!connected}
+            title="Upload an existing compiled SWF"
+          >
+            <Upload size={13} /> Upload SWF
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => refresh()}
             disabled={loading}
           >
             <RefreshCw size={13} className={loading ? 'spin' : ''} /> Refresh
@@ -241,6 +475,28 @@ export const AuthorApp: React.FC = () => {
         </div>
       )}
 
+      {blockedRuns.map((b) => (
+        <div key={b.swfId} className="run-banner" style={{ borderBottomColor: 'var(--error)' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <AlertTriangle size={14} style={{ color: 'var(--error)' }} />
+            New baseline <code className="mono">{b.baseline}</code> for <strong>{b.swfId}</strong> has no
+            result yet, but the browser blocked opening the built player to run it.
+          </span>
+          <span style={{ display: 'inline-flex', gap: 6 }}>
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => runBlocked(b)}>
+              <Play size={13} /> Run Test now
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => setBlockedRuns((cur) => cur.filter((x) => x.swfId !== b.swfId))}
+            >
+              Dismiss
+            </button>
+          </span>
+        </div>
+      ))}
+
       {!manifest ? (
         <div className="empty-state" style={{ flex: 1 }}>
           {loadError ? (
@@ -263,7 +519,7 @@ export const AuthorApp: React.FC = () => {
                   }}
                   style={{ width: 240 }}
                 />
-                <button type="button" className="btn btn-primary" onClick={refresh}>
+                <button type="button" className="btn btn-primary" onClick={() => refresh()}>
                   Retry
                 </button>
               </div>
@@ -285,7 +541,6 @@ export const AuthorApp: React.FC = () => {
             <aside className="sidebar">
               <FilterBar
                 filters={filters}
-                categories={manifest.categories}
                 tags={manifest.tags ?? []}
                 matchedTests={filteredRows.length}
                 totalTests={rows.length}
@@ -295,7 +550,7 @@ export const AuthorApp: React.FC = () => {
             </aside>
 
             <main className="inspector-pane">
-              {selectedTest ? (
+              {selectedTest && selectedSwf ? (
                 <TestInspector
                   entry={selectedTest}
                   swf={swfMap.get(selectedTest.swfId)}
@@ -305,27 +560,23 @@ export const AuthorApp: React.FC = () => {
                   tab={tab}
                   onTabChange={setTab}
                   onOpenPreview={(title, url) => setPreview({ title, url })}
-                  onSelectTag={(tg) =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg],
-                    }))
-                  }
+                  onSelectTag={addTagFilter}
                   propertiesSection={
                     <SettingsEditor
                       apiBase={apiBase}
                       swfId={selectedTest.swfId}
-                      initialSettings={selectedSwf?.settings ?? {}}
-                      onSaved={refresh}
+                      initialSettings={selectedSwf.settings ?? {}}
+                      onSaved={() => refresh({ quiet: true })}
                     />
                   }
+                  sourceSection={sourceSectionFor(selectedTest.swfId)}
                   extraActions={
                     <>
                       <button
                         type="button"
                         className="btn"
                         onClick={() => handleRecordFP(selectedTest.swfId)}
-                        title="Launch Flash Player Debugger to record baseline"
+                        title="Launch Flash Player Debugger to record baseline (overwrites the existing FP recording)"
                       >
                         <Video size={13} /> Record FP
                       </button>
@@ -333,39 +584,27 @@ export const AuthorApp: React.FC = () => {
                         type="button"
                         className="btn"
                         onClick={() => openAwayRecord(selectedTest.swfId, false)}
-                        title="Record baseline in built AwayFL player"
+                        title="Record baseline in built AwayFL player (overwrites the existing AwayFL recording)"
                       >
                         <Video size={13} /> Record Away
                       </button>
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => openAwayRecord(selectedTest.swfId, true)}
-                        title="Record baseline in dev watch server"
+                        onClick={() => openAwayRunTest(selectedTest.swfId, false)}
+                        title="Run the active baseline in the built AwayFL player (bin/)"
                       >
-                        <Eye size={13} /> Away Watch
+                        <Play size={13} /> Run Test
                       </button>
-                      <button
-                        type="button"
-                        className="btn"
-                        onClick={() => openAwayRunTest(selectedTest.swfId, selectedTest.name, false)}
-                        title="Run test in built AwayFL player"
-                      >
-                        <Play size={13} /> Run Built
-                      </button>
-                      <button
-                        type="button"
-                        className="btn"
-                        onClick={() => openAwayRunTest(selectedTest.swfId, selectedTest.name, true)}
-                        title="Run test in webpack-dev-server watch player"
-                      >
-                        <Eye size={13} /> Run Watch
-                      </button>
+                      <DevServerMenu
+                        onRunDevTest={() => openAwayRunTest(selectedTest.swfId, true)}
+                        onRecordDevAway={() => openAwayRecord(selectedTest.swfId, true)}
+                      />
                       <button
                         type="button"
                         className="btn btn-danger"
                         onClick={() => handleDeleteTest(selectedTest.id)}
-                        title="Delete test recording"
+                        title="Delete this baseline recording"
                       >
                         <Trash2 size={13} /> Delete
                       </button>
@@ -376,12 +615,7 @@ export const AuthorApp: React.FC = () => {
                 <SwfInspector
                   swf={selectedSwf}
                   onOpenPreview={(title, url) => setPreview({ title, url })}
-                  onSelectTag={(tg) =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg],
-                    }))
-                  }
+                  onSelectTag={addTagFilter}
                   extraActions={
                     <>
                       <button
@@ -400,32 +634,21 @@ export const AuthorApp: React.FC = () => {
                       >
                         <Video size={13} /> Record Away
                       </button>
-                      <button
-                        type="button"
-                        className="btn"
-                        onClick={() => openAwayRecord(selectedSwf.id, true)}
-                        title="Record baseline in dev watch server"
-                      >
-                        <Eye size={13} /> Away Watch
-                      </button>
+                      <DevServerMenu onRecordDevAway={() => openAwayRecord(selectedSwf.id, true)} />
                     </>
                   }
+                  sourceSection={sourceSectionFor(selectedSwf.id)}
                   settingsSection={
                     <SettingsEditor
                       apiBase={apiBase}
                       swfId={selectedSwf.id}
                       initialSettings={selectedSwf.settings}
-                      onSaved={refresh}
+                      onSaved={() => refresh({ quiet: true })}
                     />
                   }
                 />
               ) : (
-                <CategoryOverview
-                  manifest={manifest}
-                  onSelectCategory={(catPath) =>
-                    setFilters((prev) => ({ ...prev, category: catPath }))
-                  }
-                />
+                <TagOverview manifest={manifest} onSelectTag={addTagFilter} />
               )}
             </main>
           </div>
@@ -439,13 +662,28 @@ export const AuthorApp: React.FC = () => {
       {showAddSwf && manifest && (
         <AddSwfModal
           apiBase={apiBase}
-          existingCategories={manifest.categories.map((c) => c.path)}
           onClose={() => setShowAddSwf(false)}
           onAdded={async (swfId) => {
             setShowAddSwf(false);
             await refresh();
             setSelection({ kind: 'swf', id: swfId });
             showToast(`Added ${swfId}`);
+          }}
+        />
+      )}
+
+      {showCreateTest && manifest && (
+        <CreateTestModal
+          apiBase={apiBase}
+          existingNames={manifest.swfs.map((s) => s.id)}
+          onClose={() => setShowCreateTest(false)}
+          onCreated={async (swfId, output, buildFailed) => {
+            setShowCreateTest(false);
+            await refresh();
+            setSourceNotice(output ? { swfId, output, failed: buildFailed } : null);
+            setSelection({ kind: 'swf', id: swfId });
+            setTab('source');
+            showToast(buildFailed ? `Created ${swfId}, but the build failed` : `Created ${swfId}`);
           }}
         />
       )}

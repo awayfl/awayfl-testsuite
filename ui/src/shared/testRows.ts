@@ -8,10 +8,10 @@ import {
   emptyCounts,
 } from './types';
 
-/** One row per test (SWF). Its FP and AwayFL recordings are combined into a single result. */
+/** One row per test (SWF). Its recordings are combined into a single result: the active baseline. */
 export interface TestRow {
   swf: SwfEntry;
-  /** Recording whose result is shown: the latest FP baseline, or the latest AwayFL one if there is no FP baseline. */
+  /** Recording whose result is shown: the test's single active baseline. */
   result: TestEntry | null;
   status: Status;
   recordings: TestEntry[];
@@ -28,6 +28,31 @@ function latest(list: TestEntry[]): TestEntry {
   )[list.length - 1];
 }
 
+/**
+ * Active baseline rule (same as viewer.js / build-gh-pages.js):
+ * 1. the activeBaseline reported by the viewer or manifest, if present among the recordings
+ * 2. settings.baseline if set and present
+ * 3. otherwise the latest FP_* recording
+ * 4. otherwise the latest AwayFL_* recording
+ */
+export function pickActiveBaseline(swf: SwfEntry, recordings: TestEntry[]): TestEntry | null {
+  if (recordings.length === 0) return null;
+  const byName = (name: unknown) =>
+    typeof name === 'string' && name ? recordings.find((t) => t.name === name) ?? null : null;
+
+  const reported = byName(swf.activeBaseline);
+  if (reported) return reported;
+
+  const fromSettings = byName(swf.settings?.baseline);
+  if (fromSettings) return fromSettings;
+
+  const fp = recordings.filter((t) => t.name.startsWith('FP_') || t.recordedWith === 'flashplayer');
+  if (fp.length > 0) return latest(fp);
+  const away = recordings.filter((t) => t.name.startsWith('AwayFL_'));
+  if (away.length > 0) return latest(away);
+  return latest(recordings);
+}
+
 export function buildTestRows(swfs: SwfEntry[], tests: TestEntry[]): TestRow[] {
   const bySwf = new Map<string, TestEntry[]>();
   for (const t of tests) {
@@ -38,8 +63,7 @@ export function buildTestRows(swfs: SwfEntry[], tests: TestEntry[]): TestRow[] {
   return swfs
     .map((swf) => {
       const recordings = bySwf.get(swf.id) ?? [];
-      const fp = recordings.filter((t) => t.recordedWith === 'flashplayer');
-      const result = fp.length > 0 ? latest(fp) : recordings.length > 0 ? latest(recordings) : null;
+      const result = pickActiveBaseline(swf, recordings);
       return { swf, result, status: result?.status ?? 'untested', recordings };
     })
     .sort((a, b) => a.swf.name.localeCompare(b.swf.name) || a.swf.id.localeCompare(b.swf.id));
@@ -57,12 +81,10 @@ export function countRows(rows: TestRow[]): Counts {
 
 export function filterRows(rows: TestRow[], filters: FilterState, includeEmpty: boolean): TestRow[] {
   const q = filters.q.trim().toLowerCase();
-  const cat = filters.category;
   return rows.filter((row) => {
     const { swf, result } = row;
     if (!result && !includeEmpty) return false;
     if (filters.status !== 'all' && row.status !== filters.status) return false;
-    if (cat && swf.category !== cat && !swf.category.startsWith(`${cat}/`)) return false;
     const asVersion = swf.meta.asVersion ?? result?.asVersion ?? null;
     if (filters.asVersion !== 'all' && String(asVersion) !== filters.asVersion) return false;
 
@@ -76,7 +98,6 @@ export function filterRows(rows: TestRow[], filters: FilterState, includeEmpty: 
       const found =
         swf.name.toLowerCase().includes(q) ||
         swf.id.toLowerCase().includes(q) ||
-        swf.category.toLowerCase().includes(q) ||
         tags.some((tg) => tg.includes(q)) ||
         Boolean(result?.message && result.message.toLowerCase().includes(q));
       if (!found) return false;

@@ -7,6 +7,7 @@ import {
   Image as ImageIcon,
   Sliders,
   LayoutDashboard,
+  FileCode2,
 } from 'lucide-react';
 import {
   InspectorTab,
@@ -33,6 +34,8 @@ interface TestInspectorProps {
   extraActions?: React.ReactNode;
   /** Authoring editor shown in the Properties tab instead of the read-only table. */
   propertiesSection?: React.ReactNode;
+  /** Authoring source editor; when given, a Source tab is shown. */
+  sourceSection?: React.ReactNode;
 }
 
 export const TestInspector: React.FC<TestInspectorProps> = ({
@@ -47,6 +50,7 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
   onSelectTag,
   extraActions,
   propertiesSection,
+  sourceSection,
 }) => {
   const settings = detail?.settings ?? swf?.settings ?? {};
   const previewUrl = detail?.preview || entry.preview;
@@ -55,7 +59,6 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
     <div className="inspector-inner">
       <div className="inspector-header">
         <div className="inspector-title-group">
-          <div className="breadcrumb mono" style={{ opacity: 0.7 }}>{entry.swfId}</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             <h2>{swf?.name ?? entry.swfId}</h2>
             <StatusBadge status={entry.status} />
@@ -138,9 +141,20 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
         >
           <Sliders size={14} /> Properties
         </button>
+        {sourceSection && (
+          <button
+            type="button"
+            className={`tab-btn ${tab === 'source' ? 'active' : ''}`}
+            onClick={() => onTabChange('source')}
+          >
+            <FileCode2 size={14} /> Source
+          </button>
+        )}
       </div>
 
-      {loading && !detail ? (
+      {tab === 'source' && sourceSection ? (
+        sourceSection
+      ) : loading && !detail ? (
         <div className="card">
           <div className="card-body" style={{ color: 'var(--text-muted)', padding: 32, textAlign: 'center' }}>
             Loading test details…
@@ -153,6 +167,10 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
               <div className="meta-grid">
                 <div className="kv-card">
                   <h4>Recorded Baseline</h4>
+                  <div className="kv-row">
+                    <span className="k">Recording</span>
+                    <span className="v mono">{entry.name}</span>
+                  </div>
                   <div className="kv-row">
                     <span className="k">Player</span>
                     <span className="v">{detail?.recorded.player ?? entry.recordedWith}</span>

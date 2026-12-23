@@ -25,7 +25,7 @@ import { FilterBar } from '../shared/components/FilterBar';
 import { VirtualTreeList } from '../shared/components/VirtualTreeList';
 import { TestInspector } from '../shared/components/TestInspector';
 import { SwfInspector } from '../shared/components/SwfInspector';
-import { CategoryOverview } from '../shared/components/CategoryOverview';
+import { TagOverview } from '../shared/components/TagOverview';
 import { PreviewModal } from '../shared/components/PreviewModal';
 import { fetchManifest, fetchTestDetail } from './dataLoader';
 
@@ -158,8 +158,7 @@ export const StatusApp: React.FC = () => {
           </div>
           <div style={{ fontSize: 12, maxWidth: 460 }}>
             Expected a v1 static manifest at <code className="mono">./data/manifest.json</code>. For
-            local testing, run <code className="mono">npm run export:sample</code> inside{' '}
-            <code className="mono">ui/</code>.
+            local testing, run <code className="mono">yarn export:sample</code> from the project root.
           </div>
         </div>
       </div>
@@ -255,7 +254,6 @@ export const StatusApp: React.FC = () => {
         <aside className="sidebar">
           <FilterBar
             filters={filters}
-            categories={manifest.categories}
             tags={manifest.tags ?? []}
             matchedTests={filteredRows.length}
             totalTests={rows.length}
@@ -272,7 +270,7 @@ export const StatusApp: React.FC = () => {
               detail={detail}
               loading={detailLoading}
               error={detailError}
-              tab={tab}
+              tab={tab === 'source' ? 'overview' : tab}
               onTabChange={setTab}
               onOpenPreview={(title, url) => setPreview({ title, url })}
               onSelectTag={(tg) => setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))}
@@ -284,10 +282,10 @@ export const StatusApp: React.FC = () => {
               onSelectTag={(tg) => setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))}
             />
           ) : (
-            <CategoryOverview
+            <TagOverview
               manifest={manifest}
-              onSelectCategory={(catPath) =>
-                setFilters((prev) => ({ ...prev, category: catPath }))
+              onSelectTag={(tg) =>
+                setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))
               }
             />
           )}

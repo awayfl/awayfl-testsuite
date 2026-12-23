@@ -44,6 +44,7 @@ interface RawSwfNode {
   awayflPlayer: string;
   settings?: Record<string, unknown>;
   tests?: Record<string, RawTestNode>;
+  activeBaseline?: string | null;
 }
 
 interface RawFrame {
@@ -171,7 +172,6 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
   const swfPlayers = new Map<string, string>();
 
   const summary = emptyCounts();
-  const byCategory: Record<string, Counts> = {};
   const byTag: Record<string, Counts> = {};
   const byAsVersion: Record<'2' | '3', Counts> = {
     '2': emptyCounts(),
@@ -191,14 +191,13 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
     if (node.swfs) {
       for (const [swfName, swfNode] of Object.entries(node.swfs)) {
         const swfId = (swfNode.swfPath || [...dirSegments, swfName].join('/')).replace(/\\/g, '/').replace(/^\/+/, '');
-        const category = dirSegments.join('/') || 'uncategorized';
         const mergedSettings: Record<string, unknown> = {
           ...DEFAULT_TEST_SETTINGS,
           ...(raw.defaultSettings || {}),
           ...unwrapSettings(swfNode.settings),
         };
-        const explicitTags = normalizeTags(mergedSettings.tags);
-        const effectiveTags = explicitTags.length > 0 ? explicitTags : [category];
+        // tags come only from settings.json; never fall back to a folder/category name
+        const effectiveTags = normalizeTags(mergedSettings.tags);
 
         const swfCounts = emptyCounts();
         const swfTestIds: string[] = [];
@@ -242,7 +241,7 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
             id: testId,
             swfId,
             name: testName,
-            category,
+            category: '',
             recordedWith,
             tags: effectiveTags,
             status,
@@ -268,8 +267,6 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
           addStatusToCounts(swfCounts, status);
           addStatusToCounts(summary, status);
 
-          if (!byCategory[category]) byCategory[category] = emptyCounts();
-          addStatusToCounts(byCategory[category], status);
 
           for (const tg of effectiveTags) {
             if (!byTag[tg]) byTag[tg] = emptyCounts();
@@ -314,12 +311,10 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
           details.set(testId, detail);
         }
 
-        if (!byCategory[category]) byCategory[category] = emptyCounts();
-
         swfs.push({
           id: swfId,
           name: swfName,
-          category,
+          category: '',
           swf: `${apiBase}/src/tests/${swfId}.swf`,
           meta: {
             asVersion:
@@ -335,6 +330,7 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
           settings: mergedSettings,
           tests: swfTestIds,
           tags: effectiveTags,
+          activeBaseline: swfNode.activeBaseline ?? null,
           preview: previewUrl,
           counts: swfCounts,
         });
@@ -343,14 +339,6 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
   };
 
   walk(raw.tree || {}, [], ['tree']);
-
-  const categories = Object.entries(byCategory)
-    .map(([catPath, counts]) => ({
-      path: catPath,
-      name: catPath.split('/').pop() || catPath,
-      counts,
-    }))
-    .sort((a, b) => a.path.localeCompare(b.path));
 
   const tags = Object.entries(byTag)
     .map(([name, counts]) => ({ name, counts }))
@@ -368,11 +356,11 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
     summary: {
       ...summary,
       swfs: swfs.length,
-      byCategory,
+      byCategory: {},
       byTag,
       byAsVersion,
     },
-    categories,
+    categories: [],
     tags,
     swfs,
     tests,
@@ -474,7 +462,7 @@ export async function saveSettingsOnServer(
 
 export async function addSwfOnServer(
   apiBase: string,
-  payload: { category: string; name: string; dataBase64: string; tags?: string[] }
+  payload: { name: string; dataBase64: string; tags?: string[] }
 ): Promise<ApiResult<{ swf: string; path: string }>> {
   const res = await fetch(`${apiBase}/addSwf`, {
     method: 'POST',
@@ -508,8 +496,173 @@ export async function addSwfOnServer(
   return {
     ok: true,
     data: {
-      swf: String(body.swf ?? `${payload.category}/${payload.name}`),
-      path: String(body.path ?? `src/tests/${payload.category}/${payload.name}.swf`),
+      swf: String(body.swf ?? payload.name),
+      path: String(body.path ?? `src/tests/${payload.name}.swf`),
+    },
+  };
+}
+
+async function postJson(
+  url: string,
+  body: unknown
+): Promise<{ status: number; body: Record<string, unknown> }> {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  let parsed: Record<string, unknown> = {};
+  try {
+    parsed = (await res.json()) as Record<string, unknown>;
+  } catch {
+    // non-json response
+  }
+  return { status: res.status, body: parsed };
+}
+
+function errorText(body: Record<string, unknown>, fallback: string): string {
+  return (typeof body.error === 'string' && body.error) || fallback;
+}
+
+export interface CreateTestResult {
+  swf: string;
+  sourcePath?: string;
+  built?: boolean;
+  compilerOutput?: string;
+}
+
+/** POST /createTest { name, tags, asVersion: 3, build: true, force: false } */
+export async function createTestOnServer(
+  apiBase: string,
+  payload: { name: string; tags: string[]; force?: boolean }
+): Promise<ApiResult<CreateTestResult> & { compilerOutput?: string; swf?: string }> {
+  const { status, body } = await postJson(`${apiBase}/createTest`, {
+    name: payload.name,
+    tags: payload.tags,
+    asVersion: 3,
+    build: true,
+    force: payload.force ?? false,
+  });
+  if (status === 404 || status === 405) {
+    return {
+      ok: false,
+      unsupported: true,
+      error: 'This viewer.js instance does not implement POST /createTest yet. Update viewer.js to enable creating tests.',
+    };
+  }
+  const compilerOutput = typeof body.compilerOutput === 'string' ? body.compilerOutput : undefined;
+  if (status < 200 || status >= 300 || body.ok === false) {
+    return {
+      ok: false,
+      error: errorText(body, `HTTP ${status} creating test`),
+      compilerOutput,
+      swf: typeof body.swf === 'string' ? body.swf : undefined,
+    };
+  }
+  return {
+    ok: true,
+    data: {
+      swf: String(body.swf ?? payload.name),
+      sourcePath: typeof body.sourcePath === 'string' ? body.sourcePath : undefined,
+      built: typeof body.built === 'boolean' ? body.built : undefined,
+      compilerOutput,
+    },
+  };
+}
+
+export interface SourceFileInfo {
+  name: string;
+  path: string;
+}
+
+export interface SourceResult {
+  swf: string;
+  files: SourceFileInfo[];
+  mainFile: string;
+  file: string;
+  content: string;
+  hasBuildScript: boolean;
+}
+
+/** GET /source?swf=<name>[&file=<filename>] */
+export async function fetchSourceOnServer(
+  apiBase: string,
+  swf: string,
+  file?: string
+): Promise<ApiResult<SourceResult> & { notFound?: boolean }> {
+  const qs = new URLSearchParams({ swf });
+  if (file) qs.set('file', file);
+  const res = await fetch(`${apiBase}/source?${qs.toString()}`, { cache: 'no-cache' });
+  let body: Record<string, unknown> = {};
+  try {
+    body = (await res.json()) as Record<string, unknown>;
+  } catch {
+    // non-json
+  }
+  if (res.status === 404 || res.status === 405) {
+    return {
+      ok: false,
+      notFound: true,
+      error: errorText(body, `No editable AS3 source found for ${swf}`),
+    };
+  }
+  if (!res.ok || body.ok === false) {
+    return { ok: false, error: errorText(body, `HTTP ${res.status} loading source`) };
+  }
+  const files = Array.isArray(body.files)
+    ? (body.files as Record<string, unknown>[]).map((f) => ({
+        name: String(f.name ?? ''),
+        path: String(f.path ?? ''),
+      }))
+    : [];
+  return {
+    ok: true,
+    data: {
+      swf: String(body.swf ?? swf),
+      files,
+      mainFile: String(body.mainFile ?? file ?? `${swf}.as`),
+      file: String(body.file ?? file ?? body.mainFile ?? `${swf}.as`),
+      content: typeof body.content === 'string' ? body.content : '',
+      hasBuildScript: Boolean(body.hasBuildScript),
+    },
+  };
+}
+
+/** POST /saveSource { swf, file, content } */
+export async function saveSourceOnServer(
+  apiBase: string,
+  payload: { swf: string; file: string; content: string }
+): Promise<ApiResult<{ swf: string; file: string; path: string }>> {
+  const { status, body } = await postJson(`${apiBase}/saveSource`, payload);
+  if (status < 200 || status >= 300 || body.ok === false) {
+    return { ok: false, error: errorText(body, `HTTP ${status} saving source`) };
+  }
+  return {
+    ok: true,
+    data: {
+      swf: String(body.swf ?? payload.swf),
+      file: String(body.file ?? payload.file),
+      path: String(body.path ?? `test_sources/${payload.swf}/${payload.file}`),
+    },
+  };
+}
+
+/** POST /buildTest { swf } */
+export async function buildTestOnServer(
+  apiBase: string,
+  swf: string
+): Promise<ApiResult<{ swf: string; swfPath: string; output: string }> & { output?: string }> {
+  const { status, body } = await postJson(`${apiBase}/buildTest`, { swf });
+  const output = typeof body.output === 'string' ? body.output : undefined;
+  if (status < 200 || status >= 300 || body.ok === false) {
+    return { ok: false, error: errorText(body, `HTTP ${status} building test`), output };
+  }
+  return {
+    ok: true,
+    data: {
+      swf: String(body.swf ?? swf),
+      swfPath: String(body.swfPath ?? `src/tests/${swf}.swf`),
+      output: output ?? '',
     },
   };
 }

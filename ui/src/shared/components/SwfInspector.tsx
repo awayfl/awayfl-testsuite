@@ -8,6 +8,10 @@ interface SwfInspectorProps {
   onSelectTag?: (tag: string) => void;
   extraActions?: React.ReactNode;
   settingsSection?: React.ReactNode;
+  /** Authoring source editor shown for tests without a recording yet. */
+  sourceSection?: React.ReactNode;
+  /** Replaces the default "no recording" note. */
+  emptyNote?: React.ReactNode;
 }
 
 export const SwfInspector: React.FC<SwfInspectorProps> = ({
@@ -16,12 +20,13 @@ export const SwfInspector: React.FC<SwfInspectorProps> = ({
   onSelectTag,
   extraActions,
   settingsSection,
+  sourceSection,
+  emptyNote,
 }) => {
   return (
     <div className="inspector-inner">
       <div className="inspector-header">
         <div className="inspector-title-group">
-          <div className="breadcrumb mono" style={{ opacity: 0.7 }}>{swf.id}</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             <FileCode2 size={20} style={{ color: 'var(--accent)' }} />
             <h2>{swf.name}</h2>
@@ -110,9 +115,11 @@ export const SwfInspector: React.FC<SwfInspectorProps> = ({
 
       <div className="card">
         <div className="card-body" style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 24 }}>
-          No result yet: this test has no recording.
+          {emptyNote ?? 'No result yet: this test has no recording.'}
         </div>
       </div>
+
+      {sourceSection}
 
       {settingsSection ?? (
         <div className="card">

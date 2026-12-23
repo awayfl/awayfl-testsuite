@@ -9,13 +9,12 @@ export interface UrlState {
 const VALID_STATUS = new Set(['all', 'passed', 'failed', 'error', 'untested']);
 const VALID_AS = new Set(['all', '2', '3']);
 const VALID_REC = new Set(['all', 'awayfl', 'flashplayer']);
-const VALID_TAB = new Set(['overview', 'traces', 'snapshots', 'properties']);
+const VALID_TAB = new Set(['overview', 'traces', 'snapshots', 'properties', 'source']);
 const VALID_TAG_MODE = new Set(['any', 'all']);
 
 export const DEFAULT_FILTERS: FilterState = {
   q: '',
   status: 'all',
-  category: '',
   asVersion: 'all',
   recordedWith: 'all',
   tags: [],
@@ -44,7 +43,6 @@ export function readUrlState(): UrlState {
   const filters: FilterState = {
     q: params.get('q') || '',
     status: (VALID_STATUS.has(rawStatus) ? rawStatus : 'all') as Status | 'all',
-    category: params.get('category') || '',
     asVersion: (VALID_AS.has(rawAs) ? rawAs : 'all') as 'all' | '2' | '3',
     recordedWith: (VALID_REC.has(rawRec) ? rawRec : 'all') as 'all' | 'awayfl' | 'flashplayer',
     tags,
@@ -69,7 +67,6 @@ export function writeUrlState(state: UrlState): void {
   const params = new URLSearchParams();
   if (state.filters.q) params.set('q', state.filters.q);
   if (state.filters.status !== 'all') params.set('status', state.filters.status);
-  if (state.filters.category) params.set('category', state.filters.category);
   if (state.filters.asVersion !== 'all') params.set('as', state.filters.asVersion);
   if (state.filters.recordedWith !== 'all') params.set('recorder', state.filters.recordedWith);
   if (state.filters.tags.length > 0) {

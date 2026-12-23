@@ -57,6 +57,8 @@ export interface SwfEntry {
   settings: Record<string, unknown>;
   tests: string[];
   tags?: string[];
+  /** Recording folder used as the single active baseline (viewer /all and gh-pages manifest). */
+  activeBaseline?: string | null;
   preview: string;
   counts: Counts;
 }
@@ -159,7 +161,6 @@ export interface TestDetail {
 export interface FilterState {
   q: string;
   status: Status | 'all';
-  category: string; // '' means all
   asVersion: 'all' | '2' | '3';
   recordedWith: 'all' | 'awayfl' | 'flashplayer';
   tags: string[];
@@ -171,7 +172,7 @@ export type Selection =
   | { kind: 'swf'; id: string }
   | null;
 
-export type InspectorTab = 'overview' | 'traces' | 'snapshots' | 'properties';
+export type InspectorTab = 'overview' | 'traces' | 'snapshots' | 'properties' | 'source';
 
 export function emptyCounts(): Counts {
   return { total: 0, passed: 0, failed: 0, error: 0, untested: 0 };
@@ -180,53 +181,6 @@ export function emptyCounts(): Counts {
 export function addStatusToCounts(counts: Counts, status: Status): void {
   counts.total += 1;
   counts[status] += 1;
-}
-
-const UPPER_TOKENS = new Set([
-  'ui',
-  'as',
-  'as2',
-  'as3',
-  'fp',
-  'fp9',
-  'swf',
-  'avm',
-  'avm1',
-  'avm2',
-  'html',
-  'xml',
-  'api',
-  '2d',
-  '3d',
-  'io',
-  'url',
-  'css',
-  'rgb',
-  'gpu',
-]);
-
-const LOWER_TOKENS = new Set(['of', 'and', 'in', 'on', 'to', 'for', 'the', 'by', 'with']);
-
-export function formatCategorySegment(segment: string): string {
-  if (!segment) return '';
-  const words = segment.split(/[_\-\s]+/).filter(Boolean);
-  return words
-    .map((word, idx) => {
-      const lower = word.toLowerCase();
-      if (UPPER_TOKENS.has(lower)) return lower.toUpperCase();
-      if (idx > 0 && LOWER_TOKENS.has(lower)) return lower;
-      return lower.charAt(0).toUpperCase() + lower.slice(1);
-    })
-    .join(' ');
-}
-
-export function formatCategoryLabel(categoryPath: string): string {
-  if (!categoryPath) return 'Root';
-  return categoryPath
-    .split('/')
-    .filter(Boolean)
-    .map(formatCategorySegment)
-    .join(' / ');
 }
 
 export function formatDuration(ms?: number | null): string {
@@ -253,21 +207,6 @@ export function unwrapSettings(raw: unknown): Record<string, unknown> {
   }
   return { ...obj };
 }
-
-export const RECOMMENDED_CATEGORIES = [
-  { path: 'shapes', label: 'Shapes', hint: 'Vector fills, paths, curves, primitives' },
-  { path: 'lines', label: 'Lines', hint: 'Strokes, caps, joints, hairlines, scaling' },
-  { path: 'bitmaps', label: 'Bitmaps', hint: 'BitmapData, smoothing, draw, copyPixels' },
-  { path: 'filters', label: 'Filters', hint: 'Blur, Glow, DropShadow, ColorMatrix' },
-  { path: 'blendmodes', label: 'Blend Modes', hint: 'Multiply, Add, Screen, Alpha, Erase' },
-  { path: 'timeline_playhead', label: 'Timeline Playhead', hint: 'Frames, gotoAndPlay/Stop, labels, scenes' },
-  { path: 'mouse_touch_handling', label: 'Mouse / Touch Handling', hint: 'Hit testing, mouse/touch events, drag & drop' },
-  { path: 'order_of_execution', label: 'Order of Execution', hint: 'Constructors, frame scripts, enterFrame order' },
-  { path: 'text', label: 'Text', hint: 'TextField, fonts, HTML text, layout' },
-  { path: 'ui_components', label: 'UI Components', hint: 'Buttons, sliders, scroll panes, inputs' },
-  { path: 'events', label: 'Events', hint: 'Event dispatch, bubbling, capture, listeners' },
-  { path: 'geom', label: 'Geom', hint: 'Point, Matrix, Rectangle, Vector3D' },
-] as const;
 
 export const RECOMMENDED_TAGS = [
   'shapes',

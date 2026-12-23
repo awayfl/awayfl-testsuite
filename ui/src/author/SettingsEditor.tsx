@@ -73,6 +73,10 @@ export const SettingsEditor: React.FC<SettingsEditorProps> = ({
         snapShotOnMouseDown,
         snapShotOnMouseUP,
         tags,
+        // keep keys this editor does not show, e.g. settings.baseline (the active baseline choice)
+        ...Object.fromEntries(
+          Object.entries(initialSettings).filter(([k]) => !(k in DEFAULT_TEST_SETTINGS))
+        ),
       };
       const res = await saveSettingsOnServer(apiBase, swfId, payload);
       if (res.ok) {

@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Search, X, Tag } from 'lucide-react';
-import { CategoryEntry, FilterState, TagEntry, formatCategoryLabel } from '../types';
+import { FilterState, TagEntry } from '../types';
 
 interface FilterBarProps {
   filters: FilterState;
-  categories: CategoryEntry[];
   tags: TagEntry[];
   matchedTests: number;
   totalTests: number;
@@ -13,7 +12,6 @@ interface FilterBarProps {
 
 export const FilterBar: React.FC<FilterBarProps> = ({
   filters,
-  categories,
   tags,
   matchedTests,
   totalTests,
@@ -46,7 +44,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   const hasActiveFilter =
     Boolean(filters.q) ||
     filters.status !== 'all' ||
-    Boolean(filters.category) ||
     filters.asVersion !== 'all' ||
     filters.tags.length > 0;
 
@@ -59,7 +56,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         <input
           type="text"
           className="search-input"
-          placeholder="Search tests, SWFs, tags, categories, errors…"
+          placeholder="Search tests, tags, errors…"
           value={searchDraft}
           onChange={(e) => setSearchDraft(e.target.value)}
           aria-label="Search tests"
@@ -82,20 +79,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       <div className="filter-row">
         <select
           className="filter-select"
-          value={filters.category}
-          onChange={(e) => onChange({ ...filters, category: e.target.value })}
-          aria-label="Filter by category"
-        >
-          <option value="">All Categories ({categories.length})</option>
-          {categories.map((cat) => (
-            <option key={cat.path} value={cat.path}>
-              {formatCategoryLabel(cat.path)} ({cat.counts.total})
-            </option>
-          ))}
-        </select>
-
-        <select
-          className="filter-select"
           style={{ maxWidth: 86 }}
           value={filters.asVersion}
           onChange={(e) => onChange({ ...filters, asVersion: e.target.value as FilterState['asVersion'] })}
@@ -105,59 +88,59 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           <option value="2">AS2</option>
           <option value="3">AS3</option>
         </select>
-
       </div>
 
-      {tags.length > 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 4,
-                fontSize: 11,
-                color: 'var(--text-muted)',
-              }}
-            >
-              <Tag size={11} /> Tags
-              {filters.tags.length > 0 && (
-                <strong style={{ color: 'var(--accent-hover)' }}>({filters.tags.length})</strong>
-              )}
-            </span>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 4,
+              fontSize: 11,
+              color: 'var(--text-muted)',
+            }}
+          >
+            <Tag size={11} /> Tags
+            {filters.tags.length > 0 && (
+              <strong style={{ color: 'var(--accent-hover)' }}>({filters.tags.length})</strong>
+            )}
+          </span>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              {filters.tags.length > 0 && (
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  style={{ padding: '1px 5px', fontSize: 10 }}
-                  onClick={() => onChange({ ...filters, tags: [] })}
-                >
-                  Clear tags
-                </button>
-              )}
-              <div className="segmented" title="Tag match mode">
-                <button
-                  type="button"
-                  className={filters.tagMode === 'any' ? 'active' : ''}
-                  style={{ padding: '1px 6px', fontSize: 10 }}
-                  onClick={() => onChange({ ...filters, tagMode: 'any' })}
-                >
-                  Any
-                </button>
-                <button
-                  type="button"
-                  className={filters.tagMode === 'all' ? 'active' : ''}
-                  style={{ padding: '1px 6px', fontSize: 10 }}
-                  onClick={() => onChange({ ...filters, tagMode: 'all' })}
-                >
-                  All
-                </button>
-              </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            {/* Clear is always visible next to the tags, even when no tag is selected */}
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              style={{ padding: '1px 5px', fontSize: 10 }}
+              onClick={() => onChange({ ...filters, tags: [] })}
+              disabled={filters.tags.length === 0}
+              title="Clear selected tags"
+            >
+              Clear
+            </button>
+            <div className="segmented" title="Tag match mode">
+              <button
+                type="button"
+                className={filters.tagMode === 'any' ? 'active' : ''}
+                style={{ padding: '1px 6px', fontSize: 10 }}
+                onClick={() => onChange({ ...filters, tagMode: 'any' })}
+              >
+                Any
+              </button>
+              <button
+                type="button"
+                className={filters.tagMode === 'all' ? 'active' : ''}
+                style={{ padding: '1px 6px', fontSize: 10 }}
+                onClick={() => onChange({ ...filters, tagMode: 'all' })}
+              >
+                All
+              </button>
             </div>
           </div>
+        </div>
 
+        {tags.length > 0 ? (
           <div className="chip-list">
             {visibleTags.map((tg) => {
               const active = filters.tags.includes(tg.name);
@@ -183,8 +166,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               </button>
             )}
           </div>
-        </div>
-      )}
+        ) : (
+          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>No tags yet.</div>
+        )}
+      </div>
 
       <div className="filter-meta-row">
         <span>
@@ -201,7 +186,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   ...filters,
                   q: '',
                   status: 'all',
-                  category: '',
                   asVersion: 'all',
                   tags: [],
                 });
@@ -211,7 +195,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             </button>
           )}
         </span>
-
       </div>
     </div>
   );
