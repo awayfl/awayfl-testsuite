@@ -9,7 +9,7 @@ const { spawn, execFile } = require('child_process');
 const { chunksToLinesAsync, chomp } = require('@rauschma/stringio');
 const rimraf = require('rimraf');
 const pixelmatch = require('pixelmatch');
-const { getActiveBaseline, prepareRecordingFolder } = require('./test_helpers/baseline');
+const { getActiveBaseline, prepareRecordingFolder, setActiveBaseline } = require('./test_helpers/baseline');
 
 let root_directory = process.env.INIT_CWD || process.cwd();
 let TestConfig = require('./viewer.config.json');
@@ -461,6 +461,7 @@ app.get("/FlashRecorder", function (req, res) {
 				const { folderName, folderPath } = prepareRecordingFolder(testDir, "FP_");
 				flashRecordetData.test = folderName;
 				fs.writeFileSync(path.join(folderPath, "recordetData.json"), JSON.stringify(flashRecordetData));
+				setActiveBaseline(testDir, folderName);
 			} catch (e) {
 				console.log("COULD NOT WRITE RECORDING RESULT", e);
 			}
@@ -808,6 +809,7 @@ app.post('/upload', function (req, res) {
 			data.test = folderName;
 			const outJson = path.join(folderPath, "recordetData.json");
 			fs.writeFileSync(outJson, JSON.stringify(data));
+			setActiveBaseline(testDir, folderName);
 			fs.unlinkSync(oldpath);
 			res.end();
 			console.log("saved recorded data", outJson);

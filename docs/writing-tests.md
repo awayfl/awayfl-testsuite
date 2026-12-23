@@ -61,8 +61,12 @@ Tags are lowercase slugs (`a-z`, `0-9`, `_`, `-`), describing the features or su
 - **Single active baseline:** Each test has one active baseline used by the viewer, Jest
   (`yarn test`), and `build-gh-pages.js`:
   1. `settings.baseline` if set and present (for example `"AwayFL_0"` for blur/AA cases).
-  2. Otherwise the latest `FP_*` recording.
-  3. Otherwise the latest `AwayFL_*` recording.
+  2. Otherwise the most recently recorded folder, `FP_*` or `AwayFL_*` (by the `date` in
+     `recordetData.json`, or its file time if the date cannot be parsed).
+- **Newest recording is the baseline:** Recording with either player sets `settings.baseline` in
+  `tests/<name>/settings.json` to the folder just recorded. A new AwayFL recording therefore
+  replaces an FP baseline, and a new FP recording replaces an AwayFL baseline. The other player's
+  folder is kept; only the active choice changes.
 
 ## 4. Record and verify
 
