@@ -30,3 +30,6 @@ ui/dist-status/
 ui/dist-author/
 ui/public/data/
 jest-results.json
+
+# Viewer scratch folder for uploaded screenshots
+tests/_temp/

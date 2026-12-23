@@ -451,7 +451,7 @@ app.get("/FlashRecorder", function (req, res) {
 	let fp_logs_path = getFPLogsPath();
 	if (!fs.existsSync(fp_player_path)) {
 		console.log("### Flash Player debugger not found:", fp_player_path, "(set FP_DEBUGGER_PATH)");
-		res.status(500).end("Flash Player debugger not found: " + fp_player_path);
+		res.status(500).end("Flash Player debugger not found: " + fp_player_path + ". Set FP_DEBUGGER_PATH or pathToFPDebugger in viewer.config.json.");
 		return;
 	}
 

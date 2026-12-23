@@ -30,6 +30,8 @@ yarn build:pages        # static status bundle in dist-pages/
 
 Set `HEADLESS=false` to watch the browser during `yarn test`.
 
+Recording with Flash Player needs the Flash Player debug projector. See [Recording with Flash Player](docs/recording-flashplayer.md) to set its location.
+
 ## Documentation
 
 - [Running tests](docs/running-tests.md)

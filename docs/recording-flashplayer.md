@@ -17,6 +17,11 @@ The debugger and log locations are resolved in this order:
 | macOS | `/Applications/Flash Player Debugger.app/Contents/MacOS/Flash Player Debugger` | `~/Library/Preferences/Macromedia/Flash Player/Logs/flashlog.txt` |
 | Linux | `test_helpers/flashplayer_debugger` | `~/.macromedia/Flash_Player/Logs/flashlog.txt` |
 
+If the debugger is installed somewhere else, set the `FP_DEBUGGER_PATH` environment variable or
+`pathToFPDebugger` in `viewer.config.json`, for example
+`"pathToFPDebugger": "/Users/me/Applications/Flash Player Debugger.app/Contents/MacOS/Flash Player Debugger"`
+on macOS.
+
 Relative paths are resolved against the project root. Enable trace logging with an `mm.cfg`
 containing `TraceOutputFileEnable=1` (`ErrorReportingEnable=1` is useful too):
 
@@ -35,8 +40,8 @@ containing `TraceOutputFileEnable=1` (`ErrorReportingEnable=1` is useful too):
 With `onlyTraces: true` the SWF is loaded directly and all traces go into one frame.
 With `onlyTraces: false` the server loads the shell `src/flashrecorder/flashrecorder.swf`.
 
-If the debugger is not found, `/FlashRecorder` returns HTTP 500 with the path it tried and the
-server keeps running.
+If the debugger is not found, `/FlashRecorder` returns HTTP 500 with the path it tried and how to set
+another location. The server keeps running.
 
 ## Known limitations
 

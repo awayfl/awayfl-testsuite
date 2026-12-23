@@ -417,7 +417,8 @@ export async function triggerFlashRecorder(
   const url = `${apiBase}/FlashRecorder/?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&testURL=${encodeURIComponent(awayflPlayer)}`;
   const res = await fetch(url);
   if (!res.ok) {
-    throw new Error(`HTTP ${res.status} launching FlashRecorder`);
+    const detail = (await res.text().catch(() => '')).trim();
+    throw new Error(detail ? `HTTP ${res.status}: ${detail}` : `HTTP ${res.status} launching FlashRecorder`);
   }
 }
 
