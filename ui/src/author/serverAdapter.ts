@@ -666,3 +666,38 @@ export async function buildTestOnServer(
     },
   };
 }
+
+export interface LocalConfig {
+  exists: boolean;
+  pathToFPDebugger: string;
+  pathToFPLogs: string;
+  pathToFPDebuggerEffective: string;
+  pathToFPLogsEffective: string;
+}
+
+function asLocalConfig(body: Record<string, unknown>): LocalConfig {
+  const str = (v: unknown) => (typeof v === 'string' ? v : '');
+  return {
+    exists: body.exists === true,
+    pathToFPDebugger: str(body.pathToFPDebugger),
+    pathToFPLogs: str(body.pathToFPLogs),
+    pathToFPDebuggerEffective: str(body.pathToFPDebuggerEffective),
+    pathToFPLogsEffective: str(body.pathToFPLogsEffective),
+  };
+}
+
+export async function fetchLocalConfig(apiBase: string): Promise<LocalConfig> {
+  const res = await fetch(`${apiBase}/localConfig`, { cache: 'no-cache' });
+  const body = (await res.json()) as Record<string, unknown>;
+  if (!res.ok) throw new Error(errorText(body, `HTTP ${res.status}`));
+  return asLocalConfig(body);
+}
+
+export async function saveLocalConfig(
+  apiBase: string,
+  payload: { pathToFPDebugger: string; pathToFPLogs: string }
+): Promise<LocalConfig> {
+  const { status, body } = await postJson(`${apiBase}/saveLocalConfig`, payload);
+  if (status >= 400 || body.ok === false) throw new Error(errorText(body, `HTTP ${status}`));
+  return asLocalConfig(body);
+}

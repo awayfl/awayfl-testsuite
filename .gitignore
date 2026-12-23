@@ -33,3 +33,6 @@ jest-results.json
 
 # Viewer scratch folder for uploaded screenshots
 tests/_temp/
+
+# Machine-specific viewer settings
+viewer.config.local.json

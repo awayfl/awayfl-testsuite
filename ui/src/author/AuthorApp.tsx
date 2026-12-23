@@ -11,6 +11,7 @@ import {
   Sun,
   Moon,
   AlertTriangle,
+  Settings,
 } from 'lucide-react';
 import {
   FilterState,
@@ -37,6 +38,7 @@ import {
 import { SettingsEditor } from './SettingsEditor';
 import { AddSwfModal } from './AddSwfModal';
 import { CreateTestModal } from './CreateTestModal';
+import { LocalConfigModal } from './LocalConfigModal';
 import { SourceEditor } from './SourceEditor';
 import { DevServerMenu } from './DevServerMenu';
 
@@ -107,6 +109,7 @@ export const AuthorApp: React.FC = () => {
   const [preview, setPreview] = useState<{ title: string; url: string } | null>(null);
   const [showAddSwf, setShowAddSwf] = useState(false);
   const [showCreateTest, setShowCreateTest] = useState(false);
+  const [showLocalConfig, setShowLocalConfig] = useState(false);
   const [pollUntil, setPollUntil] = useState(0);
   const [blockedRuns, setBlockedRuns] = useState<BlockedRun[]>([]);
   const [sourceNotice, setSourceNotice] = useState<{ swfId: string; output: string | null; failed: boolean } | null>(null);
@@ -447,6 +450,15 @@ export const AuthorApp: React.FC = () => {
           <button
             type="button"
             className="btn btn-sm"
+            onClick={() => setShowLocalConfig(true)}
+            disabled={!connected}
+            title="Set the Flash Player debugger and log paths for this machine"
+          >
+            <Settings size={13} /> Local Settings
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
             onClick={() => refresh()}
             disabled={loading}
           >
@@ -657,6 +669,17 @@ export const AuthorApp: React.FC = () => {
 
       {preview && (
         <PreviewModal title={preview.title} url={preview.url} onClose={() => setPreview(null)} />
+      )}
+
+      {showLocalConfig && (
+        <LocalConfigModal
+          apiBase={apiBase}
+          onClose={() => setShowLocalConfig(false)}
+          onSaved={() => {
+            setShowLocalConfig(false);
+            showToast('Saved local settings');
+          }}
+        />
       )}
 
       {showAddSwf && manifest && (

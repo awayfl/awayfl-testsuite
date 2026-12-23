@@ -14,17 +14,30 @@ const { getActiveBaseline, prepareRecordingFolder, setActiveBaseline } = require
 let root_directory = process.env.INIT_CWD || process.cwd();
 let TestConfig = require('./viewer.config.json');
 
-function getTestConfig() {
-	TestConfig = require('./viewer.config.json');
+const localConfigPath = path.join(root_directory, 'viewer.config.local.json');
+
+function readJsonFile(file) {
 	try {
-		let TestConfig2 = require(path.join(root_directory, 'viewer.config.json'));
-		if (TestConfig !== TestConfig2) {
-			for (var key in TestConfig2) {
-				TestConfig[key] = TestConfig2[key];
-			}
-		}
-	} catch (e) {}
+		return JSON.parse(fs.readFileSync(file, 'utf8'));
+	} catch (e) {
+		return null;
+	}
 }
+
+function getTestConfig() {
+	let merged = readJsonFile(path.join(__dirname, 'viewer.config.json')) || {};
+	let rootConfig = readJsonFile(path.join(root_directory, 'viewer.config.json'));
+	if (rootConfig) {
+		for (var key in rootConfig) merged[key] = rootConfig[key];
+	}
+	let localConfig = readJsonFile(localConfigPath);
+	if (localConfig) {
+		for (var key in localConfig) merged[key] = localConfig[key];
+	}
+	for (var key in TestConfig) delete TestConfig[key];
+	for (var key in merged) TestConfig[key] = merged[key];
+}
+getTestConfig();
 
 // Flash Player debug projector and flashlog.txt paths.
 // Order: FP_DEBUGGER_PATH / FP_LOGS_PATH env vars, then viewer.config.json, then platform defaults.
@@ -525,6 +538,45 @@ function isValidTags(tags) {
 function fail(res, status, error, extra) {
 	res.status(status).json(Object.assign({ ok: false, error: error }, extra || {}));
 }
+
+const localConfigKeys = ["pathToFPDebugger", "pathToFPLogs"];
+
+function localConfigResponse() {
+	getTestConfig();
+	let local = readJsonFile(localConfigPath) || {};
+	let out = { ok: true, localFile: path.basename(localConfigPath), exists: fs.existsSync(localConfigPath) };
+	for (let key of localConfigKeys) {
+		out[key] = typeof local[key] == "string" ? local[key] : "";
+		out[key + "Effective"] = key == "pathToFPDebugger" ? getFPDebuggerPath() : getFPLogsPath();
+	}
+	return out;
+}
+
+app.get("/localConfig", function (req, res) {
+	res.json(localConfigResponse());
+});
+
+app.post("/saveLocalConfig", function (req, res) {
+	const body = req.body || {};
+	let local = readJsonFile(localConfigPath) || {};
+	for (let key of localConfigKeys) {
+		if (body[key] === undefined) continue;
+		if (typeof body[key] != "string") {
+			fail(res, 400, key + " must be a string");
+			return;
+		}
+		let value = body[key].trim();
+		if (value) local[key] = value;
+		else delete local[key];
+	}
+	try {
+		fs.writeFileSync(localConfigPath, JSON.stringify(local, null, "\t") + "\n");
+	} catch (e) {
+		fail(res, 500, "could not write " + localConfigPath);
+		return;
+	}
+	res.json(localConfigResponse());
+});
 
 app.post("/saveSettings", function (req, res) {
 	const body = req.body || {};
