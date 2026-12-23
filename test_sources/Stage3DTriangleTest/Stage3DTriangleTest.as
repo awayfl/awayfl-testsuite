@@ -19,6 +19,7 @@ package {
         private var ctx:Context3D;
         private var vb:VertexBuffer3D;
         private var ib:IndexBuffer3D;
+        private var ib2:IndexBuffer3D;
         private var prog:Program3D;
 
         public function Stage3DTriangleTest() {
@@ -71,6 +72,8 @@ package {
             ], 0, 8);
             ib = ctx.createIndexBuffer(6);
             ib.uploadFromVector(new <uint>[0, 1, 2, 0, 2, 3], 0, 6);
+            ib2 = ctx.createIndexBuffer(6);
+            ib2.uploadFromVector(new <uint>[4, 5, 6, 4, 6, 7], 0, 6);
 
             render();
             addEventListener(Event.ENTER_FRAME, function(ev:Event):void { render(); });
@@ -85,10 +88,7 @@ package {
             ctx.drawTriangles(ib, 0, 2);
             ctx.setVertexBufferAt(0, vb, 0, Context3DVertexBufferFormat.FLOAT_2);
             ctx.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT, 0, new <Number>[0.2, 0.9, 0.3, 1]);
-            var ib2:IndexBuffer3D = ctx.createIndexBuffer(6);
-            ib2.uploadFromVector(new <uint>[4, 5, 6, 4, 6, 7], 0, 6);
             ctx.drawTriangles(ib2, 0, 2);
-            ib2.dispose();
             ctx.present();
         }
     }
