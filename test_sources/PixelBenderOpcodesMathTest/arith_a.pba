@@ -1,0 +1,14 @@
+version 1
+name "ArithA"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "a", float4, f2, in
+  meta "defaultValue", 10, 6, 3, 20
+parameter "b", float4, f3, in
+  meta "defaultValue", 2, 4, 5, 4
+parameter "dst", float4, f1, out
+  mov f1, f2
+  add f1.r, f3.r
+  sub f1.g, f3.g
+  mul f1.b, f3.b
+  div f1.a, f3.a

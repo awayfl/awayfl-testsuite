@@ -1,0 +1,7 @@
+version 1
+name "ReqInput"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+texture "src", t0 (4 channels)
+parameter "dst", float4, f1, out
+  texn f1, f0.rg, t0

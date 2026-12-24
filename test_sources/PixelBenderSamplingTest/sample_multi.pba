@@ -1,0 +1,17 @@
+version 1
+name "SampleMultiCh"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+texture "t1ch", t0 (1 channels)
+texture "t2ch", t1 (2 channels)
+texture "t3ch", t2 (3 channels)
+texture "t4ch", t3 (4 channels)
+parameter "dst", float4, f1, out
+  texn f2.r, f0.rg, t0
+  texn f3.rg, f0.rg, t1
+  texn f4.rgb, f0.rg, t2
+  texn f5, f0.rg, t3
+  mov f1.r, f2.r
+  mov f1.g, f3.g
+  mov f1.b, f4.b
+  mov f1.a, f5.a

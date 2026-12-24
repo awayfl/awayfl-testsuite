@@ -1,0 +1,17 @@
+version 1
+name "SelOp"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "c1", int, i1.r, in
+  meta "defaultValue", 1
+parameter "c2", int, i1.g, in
+  meta "defaultValue", 0
+parameter "tval", float4, f2, in
+  meta "defaultValue", 10, 20, 30, 40
+parameter "fval", float4, f3, in
+  meta "defaultValue", 1, 2, 3, 4
+parameter "dst", float4, f1, out
+  sel f1.r, i1.r, f2.r, f3.r
+  sel f1.g, i1.r, f2.g, f3.g
+  sel f1.b, i1.g, f2.b, f3.b
+  sel f1.a, i1.g, f2.a, f3.a
