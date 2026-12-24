@@ -97,6 +97,59 @@ package {
                 }
             }
             trace("draw row1=" + (row1Px > 0) + " row2=" + (row2Px > 0));
+
+            // Trailing breaks added by appendText stay in the layout
+            var tfA:TextField = new TextField();
+            tfA.width = 240;
+            tfA.text = "Line1";
+            tfA.appendText("\r");
+            trace("appendCR numLines=" + tfA.numLines + " length=" + tfA.length);
+
+            var tfB:TextField = new TextField();
+            tfB.width = 240;
+            tfB.text = "Line1";
+            tfB.appendText("\n");
+            trace("appendLF numLines=" + tfB.numLines + " length=" + tfB.length);
+
+            var tfC:TextField = new TextField();
+            tfC.width = 240;
+            tfC.text = "a";
+            tfC.appendText("b\r\n");
+            trace("appendCRLF numLines=" + tfC.numLines + " length=" + tfC.length);
+
+            var tfD:TextField = new TextField();
+            tfD.width = 240;
+            tfD.appendText("Q\n");
+            trace("emptyAppendLF numLines=" + tfD.numLines + " length=" + tfD.length);
+
+            // appendText is plain text, entities stay literal
+            var tfE:TextField = new TextField();
+            tfE.width = 240;
+            tfE.text = "E1";
+            tfE.appendText("&gt;E2");
+            trace("entity gt text=" + tfE.text + " length=" + tfE.length + " line=" + tfE.getLineText(0));
+
+            var tfF:TextField = new TextField();
+            tfF.width = 240;
+            tfF.text = "E1";
+            tfF.appendText("&apos;E2");
+            trace("entity apos text=" + tfF.text + " length=" + tfF.length);
+
+            // appendText(null) / appendText(undefined) throw
+            var tfN:TextField = new TextField();
+            try {
+                Object(tfN).appendText(null);
+                trace("appendNull threw=false");
+            } catch (en:Error) {
+                trace("appendNull threw=true");
+            }
+            try {
+                Object(tfN).appendText(undefined);
+                trace("appendUndefined threw=false");
+            } catch (eu:Error) {
+                trace("appendUndefined threw=true");
+            }
+
             trace("DONE");
         }
     }

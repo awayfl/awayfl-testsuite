@@ -129,7 +129,41 @@ package {
             writeOp(vsM44, 0x00, 0, 0x0f, 4, 0, 0xe4, 2);             // mov v0, vt0
             trace("m44 const=" + runProg(vsM44, fs, vb, ib, mat, inp, bd));
 
+
+            // 5. Default omitted destination mask (0x0f) for in-place m33/m43
+            var vsM33Full:ByteArray = agalHeader(false);
+            writeOp(vsM33Full, 0x00, 0, 0x0f, 3, 0, 0xe4, 0);             // mov op, va0
+            writeOp(vsM33Full, 0x00, 0, 0x0f, 2, 4, 0xe4, 1);             // mov vt0, vc4
+            writeOp(vsM33Full, 0x17, 0, 0x0f, 2, 0, 0xe4, 2, 0, 0xe4, 1); // m33 vt0, vt0, vc0
+            writeOp(vsM33Full, 0x00, 0, 0x0f, 4, 0, 0xe4, 2);             // mov v0, vt0
+            trace("m33 defaultMask=" + runProgSafe(vsM33Full, fs, vb, ib, mat, inp, bd));
+
+            var vsM43Full:ByteArray = agalHeader(false);
+            writeOp(vsM43Full, 0x00, 0, 0x0f, 3, 0, 0xe4, 0);             // mov op, va0
+            writeOp(vsM43Full, 0x00, 0, 0x0f, 2, 4, 0xe4, 1);             // mov vt0, vc4
+            writeOp(vsM43Full, 0x19, 0, 0x0f, 2, 0, 0xe4, 2, 0, 0xe4, 1); // m43 vt0, vt0, vc0
+            writeOp(vsM43Full, 0x00, 0, 0x0f, 4, 0, 0xe4, 2);             // mov v0, vt0
+            trace("m43 defaultMask=" + runProgSafe(vsM43Full, fs, vb, ib, mat, inp, bd));
+
+            // 6. Default mask writing op directly
+            var vsM33Op:ByteArray = agalHeader(false);
+            writeOp(vsM33Op, 0x00, 0, 0x0f, 2, 4, 0xe4, 1);               // mov vt0, vc4
+            writeOp(vsM33Op, 0x17, 0, 0x0f, 3, 0, 0xe4, 2, 0, 0xe4, 1);   // m33 op, vt0, vc0
+            writeOp(vsM33Op, 0x00, 0, 0x0f, 4, 0, 0xe4, 2);               // mov v0, vt0
+            trace("m33 op defaultMask=" + runProgSafe(vsM33Op, fs, vb, ib, mat, inp, bd));
+
             trace("DONE");
+        }
+
+
+        private function runProgSafe(vs:ByteArray, fs:ByteArray, vb:VertexBuffer3D, ib:IndexBuffer3D,
+                                     mat:Vector.<Number>, inp:Vector.<Number>, bd:BitmapData):String {
+            try {
+                return runProg(vs, fs, vb, ib, mat, inp, bd);
+            } catch (err:Error) {
+                return "error:" + err.errorID + ":" + err.message.split("\n")[0];
+            }
+            return "error";
         }
 
         private function runProg(vs:ByteArray, fs:ByteArray, vb:VertexBuffer3D, ib:IndexBuffer3D,
