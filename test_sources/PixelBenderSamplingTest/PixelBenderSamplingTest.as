@@ -9,6 +9,8 @@ package {
         [Embed(source="sample_near.pbj", mimeType="application/octet-stream")]  private static const NearPbj:Class;
         [Embed(source="sample_lin.pbj", mimeType="application/octet-stream")]   private static const LinPbj:Class;
         [Embed(source="sample_multi.pbj", mimeType="application/octet-stream")] private static const MultiPbj:Class;
+        [Embed(source="sample_mask_g.pbj", mimeType="application/octet-stream")] private static const MaskGPbj:Class;
+        [Embed(source="sample_mask_ba.pbj", mimeType="application/octet-stream")] private static const MaskBAPbj:Class;
 
         private function approx(a:Number, b:Number, eps:Number = 1e-3):Boolean {
             return Math.abs(a - b) <= eps;
@@ -71,6 +73,22 @@ package {
             var outM:Vector.<Number> = new Vector.<Number>();
             new ShaderJob(sM, outM, 1, 1).start(true);
             check4("multi 1/2/3/4ch", outM, 0.1, 0.3, 0.6, 1.0);
+
+            var sG:Shader = new Shader(new MaskGPbj() as ByteArray);
+            sG.data.src.input = new <Number>[0.75];
+            sG.data.src.width = 1;
+            sG.data.src.height = 1;
+            var outG:Vector.<Number> = new Vector.<Number>();
+            new ShaderJob(sG, outG, 1, 1).start(true);
+            check4("texn 1ch into f1.g", outG, 0, 0.75, 0, 0);
+
+            var sBA:Shader = new Shader(new MaskBAPbj() as ByteArray);
+            sBA.data.src.input = new <Number>[0.1, 0.2, 0.3, 0.4];
+            sBA.data.src.width = 1;
+            sBA.data.src.height = 1;
+            var outBA:Vector.<Number> = new Vector.<Number>();
+            new ShaderJob(sBA, outBA, 1, 1).start(true);
+            check4("texn 4ch into f1.ba", outBA, 0, 0, 0.1, 0.2);
 
             trace("DONE");
         }

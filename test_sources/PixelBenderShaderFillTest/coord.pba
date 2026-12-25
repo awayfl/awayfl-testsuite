@@ -1,0 +1,9 @@
+version 1
+name "CoordFill"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "dst", float4, f1, out
+  mov f1.r, f0.r
+  mov f1.g, f0.g
+  set f1.b, 0.25
+  set f1.a, 1

@@ -79,6 +79,19 @@ package {
             check("filters copy-on-assign", pxNear(pCopy1, 255, 64, 64, 96) && pxNear(pCopy2, 255, 0, 0, 0),
                 "before=" + pCopy1.toString(16) + " after=" + pCopy2.toString(16));
 
+            // 5. Non-origin Sprite bounds
+            var sp:Sprite = new Sprite();
+            sp.graphics.beginFill(0xff0000);
+            sp.graphics.drawRect(20, 20, 30, 30);
+            sp.graphics.endFill();
+            var sPass:Shader = new Shader(new TintShiftPbj() as ByteArray);
+            sPass.data.tint.value = [1, 1, 1, 1];
+            sp.filters = [new ShaderFilter(sPass)];
+            var offOut:BitmapData = new BitmapData(80, 80, true, 0);
+            offOut.draw(sp);
+            var pOff:uint = offOut.getPixel32(35, 35);
+            check("non-origin sprite draw", pOff == 0xffff0000, pOff.toString(16));
+
             trace("DONE");
         }
     }

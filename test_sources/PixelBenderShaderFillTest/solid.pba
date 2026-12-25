@@ -1,0 +1,8 @@
+version 1
+name "SolidFill"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "color", float4, f2, in
+  meta "defaultValue", 1, 0, 0, 1
+parameter "dst", float4, f1, out
+  mov f1, f2

@@ -1,0 +1,8 @@
+version 1
+name "SampleMaskBA"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+texture "src", t0 (4 channels)
+parameter "dst", float4, f1, out
+  set f1, 0
+  texn f1.ba, f0.rg, t0
