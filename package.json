@@ -1,6 +1,6 @@
 {
 	"name": "awayfl-testsuite",
-	"version": "0.0.5",
+	"version": "0.0.6",
 	"description": "Testsuite for AwayFL",
 	"scripts": {
 		"rimraf": "rimraf",
