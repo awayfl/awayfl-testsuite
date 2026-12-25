@@ -1,0 +1,10 @@
+{
+	"onlyTraces": true,
+	"snapShotFrames": 0,
+	"stopRecAfterFrame": 10,
+	"tags": [
+		"text",
+		"traces"
+	],
+	"baseline": "FP_0"
+}
