@@ -1,7 +1,7 @@
 {
   "player": "flashplayer",
   "duration": 3000,
-  "date": "12/25/2026, 1:07:03 AM",
+  "date": "12/25/2026, 1:34:12 AM",
   "swf": "PixelBenderShaderFillTest",
   "settings": {
     "onlyTraces": true,
@@ -44,6 +44,18 @@
         "evenOdd ring a=255 r=255 g=255 b=255",
         "nonZero inner a=255 r=255 g=255 b=255",
         "nonZero ring a=255 r=255 g=255 b=255",
+        "overlap rects a=0 r=0 g=0 b=0",
+        "overlap rect only a=255 r=255 g=0 b=0",
+        "concentric inner a=0 r=0 g=0 b=0",
+        "concentric ring a=255 r=0 g=255 b=0",
+        "omit ellipseHeight mid a=255 r=0 g=0 b=255",
+        "omit ellipseHeight top a=255 r=0 g=0 b=255",
+        "elliptical 2,2 a=255 r=255 g=255 b=0",
+        "elliptical 5,1 a=255 r=255 g=255 b=0",
+        "elliptical 0,0 a=0 r=0 g=0 b=0",
+        "elliptical center a=255 r=255 g=255 b=0",
+        "negative corner a=0 r=0 g=0 b=0",
+        "negative center a=255 r=255 g=0 b=255",
         "DONE"
       ],
       "frameIdx": 0

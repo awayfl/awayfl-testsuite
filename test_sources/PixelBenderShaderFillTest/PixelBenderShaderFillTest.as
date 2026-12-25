@@ -184,6 +184,61 @@ package {
             px("nonZero inner", outNZ, 16, 16);
             px("nonZero ring", outNZ, 6, 16);
 
+
+            var spOverlap:Sprite = new Sprite();
+            solid.data.color.value = [1, 0, 0, 1];
+            spOverlap.graphics.beginShaderFill(solid);
+            spOverlap.graphics.drawRect(0, 0, 30, 30);
+            spOverlap.graphics.drawRect(10, 10, 30, 30);
+            spOverlap.graphics.endFill();
+            var outOverlap:BitmapData = new BitmapData(44, 44, true, 0);
+            outOverlap.draw(spOverlap);
+            px("overlap rects", outOverlap, 20, 20);
+            px("overlap rect only", outOverlap, 5, 5);
+
+            var spCircles:Sprite = new Sprite();
+            solid.data.color.value = [0, 1, 0, 1];
+            spCircles.graphics.beginShaderFill(solid);
+            spCircles.graphics.drawCircle(20, 20, 16);
+            spCircles.graphics.drawCircle(20, 20, 8);
+            spCircles.graphics.endFill();
+            var outCircles:BitmapData = new BitmapData(40, 40, true, 0);
+            outCircles.draw(spCircles);
+            px("concentric inner", outCircles, 20, 20);
+            px("concentric ring", outCircles, 20, 8);
+
+            var spOmit:Sprite = new Sprite();
+            solid.data.color.value = [0, 0, 1, 1];
+            spOmit.graphics.beginShaderFill(solid);
+            spOmit.graphics.drawRoundRect(0, 0, 40, 30, 16);
+            spOmit.graphics.endFill();
+            var outOmit:BitmapData = new BitmapData(44, 34, true, 0);
+            outOmit.draw(spOmit);
+            px("omit ellipseHeight mid", outOmit, 20, 15);
+            px("omit ellipseHeight top", outOmit, 20, 8);
+
+            var spEllip:Sprite = new Sprite();
+            solid.data.color.value = [1, 1, 0, 1];
+            spEllip.graphics.beginShaderFill(solid);
+            spEllip.graphics.drawRoundRect(0, 0, 40, 30, 30, 6);
+            spEllip.graphics.endFill();
+            var outEllip:BitmapData = new BitmapData(44, 34, true, 0);
+            outEllip.draw(spEllip);
+            px("elliptical 2,2", outEllip, 2, 2);
+            px("elliptical 5,1", outEllip, 5, 1);
+            px("elliptical 0,0", outEllip, 0, 0);
+            px("elliptical center", outEllip, 20, 15);
+
+            var spNeg:Sprite = new Sprite();
+            solid.data.color.value = [1, 0, 1, 1];
+            spNeg.graphics.beginShaderFill(solid);
+            spNeg.graphics.drawRoundRect(40, 30, -30, -20, 8, 8);
+            spNeg.graphics.endFill();
+            var outNeg:BitmapData = new BitmapData(44, 34, true, 0);
+            outNeg.draw(spNeg);
+            px("negative corner", outNeg, 10, 10);
+            px("negative center", outNeg, 25, 20);
+
             trace("DONE");
         }
     }
