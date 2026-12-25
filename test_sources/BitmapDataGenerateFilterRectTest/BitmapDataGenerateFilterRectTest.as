@@ -9,6 +9,7 @@ package {
     import flash.filters.DisplacementMapFilter;
     import flash.filters.DropShadowFilter;
     import flash.filters.GlowFilter;
+    import flash.filters.GradientGlowFilter;
     import flash.filters.ShaderFilter;
     import flash.geom.Point;
     import flash.geom.Rectangle;
@@ -59,6 +60,17 @@ package {
             show("shader ext 2,3,4,5", bmd.generateFilterRect(src, sf));
 
             show("full rect blur", bmd.generateFilterRect(bmd.rect, new BlurFilter(2, 2, 1)));
+
+            var big:BitmapData = new BitmapData(50, 40, true, 0);
+            var dispSrc:Rectangle = new Rectangle(10, 10, 20, 20);
+            var mapA:BitmapData = new BitmapData(8, 8, true, 0x80808080);
+            show("disp semi 80808080", big.generateFilterRect(dispSrc, new DisplacementMapFilter(mapA, new Point(0, 0), 1, 2, 20, 20, "color")));
+            var mapB:BitmapData = new BitmapData(8, 8, true, 0x80404040);
+            show("disp semi 80404040", big.generateFilterRect(dispSrc, new DisplacementMapFilter(mapB, new Point(0, 0), 1, 2, 20, 20, "color")));
+
+            show("gradient glow inner", big.generateFilterRect(new Rectangle(0, 0, 50, 40), new GradientGlowFilter(10, 0, [0xff0000, 0x00ff00], [1, 1], [0, 255], 4, 4, 1, 1, "inner")));
+            show("gradient glow outer", big.generateFilterRect(new Rectangle(0, 0, 50, 40), new GradientGlowFilter(10, 0, [0xff0000, 0x00ff00], [1, 1], [0, 255], 4, 4, 1, 1, "outer")));
+
             trace("DONE");
         }
     }

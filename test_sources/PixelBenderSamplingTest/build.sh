@@ -27,6 +27,8 @@ if [ -n "${PBJASM:-}" ] && [ -f "$PBJASM" ]; then
   python3 "$PBJASM" "$ROOT/sample_near.pba" -o "$ROOT/sample_near.pbj"
   python3 "$PBJASM" "$ROOT/sample_lin.pba" -o "$ROOT/sample_lin.pbj"
   python3 "$PBJASM" "$ROOT/sample_multi.pba" -o "$ROOT/sample_multi.pbj"
+  python3 "$PBJASM" "$ROOT/sample_mask_g.pba" -o "$ROOT/sample_mask_g.pbj"
+  python3 "$PBJASM" "$ROOT/sample_mask_ba.pba" -o "$ROOT/sample_mask_ba.pbj"
 fi
 
 "$MXMLC" \

@@ -24,7 +24,8 @@ OUT="$ROOT/../../src/tests"
 mkdir -p "$OUT"
 # Assemble .pba fixtures if pbjasm.py is available (pre-assembled .pbj files are committed)
 if [ -n "${PBJASM:-}" ] && [ -f "$PBJASM" ]; then
-  python3 "$PBJASM" "$ROOT/tint_shift.pba" -o "$ROOT/tint_shift.pbj"
+  python3 "$PBJASM" "$ROOT/coord.pba" -o "$ROOT/coord.pbj"
+  python3 "$PBJASM" "$ROOT/solid.pba" -o "$ROOT/solid.pbj"
 fi
 
 "$MXMLC" \

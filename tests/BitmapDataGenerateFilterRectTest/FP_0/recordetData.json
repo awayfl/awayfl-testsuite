@@ -1,7 +1,7 @@
 {
   "player": "flashplayer",
   "duration": 3000,
-  "date": "12/25/2026, 12:40:00 AM",
+  "date": "12/25/2026, 1:07:03 AM",
   "swf": "BitmapDataGenerateFilterRectTest",
   "settings": {
     "onlyTraces": true,
@@ -34,6 +34,10 @@
         "shader default 0,0,40,30",
         "shader ext 2,3,4,5 -2,-3,46,38",
         "full rect blur -1,-1,42,32",
+        "disp semi 80808080 10,10,20,20",
+        "disp semi 80404040 5,5,30,30",
+        "gradient glow inner 0,0,50,40",
+        "gradient glow outer 0,-2,62,44",
         "DONE"
       ],
       "frameIdx": 0

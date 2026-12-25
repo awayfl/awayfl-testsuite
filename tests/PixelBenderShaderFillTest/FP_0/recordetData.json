@@ -1,7 +1,7 @@
 {
   "player": "flashplayer",
   "duration": 3000,
-  "date": "12/25/2026, 12:40:00 AM",
+  "date": "12/25/2026, 1:07:03 AM",
   "swf": "PixelBenderShaderFillTest",
   "settings": {
     "onlyTraces": true,
@@ -30,6 +30,20 @@
         "graphicsShaderFill outside a=0 r=0 g=0 b=0",
         "triangle inside a=255 r=255 g=0 b=255",
         "triangle outside a=0 r=0 g=0 b=0",
+        "null shader id=2007 type=true",
+        "unclosed a=255 r=0 g=128 b=255",
+        "ellipse center a=255 r=255 g=0 b=0",
+        "ellipse outside a=0 r=0 g=0 b=0",
+        "roundrect center a=255 r=0 g=255 b=0",
+        "roundrect corner a=0 r=0 g=0 b=0",
+        "roundrectcomplex center a=255 r=0 g=0 b=255",
+        "roundrectcomplex tl a=0 r=0 g=0 b=0",
+        "wide path a=255 r=255 g=255 b=0",
+        "wide path outside a=0 r=0 g=0 b=0",
+        "evenOdd inner a=0 r=0 g=0 b=0",
+        "evenOdd ring a=255 r=255 g=255 b=255",
+        "nonZero inner a=255 r=255 g=255 b=255",
+        "nonZero ring a=255 r=255 g=255 b=255",
         "DONE"
       ],
       "frameIdx": 0

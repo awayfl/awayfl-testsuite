@@ -95,6 +95,95 @@ package {
             px("triangle inside", out6, 4, 4);
             px("triangle outside", out6, 16, 16);
 
+
+            try {
+                var spNull:Sprite = new Sprite();
+                spNull.graphics.beginShaderFill(null);
+                trace("null shader no throw");
+            } catch (e:Error) {
+                trace("null shader id=" + e.errorID + " type=" + (e is TypeError));
+            }
+
+            var spOpen:Sprite = new Sprite();
+            solid.data.color.value = [0, 0.5, 1, 1];
+            spOpen.graphics.beginShaderFill(solid);
+            spOpen.graphics.drawRect(0, 0, 20, 20);
+            var outOpen:BitmapData = new BitmapData(24, 24, true, 0);
+            outOpen.draw(spOpen);
+            px("unclosed", outOpen, 10, 10);
+
+            var spEll:Sprite = new Sprite();
+            solid.data.color.value = [1, 0, 0, 1];
+            spEll.graphics.beginShaderFill(solid);
+            spEll.graphics.drawEllipse(2, 2, 20, 12);
+            spEll.graphics.endFill();
+            var outEll:BitmapData = new BitmapData(28, 20, true, 0);
+            outEll.draw(spEll);
+            px("ellipse center", outEll, 12, 8);
+            px("ellipse outside", outEll, 1, 1);
+
+            var spRR:Sprite = new Sprite();
+            solid.data.color.value = [0, 1, 0, 1];
+            spRR.graphics.beginShaderFill(solid);
+            spRR.graphics.drawRoundRect(2, 2, 20, 16, 8, 8);
+            spRR.graphics.endFill();
+            var outRR:BitmapData = new BitmapData(28, 22, true, 0);
+            outRR.draw(spRR);
+            px("roundrect center", outRR, 12, 10);
+            px("roundrect corner", outRR, 2, 2);
+
+            var spRRC:Sprite = new Sprite();
+            solid.data.color.value = [0, 0, 1, 1];
+            spRRC.graphics.beginShaderFill(solid);
+            spRRC.graphics.drawRoundRectComplex(2, 2, 20, 16, 8, 2, 2, 8);
+            spRRC.graphics.endFill();
+            var outRRC:BitmapData = new BitmapData(28, 22, true, 0);
+            outRRC.draw(spRRC);
+            px("roundrectcomplex center", outRRC, 12, 10);
+            px("roundrectcomplex tl", outRRC, 3, 3);
+
+            var wideCmds:Vector.<int> = new <int>[4, 5, 5, 5, 5];
+            var wideData:Vector.<Number> = new <Number>[
+                0, 0, 2, 2,
+                0, 0, 18, 2,
+                0, 0, 18, 18,
+                0, 0, 2, 18,
+                0, 0, 2, 2
+            ];
+            var spWide:Sprite = new Sprite();
+            solid.data.color.value = [1, 1, 0, 1];
+            spWide.graphics.beginShaderFill(solid);
+            spWide.graphics.drawPath(wideCmds, wideData, "nonZero");
+            spWide.graphics.endFill();
+            var outWide:BitmapData = new BitmapData(24, 24, true, 0);
+            outWide.draw(spWide);
+            px("wide path", outWide, 10, 10);
+            px("wide path outside", outWide, 0, 0);
+
+            var ringCmds:Vector.<int> = new <int>[1, 2, 2, 2, 2, 1, 2, 2, 2, 2];
+            var ringData:Vector.<Number> = new <Number>[
+                2, 2, 30, 2, 30, 30, 2, 30, 2, 2,
+                10, 10, 22, 10, 22, 22, 10, 22, 10, 10
+            ];
+            var spEven:Sprite = new Sprite();
+            solid.data.color.value = [1, 1, 1, 1];
+            spEven.graphics.beginShaderFill(solid);
+            spEven.graphics.drawPath(ringCmds, ringData);
+            spEven.graphics.endFill();
+            var outEven:BitmapData = new BitmapData(36, 36, true, 0);
+            outEven.draw(spEven);
+            px("evenOdd inner", outEven, 16, 16);
+            px("evenOdd ring", outEven, 6, 16);
+
+            var spNZ:Sprite = new Sprite();
+            spNZ.graphics.beginShaderFill(solid);
+            spNZ.graphics.drawPath(ringCmds, ringData, "nonZero");
+            spNZ.graphics.endFill();
+            var outNZ:BitmapData = new BitmapData(36, 36, true, 0);
+            outNZ.draw(spNZ);
+            px("nonZero inner", outNZ, 16, 16);
+            px("nonZero ring", outNZ, 6, 16);
+
             trace("DONE");
         }
     }
