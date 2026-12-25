@@ -1,0 +1,10 @@
+version 1
+name "ScaleBA"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+texture "src", t0 (4 channels)
+parameter "gain", float4, f2, in
+  meta "defaultValue", 1, 1, 1, 1
+parameter "dst", float4, f1, out
+  texn f1, f0.rg, t0
+  mul f1, f2

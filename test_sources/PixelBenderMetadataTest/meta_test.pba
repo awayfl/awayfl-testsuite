@@ -1,0 +1,33 @@
+version 1
+name "MetaTestKernel"
+kernel "namespace", "com.awayfl.test"
+kernel "vendor", "AwayFL"
+kernel "version", 1
+kernel "description", "Metadata inspection test"
+
+parameter "_OutCoord", float2, f0.rg, in
+texture "srcA", t0 (4 channels)
+texture "srcB", t1 (3 channels)
+parameter "dst", float4, f1, out
+
+parameter "fVal", float, f0.b, in
+  meta "defaultValue", 0.5
+  meta "minValue", 0
+  meta "maxValue", 1
+  meta "description", "float param"
+
+parameter "v2Val", float2, f2.rg, in
+  meta "defaultValue", 1, 2
+
+parameter "iVal", int, i1.r, in
+  meta "defaultValue", 7
+  meta "minValue", 0
+  meta "maxValue", 10
+
+parameter "bVal", bool, i1.g, in
+  meta "defaultValue", 1
+
+parameter "m2Val", matrix2x2, f3, in
+  meta "defaultValue", 1, 0, 0, 1
+
+  mov f1, f0.rrrr

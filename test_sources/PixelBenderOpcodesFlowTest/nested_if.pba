@@ -1,0 +1,26 @@
+version 1
+name "NestedIf"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "c1", int, i1.r, in
+  meta "defaultValue", 1
+parameter "c2", int, i1.g, in
+  meta "defaultValue", 1
+parameter "dst", float4, f1, out
+  set f1.r, 0
+  set f1.g, 0
+  set f1.b, 0
+  set f1.a, 1
+  if i1.r
+    if i1.g
+      set f1.r, 11
+    else
+      set f1.r, 10
+    end
+  else
+    if i1.g
+      set f1.r, 1
+    else
+      set f1.r, 0
+    end
+  end

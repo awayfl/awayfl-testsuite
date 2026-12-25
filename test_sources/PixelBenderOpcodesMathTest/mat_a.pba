@@ -1,0 +1,20 @@
+version 1
+name "MatA"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "mA", matrix2x2, f2, in
+  meta "defaultValue", 1, 2, 3, 4
+parameter "mB", matrix2x2, f3, in
+  meta "defaultValue", 5, 6, 7, 8
+parameter "v", float2, f4.rg, in
+  meta "defaultValue", 2, 3
+parameter "dst", float4, f1, out
+  mov2x2 f5, f2
+  mmmul2x2 f5, f3
+  mov f1.rg, f5.rg
+  mov f6.rg, f4.rg
+  vmmul2x2 f6.rg, f2
+  mov f1.b, f6.r
+  mov f7.rg, f4.rg
+  mvmul2x2 f7.rg, f2
+  mov f1.a, f7.r

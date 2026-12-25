@@ -1,0 +1,8 @@
+version 1
+name "OutCoordVec4"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "extra", float2, f0.ba, in
+  meta "defaultValue", 10, 20
+parameter "dst", float4, f1, out
+  mov f1, f0

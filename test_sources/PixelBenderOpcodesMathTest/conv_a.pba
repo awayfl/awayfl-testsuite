@@ -1,0 +1,23 @@
+version 1
+name "ConvA"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "a", float4, f2, in
+  meta "defaultValue", 3.9, 0, 5, 2.2
+parameter "dst", float4, f1, out
+  ftoi i1.r, f2.r
+  itof f1.r, i1.r
+  ftoi i1.g, f2.a
+  itof f1.g, i1.g
+  ftob i1.b, f2.b
+  if i1.b
+    set f1.b, 1
+  else
+    set f1.b, 0
+  end
+  ftob i1.a, f2.g
+  if i1.a
+    set f1.a, 1
+  else
+    set f1.a, 0
+  end
