@@ -31,6 +31,8 @@ import { SwfInspector } from '../shared/components/SwfInspector';
 import { TagOverview } from '../shared/components/TagOverview';
 import { PreviewModal } from '../shared/components/PreviewModal';
 import { fetchManifest, fetchTestDetail } from './dataLoader';
+import awayflLogoDark from '../shared/assets/awayfl-logo-dark.png';
+import awayflLogoLight from '../shared/assets/awayfl-logo-light.png';
 
 export const StatusApp: React.FC = () => {
   const initialUrl = useMemo(() => readUrlState(), []);
@@ -173,8 +175,12 @@ export const StatusApp: React.FC = () => {
       <div className="app-shell">
         <header className="top-header">
           <div className="brand-group">
-            <div className="brand-logo">AF</div>
-            <span className="brand-title">AwayFL TestSuite</span>
+            <img
+            src={theme === 'dark' ? awayflLogoDark : awayflLogoLight}
+            alt="AwayFL"
+            className="brand-logo"
+          />
+            <span className="brand-title">Testsuite</span>
             <span className="mode-pill">Public Status</span>
           </div>
         </header>
@@ -200,8 +206,12 @@ export const StatusApp: React.FC = () => {
       <div className="app-shell">
         <header className="top-header">
           <div className="brand-group">
-            <div className="brand-logo">AF</div>
-            <span className="brand-title">AwayFL TestSuite</span>
+            <img
+            src={theme === 'dark' ? awayflLogoDark : awayflLogoLight}
+            alt="AwayFL"
+            className="brand-logo"
+          />
+            <span className="brand-title">Testsuite</span>
             <span className="mode-pill">Public Status</span>
           </div>
         </header>
@@ -216,13 +226,17 @@ export const StatusApp: React.FC = () => {
     <div className="app-shell">
       <header className="top-header">
         <div className="brand-group">
-          <div className="brand-logo">AF</div>
+          <img
+            src={theme === 'dark' ? awayflLogoDark : awayflLogoLight}
+            alt="AwayFL"
+            className="brand-logo"
+          />
           <span
             className="brand-title"
             style={{ cursor: 'pointer' }}
             onClick={() => setSelection(null)}
           >
-            AwayFL TestSuite
+            Testsuite
           </span>
           <span className="mode-pill">Public Status</span>
         </div>

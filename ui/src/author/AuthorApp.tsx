@@ -51,6 +51,8 @@ import { CreateTestModal } from './CreateTestModal';
 import { LocalConfigModal } from './LocalConfigModal';
 import { SourceEditor } from './SourceEditor';
 import { DevServerMenu } from './DevServerMenu';
+import awayflLogoDark from '../shared/assets/awayfl-logo-dark.png';
+import awayflLogoLight from '../shared/assets/awayfl-logo-light.png';
 
 /** How long to keep polling after a record/run tab was opened. */
 const POLL_WINDOW_MS = 3 * 60 * 1000;
@@ -491,7 +493,11 @@ export const AuthorApp: React.FC = () => {
     <div className="app-shell">
       <header className="top-header">
         <div className="brand-group">
-          <div className="brand-logo">AF</div>
+          <img
+            src={theme === 'dark' ? awayflLogoDark : awayflLogoLight}
+            alt="AwayFL"
+            className="brand-logo"
+          />
           <span
             className="brand-title"
             style={{ cursor: 'pointer' }}

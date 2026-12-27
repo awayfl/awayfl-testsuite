@@ -144,17 +144,10 @@ a:hover {
 }
 
 .brand-logo {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-weight: 800;
-  font-size: 12px;
-  letter-spacing: -0.02em;
+  width: 34px;
+  height: 34px;
+  display: block;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -1638,6 +1631,11 @@ a:hover {
 @media (max-width: 600px) {
   .brand-group {
     gap: 7px;
+  }
+
+  .brand-logo {
+    width: 30px;
+    height: 30px;
   }
 
   .brand-title {
