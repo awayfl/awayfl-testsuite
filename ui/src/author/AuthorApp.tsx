@@ -236,36 +236,40 @@ export const AuthorApp: React.FC = () => {
   const selectedSwf = selectedRow?.swf;
   const selectedTest = selectedRow?.result ?? undefined;
 
-  // committed run history of the selected test (loaded when the History tab is open)
-  const [history, setHistory] = useState<HistoryEntry[] | null>(null);
-  const [historyLoading, setHistoryLoading] = useState(false);
-  const [historyError, setHistoryError] = useState<string | null>(null);
+  // committed run history of the selected test
+  const [historyState, setHistoryState] = useState<{
+    swfId: string;
+    entries: HistoryEntry[] | null;
+    error: string | null;
+  } | null>(null);
   const historySwfId = selectedTest?.swfId;
   useEffect(() => {
-    if (!historySwfId) {
-      setHistory(null);
-      setHistoryError(null);
-      return;
-    }
+    if (!historySwfId) return;
     let active = true;
-    setHistory(null);
-    setHistoryLoading(true);
-    setHistoryError(null);
     fetchTestHistory(apiBase, historySwfId)
       .then((h) => {
         if (!active) return;
-        setHistory(h);
-        setHistoryLoading(false);
+        setHistoryState({ swfId: historySwfId, entries: h, error: null });
       })
       .catch((err) => {
         if (!active) return;
-        setHistoryError(err instanceof Error ? err.message : String(err));
-        setHistoryLoading(false);
+        const message = err instanceof Error ? err.message : String(err);
+        // keep already loaded history for the same test if a background refresh fails
+        setHistoryState((prev) =>
+          prev && prev.swfId === historySwfId && prev.entries
+            ? prev
+            : { swfId: historySwfId, entries: null, error: message },
+        );
       });
     return () => {
       active = false;
     };
   }, [apiBase, historySwfId, serverData]);
+  // only expose history that belongs to the currently selected test (no stale flash while switching)
+  const historyCurrent = historySwfId && historyState?.swfId === historySwfId ? historyState : null;
+  const history = historyCurrent?.entries ?? null;
+  const historyError = historyCurrent?.error ?? null;
+  const historyLoading = !!historySwfId && !historyCurrent;
 
   const builtPlayerUrl = useCallback(
     (swfId: string, test?: string) => {

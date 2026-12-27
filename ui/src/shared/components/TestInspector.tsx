@@ -115,7 +115,7 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
         </div>
       )}
 
-      {error && (
+      {error && !(tab === 'history' && historyError) && (
         <div className="alert-banner error">
           <AlertCircle size={16} style={{ flexShrink: 0 }} />
           <div>Failed to load test detail: {error}</div>
