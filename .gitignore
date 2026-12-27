@@ -34,6 +34,6 @@ jest-results.json
 # Viewer scratch folder for uploaded screenshots
 tests/_temp/
 
-# Machine-specific viewer settings
-viewer.config.local.json
+# Machine-specific server settings
+server.config.local.json
 test_helpers/flashplayer_debugger

@@ -13,9 +13,9 @@ const { getActiveBaseline, prepareRecordingFolder, setActiveBaseline } = require
 const { getTestHistory } = require('./test_helpers/gitHistory');
 
 let root_directory = process.env.INIT_CWD || process.cwd();
-let TestConfig = require('./viewer.config.json');
+let TestConfig = require('./server.config.json');
 
-const localConfigPath = path.join(root_directory, 'viewer.config.local.json');
+const localConfigPath = path.join(root_directory, 'server.config.local.json');
 
 function readJsonFile(file) {
 	try {
@@ -26,8 +26,8 @@ function readJsonFile(file) {
 }
 
 function getTestConfig() {
-	let merged = readJsonFile(path.join(__dirname, 'viewer.config.json')) || {};
-	let rootConfig = readJsonFile(path.join(root_directory, 'viewer.config.json'));
+	let merged = readJsonFile(path.join(__dirname, 'server.config.json')) || {};
+	let rootConfig = readJsonFile(path.join(root_directory, 'server.config.json'));
 	if (rootConfig) {
 		for (var key in rootConfig) merged[key] = rootConfig[key];
 	}
@@ -41,7 +41,7 @@ function getTestConfig() {
 getTestConfig();
 
 // Flash Player debug projector and flashlog.txt paths.
-// Order: FP_DEBUGGER_PATH / FP_LOGS_PATH env vars, then viewer.config.json, then platform defaults.
+// Order: FP_DEBUGGER_PATH / FP_LOGS_PATH env vars, then server.config.json, then platform defaults.
 function defaultFPDebuggerPath() {
 	if (process.platform == "win32")
 		return "test_helpers/flashplayer_32_sa_debug.exe";
@@ -416,7 +416,7 @@ app.get("/FlashRecorder", function (req, res) {
 	let fp_logs_path = getFPLogsPath();
 	if (!fs.existsSync(fp_player_path)) {
 		console.log("### Flash Player debugger not found:", fp_player_path, "(set FP_DEBUGGER_PATH)");
-		res.status(500).end("Flash Player debugger not found: " + fp_player_path + ". Set FP_DEBUGGER_PATH or pathToFPDebugger in viewer.config.json.");
+		res.status(500).end("Flash Player debugger not found: " + fp_player_path + ". Set FP_DEBUGGER_PATH or pathToFPDebugger in server.config.json.");
 		return;
 	}
 
@@ -999,6 +999,55 @@ app.post("/saveTestData", function (req, res) {
 });
 
 const listenPort = process.env.PORT || TestConfig.port;
-app.listen(listenPort, function () {
-	console.log('Server running at http://127.0.0.1:' + listenPort + '/');
-});
+
+function startServer() {
+	return app.listen(listenPort, function () {
+		console.log('Server running at http://127.0.0.1:' + listenPort + '/');
+	});
+}
+
+if (!process.argv.includes('--watch')) {
+	startServer();
+} else {
+	// yarn start: watch-build the TestPlayer (bin/) and the Author UI (ui/dist-author/) with Vite,
+	// then serve on port 8080.
+	const vite = path.join(__dirname, 'node_modules', 'vite', 'bin', 'vite.js');
+	const watchers = [];
+	let stopping = false;
+
+	const stopWatchers = (code) => {
+		if (stopping) return;
+		stopping = true;
+		for (const w of watchers) w.kill('SIGTERM');
+		process.exit(code);
+	};
+
+	const runWatcher = (args) => {
+		const child = spawn(process.execPath, args, { cwd: __dirname, stdio: 'inherit' });
+		watchers.push(child);
+		child.on('exit', (code) => stopWatchers(code || 0));
+	};
+
+	process.on('SIGINT', () => stopWatchers(0));
+	process.on('SIGTERM', () => stopWatchers(0));
+
+	// start from a clean dev build, like prebuild:dev
+	fs.rmSync(path.join(__dirname, 'bin'), { recursive: true, force: true });
+
+	runWatcher([vite, 'build', '--config', 'vite.config.player.ts', '--mode', 'development', '--watch']);
+	runWatcher([vite, 'build', '--config', 'ui/vite.config.author.ts', '--watch']);
+
+	const playerReady = path.join(__dirname, 'bin', 'index.html');
+	const authorReady = path.join(__dirname, 'ui', 'dist-author', 'index.html');
+	const timer = setInterval(() => {
+		if (fs.existsSync(playerReady) && fs.existsSync(authorReady)) {
+			clearInterval(timer);
+			const server = startServer();
+			// a busy port stops the watchers too
+			server.on('error', (err) => {
+				console.error(err.message);
+				stopWatchers(1);
+			});
+		}
+	}, 250);
+}

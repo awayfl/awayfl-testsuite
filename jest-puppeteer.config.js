@@ -19,7 +19,7 @@ module.exports = {
     },
     // starts the viewer, or uses the one already running for the UI
     server: {
-        command: 'node ./viewer.js',
+        command: 'node ./server.js',
         port: Number(process.env.PORT) || 8080,
         launchTimeout: 30000,
         usedPortAction: 'ignore',

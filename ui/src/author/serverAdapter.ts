@@ -21,7 +21,6 @@ export interface ServerConfig {
   port: string;
   jestPath?: string;
   awayjsPath: string;
-  awayjsWatchPath: string;
   testsDirectoryRoot: string;
   srcDirectoryRoot?: string;
   awayflEntryHtml?: string;
@@ -444,7 +443,7 @@ export async function saveSettingsOnServer(
       ok: false,
       unsupported: true,
       error:
-        'This viewer.js instance does not implement POST /saveSettings yet. Update viewer.js to enable saving settings.',
+        'This server.js instance does not implement POST /saveSettings yet. Update server.js to enable saving settings.',
     };
   }
 
@@ -486,7 +485,7 @@ export async function addSwfOnServer(
       ok: false,
       unsupported: true,
       error:
-        'This viewer.js instance does not implement POST /addSwf yet. Update viewer.js to enable uploading SWFs.',
+        'This server.js instance does not implement POST /addSwf yet. Update server.js to enable uploading SWFs.',
     };
   }
 
@@ -558,7 +557,7 @@ export async function createTestOnServer(
     return {
       ok: false,
       unsupported: true,
-      error: 'This viewer.js instance does not implement POST /createTest yet. Update viewer.js to enable creating tests.',
+      error: 'This server.js instance does not implement POST /createTest yet. Update server.js to enable creating tests.',
     };
   }
   const compilerOutput = typeof body.compilerOutput === 'string' ? body.compilerOutput : undefined;

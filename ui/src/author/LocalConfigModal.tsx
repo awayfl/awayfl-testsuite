@@ -8,7 +8,7 @@ interface LocalConfigModalProps {
   onSaved: () => void;
 }
 
-/** Edits machine-specific paths stored in the gitignored viewer.config.local.json. */
+/** Edits machine-specific paths stored in the gitignored server.config.local.json. */
 export const LocalConfigModal: React.FC<LocalConfigModalProps> = ({ apiBase, onClose, onSaved }) => {
   const [debuggerPath, setDebuggerPath] = useState('');
   const [logsPath, setLogsPath] = useState('');
@@ -82,7 +82,7 @@ export const LocalConfigModal: React.FC<LocalConfigModalProps> = ({ apiBase, onC
             />
             {logsEffective && <span className="mono" style={{ fontSize: 11 }}>In use: {logsEffective}</span>}
           </div>
-          <p style={{ margin: 0, fontSize: 12 }}>Saved in viewer.config.local.json, which git ignores. Leave a field empty to use the default.</p>
+          <p style={{ margin: 0, fontSize: 12 }}>Saved in server.config.local.json, which git ignores. Leave a field empty to use the default.</p>
           <div className="modal-footer" style={{ margin: '6px -18px -18px' }}>
             <button type="button" className="btn" onClick={onClose}>
               Cancel

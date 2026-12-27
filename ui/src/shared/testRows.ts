@@ -63,7 +63,7 @@ function mostRecent(list: TestEntry[]): TestEntry {
 }
 
 /**
- * Active baseline rule (same as viewer.js / build-gh-pages.js):
+ * Active baseline rule (same as server.js / build-gh-pages.js):
  * 1. the activeBaseline reported by the viewer or manifest, if present among the recordings
  * 2. settings.baseline if set and present
  * 3. otherwise the most recently recorded recording (FP_* or AwayFL_*)
