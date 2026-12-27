@@ -21,7 +21,6 @@ export interface ServerConfig {
   port: string;
   jestPath?: string;
   awayjsPath: string;
-  awayjsWatchPath: string;
   testsDirectoryRoot: string;
   srcDirectoryRoot?: string;
   awayflEntryHtml?: string;

@@ -50,7 +50,6 @@ import { AddSwfModal } from './AddSwfModal';
 import { CreateTestModal } from './CreateTestModal';
 import { LocalConfigModal } from './LocalConfigModal';
 import { SourceEditor } from './SourceEditor';
-import { DevServerMenu } from './DevServerMenu';
 import awayflLogoDark from '../shared/assets/awayfl-logo-dark.png';
 import awayflLogoLight from '../shared/assets/awayfl-logo-light.png';
 
@@ -391,37 +390,35 @@ export const AuthorApp: React.FC = () => {
     startPolling();
   };
 
-  const openAwayRecord = (swfId: string, useDevServer: boolean) => {
+  const openAwayRecord = (swfId: string) => {
     if (!serverData) return;
-    const base = useDevServer ? serverData.config.awayjsWatchPath : serverData.config.awayjsPath;
+    const base = serverData.config.awayjsPath;
     const player = serverData.swfPlayers.get(swfId) || 'index';
     const port = serverData.config.port || '8080';
     const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&testURL=${encodeURIComponent(player)}`;
     const win = window.open(url, '_blank');
-    const label = useDevServer ? 'Record Dev Away' : 'Record Away';
     if (!win) {
-      showToast(`Popup blocked: allow popups for this page to open ${label}.`);
+      showToast('Popup blocked: allow popups for this page to open Record Away.');
       return;
     }
     markPendingRecord(swfId);
-    showToast(`Opened ${label} for ${swfId}. Results refresh automatically.`);
+    showToast(`Opened Record Away for ${swfId}. Results refresh automatically.`);
   };
 
-  const openAwayRunTest = (swfId: string, useDevServer: boolean) => {
+  const openAwayRunTest = (swfId: string) => {
     if (!serverData) return;
-    const base = useDevServer ? serverData.config.awayjsWatchPath : serverData.config.awayjsPath;
+    const base = serverData.config.awayjsPath;
     const player = serverData.swfPlayers.get(swfId) || 'index';
     const port = serverData.config.port || '8080';
     // always run against the active baseline
     const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&test=active&testURL=${encodeURIComponent(player)}`;
     const win = window.open(url, '_blank');
-    const label = useDevServer ? 'Run Dev Test' : 'Run Test';
     if (!win) {
-      showToast(`Popup blocked: allow popups for this page to open ${label}.`);
+      showToast('Popup blocked: allow popups for this page to open Run Test.');
       return;
     }
     startPolling();
-    showToast(`${label}: running ${swfId} against its active baseline in the ${useDevServer ? 'dev-server' : 'built'} player. Results refresh automatically.`);
+    showToast(`Run Test: running ${swfId} against its active baseline in the built player. Results refresh automatically.`);
   };
 
   const handleRecordFP = async (swfId: string) => {
@@ -784,7 +781,7 @@ export const AuthorApp: React.FC = () => {
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => openAwayRecord(displayTest.swfId, false)}
+                        onClick={() => openAwayRecord(displayTest.swfId)}
                         title="Record baseline in built AwayFL player (overwrites the existing AwayFL recording)"
                       >
                         <Video size={13} /> Record Away
@@ -792,15 +789,11 @@ export const AuthorApp: React.FC = () => {
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => openAwayRunTest(displayTest.swfId, false)}
+                        onClick={() => openAwayRunTest(displayTest.swfId)}
                         title="Run the active baseline in the built AwayFL player (bin/)"
                       >
                         <Play size={13} /> Run Test
                       </button>
-                      <DevServerMenu
-                        onRunDevTest={() => openAwayRunTest(displayTest.swfId, true)}
-                        onRecordDevAway={() => openAwayRecord(displayTest.swfId, true)}
-                      />
                       <button
                         type="button"
                         className="btn"
@@ -838,12 +831,11 @@ export const AuthorApp: React.FC = () => {
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => openAwayRecord(displaySwf.id, false)}
+                        onClick={() => openAwayRecord(displaySwf.id)}
                         title="Record baseline in built AwayFL player"
                       >
                         <Video size={13} /> Record Away
                       </button>
-                      <DevServerMenu onRecordDevAway={() => openAwayRecord(displaySwf.id, true)} />
                       <button
                         type="button"
                         className="btn"
