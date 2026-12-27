@@ -268,6 +268,8 @@ export const StatusApp: React.FC = () => {
               entry={selectedTest}
               swf={swfMap.get(selectedTest.swfId)}
               detail={detail}
+              history={detail?.history ?? (detailLoading ? null : [])}
+              historyLoading={detailLoading}
               loading={detailLoading}
               error={detailError}
               tab={tab === 'source' ? 'overview' : tab}

@@ -1205,3 +1205,18 @@ a:hover {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
 }
+
+/* History tab */
+.history-table td { vertical-align: top; }
+.history-table td.mono { white-space: nowrap; }
+.history-commit {
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.history-commit:hover { border-color: var(--accent); color: var(--accent); }
+.history-awayfl { color: var(--text-secondary); font-size: 11px; }
+.history-error { color: var(--failed); }

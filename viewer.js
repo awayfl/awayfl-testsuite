@@ -10,6 +10,7 @@ const { chunksToLinesAsync, chomp } = require('@rauschma/stringio');
 const rimraf = require('rimraf');
 const pixelmatch = require('pixelmatch');
 const { getActiveBaseline, prepareRecordingFolder, setActiveBaseline } = require('./test_helpers/baseline');
+const { getTestHistory } = require('./test_helpers/gitHistory');
 
 let root_directory = process.env.INIT_CWD || process.cwd();
 let TestConfig = require('./viewer.config.json');
@@ -373,6 +374,22 @@ app.get("/all", function (req, res) {
 	res.writeHead(200, { 'Content-Type': 'text/html' });
 	res.end(JSON.stringify(getAllTestsData()), 'utf-8');
 	return;
+});
+
+// Committed run history of a test from git: /testHistory?swf=<name>[&baseline=FP_0]
+app.get("/testHistory", function (req, res) {
+	const swf = String(req.query.swf || req.query.test || "").trim();
+	const baseline = typeof req.query.baseline === "string" ? req.query.baseline.trim() : "";
+	if (!isSafeSegment(swf) || (baseline && (!isSafeSegment(baseline) || !/^(FP|AwayFL)_\d+$/.test(baseline)))) {
+		fail(res, 400, "invalid swf or baseline");
+		return;
+	}
+	const dir = path.resolve(testsDirectory, swf);
+	if (!dir.startsWith(path.resolve(testsDirectory) + path.sep)) {
+		fail(res, 400, "invalid swf");
+		return;
+	}
+	res.json(getTestHistory(root_directory, swf, baseline || null));
 });
 
 app.get("/deleteTest", function (req, res) {

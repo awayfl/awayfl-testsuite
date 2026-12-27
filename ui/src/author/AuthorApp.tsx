@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import {
   FilterState,
+  HistoryEntry,
   InspectorTab,
   Selection,
   SwfEntry,
@@ -34,6 +35,7 @@ import {
   deleteTestOnServer,
   copySwfToBinOnServer,
   fetchServerAll,
+  fetchTestHistory,
   getDefaultApiBase,
   triggerFlashRecorder,
 } from './serverAdapter';
@@ -233,6 +235,37 @@ export const AuthorApp: React.FC = () => {
   const selectedRow = selectedId ? rows.find((r) => r.swf.id === selectedId) : undefined;
   const selectedSwf = selectedRow?.swf;
   const selectedTest = selectedRow?.result ?? undefined;
+
+  // committed run history of the selected test (loaded when the History tab is open)
+  const [history, setHistory] = useState<HistoryEntry[] | null>(null);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState<string | null>(null);
+  const historySwfId = selectedTest?.swfId;
+  useEffect(() => {
+    if (!historySwfId) {
+      setHistory(null);
+      setHistoryError(null);
+      return;
+    }
+    let active = true;
+    setHistory(null);
+    setHistoryLoading(true);
+    setHistoryError(null);
+    fetchTestHistory(apiBase, historySwfId)
+      .then((h) => {
+        if (!active) return;
+        setHistory(h);
+        setHistoryLoading(false);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setHistoryError(err instanceof Error ? err.message : String(err));
+        setHistoryLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [apiBase, historySwfId, serverData]);
 
   const builtPlayerUrl = useCallback(
     (swfId: string, test?: string) => {
@@ -578,6 +611,9 @@ export const AuthorApp: React.FC = () => {
                   entry={selectedTest}
                   swf={swfMap.get(selectedTest.swfId)}
                   detail={serverData?.details.get(selectedTest.id) ?? null}
+                  history={history}
+                  historyLoading={historyLoading}
+                  historyError={historyError}
                   loading={false}
                   error={null}
                   tab={tab}

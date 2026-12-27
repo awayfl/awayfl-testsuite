@@ -9,7 +9,7 @@ export interface UrlState {
 const VALID_STATUS = new Set(['all', 'passed', 'failed', 'error', 'untested']);
 const VALID_AS = new Set(['all', '2', '3']);
 const VALID_REC = new Set(['all', 'awayfl', 'flashplayer']);
-const VALID_TAB = new Set(['overview', 'traces', 'snapshots', 'properties', 'source']);
+const VALID_TAB = new Set(['overview', 'traces', 'snapshots', 'properties', 'history', 'source']);
 const VALID_TAG_MODE = new Set(['any', 'all']);
 
 export const DEFAULT_FILTERS: FilterState = {
