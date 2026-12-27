@@ -999,6 +999,55 @@ app.post("/saveTestData", function (req, res) {
 });
 
 const listenPort = process.env.PORT || TestConfig.port;
-app.listen(listenPort, function () {
-	console.log('Server running at http://127.0.0.1:' + listenPort + '/');
-});
+
+function startServer() {
+	return app.listen(listenPort, function () {
+		console.log('Server running at http://127.0.0.1:' + listenPort + '/');
+	});
+}
+
+if (!process.argv.includes('--watch')) {
+	startServer();
+} else {
+	// yarn start: watch-build the TestPlayer (bin/) and the Author UI (ui/dist-author/) with Vite,
+	// then serve on port 8080.
+	const vite = path.join(__dirname, 'node_modules', 'vite', 'bin', 'vite.js');
+	const watchers = [];
+	let stopping = false;
+
+	const stopWatchers = (code) => {
+		if (stopping) return;
+		stopping = true;
+		for (const w of watchers) w.kill('SIGTERM');
+		process.exit(code);
+	};
+
+	const runWatcher = (args) => {
+		const child = spawn(process.execPath, args, { cwd: __dirname, stdio: 'inherit' });
+		watchers.push(child);
+		child.on('exit', (code) => stopWatchers(code || 0));
+	};
+
+	process.on('SIGINT', () => stopWatchers(0));
+	process.on('SIGTERM', () => stopWatchers(0));
+
+	// start from a clean dev build, like prebuild:dev
+	fs.rmSync(path.join(__dirname, 'bin'), { recursive: true, force: true });
+
+	runWatcher([vite, 'build', '--config', 'vite.config.player.ts', '--mode', 'development', '--watch']);
+	runWatcher([vite, 'build', '--config', 'ui/vite.config.author.ts', '--watch']);
+
+	const playerReady = path.join(__dirname, 'bin', 'index.html');
+	const authorReady = path.join(__dirname, 'ui', 'dist-author', 'index.html');
+	const timer = setInterval(() => {
+		if (fs.existsSync(playerReady) && fs.existsSync(authorReady)) {
+			clearInterval(timer);
+			const server = startServer();
+			// a busy port stops the watchers too
+			server.on('error', (err) => {
+				console.error(err.message);
+				stopWatchers(1);
+			});
+		}
+	}, 250);
+}
