@@ -13,6 +13,10 @@ import {
   Moon,
   AlertTriangle,
   Settings,
+  Menu,
+  X,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
 import {
   FilterState,
@@ -20,8 +24,10 @@ import {
   InspectorTab,
   Selection,
   SwfEntry,
+  formatAppTitle,
 } from '../shared/types';
 import { readUrlState, writeUrlState } from '../shared/urlState';
+import { useDetailTransition } from '../shared/useDetailTransition';
 import { buildTestRows, countRows, filterRows, TestRow } from '../shared/testRows';
 import { SummaryBar } from '../shared/components/SummaryBar';
 import { FilterBar } from '../shared/components/FilterBar';
@@ -45,6 +51,8 @@ import { CreateTestModal } from './CreateTestModal';
 import { LocalConfigModal } from './LocalConfigModal';
 import { SourceEditor } from './SourceEditor';
 import { DevServerMenu } from './DevServerMenu';
+import awayflLogoDark from '../shared/assets/awayfl-logo-dark.png';
+import awayflLogoLight from '../shared/assets/awayfl-logo-light.png';
 
 /** How long to keep polling after a record/run tab was opened. */
 const POLL_WINDOW_MS = 3 * 60 * 1000;
@@ -114,6 +122,8 @@ export const AuthorApp: React.FC = () => {
   const [showAddSwf, setShowAddSwf] = useState(false);
   const [showCreateTest, setShowCreateTest] = useState(false);
   const [showLocalConfig, setShowLocalConfig] = useState(false);
+  const [desktopListOpen, setDesktopListOpen] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pollUntil, setPollUntil] = useState(0);
   const [blockedRuns, setBlockedRuns] = useState<BlockedRun[]>([]);
   const [sourceNotice, setSourceNotice] = useState<{ swfId: string; output: string | null; failed: boolean } | null>(null);
@@ -234,7 +244,33 @@ export const AuthorApp: React.FC = () => {
         : undefined;
   const selectedRow = selectedId ? rows.find((r) => r.swf.id === selectedId) : undefined;
   const selectedSwf = selectedRow?.swf;
-  const selectedTest = selectedRow?.result ?? undefined;
+
+  const activeSelection = selectedRow ? selection : null;
+  const { isNarrow, detailOpen, renderedSelection, paneRef, onPaneTransitionEnd } =
+    useDetailTransition(activeSelection);
+
+  const displayId =
+    renderedSelection?.kind === 'swf'
+      ? renderedSelection.id
+      : renderedSelection?.kind === 'test'
+        ? manifest?.tests.find((t) => t.id === renderedSelection.id)?.swfId
+        : undefined;
+  const displayRow = displayId ? rows.find((r) => r.swf.id === displayId) : undefined;
+  const displaySwf = displayRow?.swf;
+  const displayTest = displayRow?.result ?? undefined;
+
+  const listVisible = isNarrow ? !detailOpen : desktopListOpen;
+  const handleToggleList = () => {
+    if (isNarrow) {
+      setSelection(null);
+    } else {
+      setDesktopListOpen((open) => !open);
+    }
+  };
+
+  useEffect(() => {
+    if (!isNarrow) setMobileMenuOpen(false);
+  }, [isNarrow]);
 
   // committed run history of the selected test
   const [historyState, setHistoryState] = useState<{
@@ -242,7 +278,7 @@ export const AuthorApp: React.FC = () => {
     entries: HistoryEntry[] | null;
     error: string | null;
   } | null>(null);
-  const historySwfId = selectedTest?.swfId;
+  const historySwfId = displayTest?.swfId;
   useEffect(() => {
     if (!historySwfId) return;
     let active = true;
@@ -457,13 +493,17 @@ export const AuthorApp: React.FC = () => {
     <div className="app-shell">
       <header className="top-header">
         <div className="brand-group">
-          <div className="brand-logo">AF</div>
+          <img
+            src={theme === 'dark' ? awayflLogoDark : awayflLogoLight}
+            alt="AwayFL"
+            className="brand-logo"
+          />
           <span
             className="brand-title"
             style={{ cursor: 'pointer' }}
             onClick={() => setSelection(null)}
           >
-            AwayFL TestSuite{serverData ? ` · ${serverData.projectName}` : ''}
+            {formatAppTitle(serverData?.projectName)}
           </span>
           <span className="mode-pill author">Local Authoring</span>
           <span
@@ -477,51 +517,131 @@ export const AuthorApp: React.FC = () => {
         </div>
 
         <div className="header-actions">
+          <div className="header-actions-desktop">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => setShowCreateTest(true)}
+              disabled={!connected}
+              title="Create a new AS3 test from source and build it"
+            >
+              <Plus size={13} /> New Test
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setShowAddSwf(true)}
+              disabled={!connected}
+              title="Upload an existing compiled SWF"
+            >
+              <Upload size={13} /> Upload SWF
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setShowLocalConfig(true)}
+              disabled={!connected}
+              title="Set the Flash Player debugger and log paths for this machine"
+            >
+              <Settings size={13} /> Local Settings
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => refresh()}
+              disabled={loading}
+            >
+              <RefreshCw size={13} className={loading ? 'spin' : ''} /> Refresh
+            </button>
+          </div>
           <button
             type="button"
-            className="btn btn-primary btn-sm"
-            onClick={() => setShowCreateTest(true)}
-            disabled={!connected}
-            title="Create a new AS3 test from source and build it"
-          >
-            <Plus size={13} /> New Test
-          </button>
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => setShowAddSwf(true)}
-            disabled={!connected}
-            title="Upload an existing compiled SWF"
-          >
-            <Upload size={13} /> Upload SWF
-          </button>
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => setShowLocalConfig(true)}
-            disabled={!connected}
-            title="Set the Flash Player debugger and log paths for this machine"
-          >
-            <Settings size={13} /> Local Settings
-          </button>
-          <button
-            type="button"
-            className="btn btn-sm"
+            className="btn btn-sm mobile-only-btn"
             onClick={() => refresh()}
             disabled={loading}
+            title="Refresh"
+            aria-label="Refresh"
           >
-            <RefreshCw size={13} className={loading ? 'spin' : ''} /> Refresh
+            <RefreshCw size={13} className={loading ? 'spin' : ''} />
           </button>
           <button
             type="button"
             className="btn btn-sm"
             onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
             title="Toggle theme"
+            aria-label="Toggle theme"
           >
             {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
           </button>
+          <button
+            type="button"
+            className="btn btn-sm mobile-menu-toggle"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-expanded={mobileMenuOpen}
+            aria-label="Toggle actions menu"
+            title="Actions menu"
+          >
+            {mobileMenuOpen ? <X size={15} /> : <Menu size={15} />}
+          </button>
         </div>
       </header>
+
+      {mobileMenuOpen && (
+        <div className="mobile-header-menu" role="menu">
+          <div className="mobile-header-menu-actions">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setShowCreateTest(true);
+              }}
+              disabled={!connected}
+            >
+              <Plus size={13} /> New Test
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setShowAddSwf(true);
+              }}
+              disabled={!connected}
+            >
+              <Upload size={13} /> Upload SWF
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setShowLocalConfig(true);
+              }}
+              disabled={!connected}
+            >
+              <Settings size={13} /> Local Settings
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                refresh();
+              }}
+              disabled={loading}
+            >
+              <RefreshCw size={13} className={loading ? 'spin' : ''} /> Refresh
+            </button>
+          </div>
+          <div className="mobile-header-menu-meta">
+            <span className="mode-pill author">Local Authoring</span>
+            <span className="mono" style={{ fontSize: 11, color: 'var(--text-muted)', overflowWrap: 'anywhere' }}>
+              API: {apiBase}
+            </span>
+          </div>
+        </div>
+      )}
 
       {toast && (
         <div
@@ -568,7 +688,7 @@ export const AuthorApp: React.FC = () => {
               <div className="mono" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                 {loadError}
               </div>
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 8 }}>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 8, flexWrap: 'wrap', justifyContent: 'center', maxWidth: '100%' }}>
                 <input
                   type="text"
                   className="text-input mono"
@@ -577,7 +697,7 @@ export const AuthorApp: React.FC = () => {
                     setApiBase(e.target.value);
                     localStorage.setItem('awayfl-author-api', e.target.value);
                   }}
-                  style={{ width: 240 }}
+                  style={{ width: '100%', maxWidth: 240 }}
                 />
                 <button type="button" className="btn btn-primary" onClick={() => refresh()}>
                   Retry
@@ -597,8 +717,8 @@ export const AuthorApp: React.FC = () => {
             onSelectStatus={(status) => setFilters((prev) => ({ ...prev, status }))}
           />
 
-          <div className="workspace">
-            <aside className="sidebar">
+          <div className={`workspace${detailOpen ? ' detail-open' : ''}${!isNarrow && !desktopListOpen ? ' list-collapsed' : ''}`}>
+            <aside className="sidebar" aria-hidden={!listVisible ? true : undefined}>
               <FilterBar
                 filters={filters}
                 tags={manifest.tags ?? []}
@@ -606,15 +726,33 @@ export const AuthorApp: React.FC = () => {
                 totalTests={rows.length}
                 onChange={setFilters}
               />
-              <VirtualTreeList rows={filteredRows} selectedSwfId={selectedSwf?.id} onSelect={setSelection} />
+              <VirtualTreeList rows={filteredRows} selectedSwfId={selectedSwf?.id} onSelect={(sel) => { setMobileMenuOpen(false); setSelection(sel); }} />
             </aside>
 
-            <main className="inspector-pane">
-              {selectedTest && selectedSwf ? (
+            <main
+              ref={paneRef}
+              className="inspector-pane"
+              onTransitionEnd={onPaneTransitionEnd}
+              aria-hidden={isNarrow && !detailOpen ? true : undefined}
+            >
+              <div className="list-toggle-bar">
+                <button
+                  type="button"
+                  className="btn btn-sm list-toggle-btn"
+                  onClick={handleToggleList}
+                  aria-expanded={listVisible}
+                  aria-label={listVisible ? 'Hide test list' : 'Show test list'}
+                  title={listVisible ? 'Hide test list' : 'Show test list'}
+                >
+                  {listVisible ? <PanelLeftClose size={15} /> : <PanelLeftOpen size={15} />}
+                  <span>{listVisible ? 'Hide list' : 'Show list'}</span>
+                </button>
+              </div>
+              {displayTest && displaySwf ? (
                 <TestInspector
-                  entry={selectedTest}
-                  swf={swfMap.get(selectedTest.swfId)}
-                  detail={serverData?.details.get(selectedTest.id) ?? null}
+                  entry={displayTest}
+                  swf={swfMap.get(displayTest.swfId)}
+                  detail={serverData?.details.get(displayTest.id) ?? null}
                   history={history}
                   historyLoading={historyLoading}
                   historyError={historyError}
@@ -627,18 +765,18 @@ export const AuthorApp: React.FC = () => {
                   propertiesSection={
                     <SettingsEditor
                       apiBase={apiBase}
-                      swfId={selectedTest.swfId}
-                      initialSettings={selectedSwf.settings ?? {}}
+                      swfId={displayTest.swfId}
+                      initialSettings={displaySwf.settings ?? {}}
                       onSaved={() => refresh({ quiet: true })}
                     />
                   }
-                  sourceSection={sourceSectionFor(selectedTest.swfId)}
+                  sourceSection={sourceSectionFor(displayTest.swfId)}
                   extraActions={
                     <>
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => handleRecordFP(selectedTest.swfId)}
+                        onClick={() => handleRecordFP(displayTest.swfId)}
                         title="Launch Flash Player Debugger to record baseline (overwrites the existing FP recording)"
                       >
                         <Video size={13} /> Record FP
@@ -646,7 +784,7 @@ export const AuthorApp: React.FC = () => {
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => openAwayRecord(selectedTest.swfId, false)}
+                        onClick={() => openAwayRecord(displayTest.swfId, false)}
                         title="Record baseline in built AwayFL player (overwrites the existing AwayFL recording)"
                       >
                         <Video size={13} /> Record Away
@@ -654,19 +792,19 @@ export const AuthorApp: React.FC = () => {
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => openAwayRunTest(selectedTest.swfId, false)}
+                        onClick={() => openAwayRunTest(displayTest.swfId, false)}
                         title="Run the active baseline in the built AwayFL player (bin/)"
                       >
                         <Play size={13} /> Run Test
                       </button>
                       <DevServerMenu
-                        onRunDevTest={() => openAwayRunTest(selectedTest.swfId, true)}
-                        onRecordDevAway={() => openAwayRecord(selectedTest.swfId, true)}
+                        onRunDevTest={() => openAwayRunTest(displayTest.swfId, true)}
+                        onRecordDevAway={() => openAwayRecord(displayTest.swfId, true)}
                       />
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => handleCopySwfToBin(selectedTest.swfId)}
+                        onClick={() => handleCopySwfToBin(displayTest.swfId)}
                         title="Copy src/tests/<name>.swf to bin/tests/<name>.swf for the built player"
                       >
                         <Copy size={13} /> Copy SWF to bin
@@ -674,7 +812,7 @@ export const AuthorApp: React.FC = () => {
                       <button
                         type="button"
                         className="btn btn-danger"
-                        onClick={() => handleDeleteTest(selectedTest.id)}
+                        onClick={() => handleDeleteTest(displayTest.id)}
                         title="Delete this baseline recording"
                       >
                         <Trash2 size={13} /> Delete
@@ -682,9 +820,9 @@ export const AuthorApp: React.FC = () => {
                     </>
                   }
                 />
-              ) : selectedSwf ? (
+              ) : displaySwf ? (
                 <SwfInspector
-                  swf={selectedSwf}
+                  swf={displaySwf}
                   onOpenPreview={(title, url) => setPreview({ title, url })}
                   onSelectTag={addTagFilter}
                   extraActions={
@@ -692,7 +830,7 @@ export const AuthorApp: React.FC = () => {
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => handleRecordFP(selectedSwf.id)}
+                        onClick={() => handleRecordFP(displaySwf.id)}
                         title="Launch Flash Player Debugger to record baseline"
                       >
                         <Video size={13} /> Record FP
@@ -700,35 +838,35 @@ export const AuthorApp: React.FC = () => {
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => openAwayRecord(selectedSwf.id, false)}
+                        onClick={() => openAwayRecord(displaySwf.id, false)}
                         title="Record baseline in built AwayFL player"
                       >
                         <Video size={13} /> Record Away
                       </button>
-                      <DevServerMenu onRecordDevAway={() => openAwayRecord(selectedSwf.id, true)} />
+                      <DevServerMenu onRecordDevAway={() => openAwayRecord(displaySwf.id, true)} />
                       <button
                         type="button"
                         className="btn"
-                        onClick={() => handleCopySwfToBin(selectedSwf.id)}
+                        onClick={() => handleCopySwfToBin(displaySwf.id)}
                         title="Copy src/tests/<name>.swf to bin/tests/<name>.swf for the built player"
                       >
                         <Copy size={13} /> Copy SWF to bin
                       </button>
                     </>
                   }
-                  sourceSection={sourceSectionFor(selectedSwf.id)}
+                  sourceSection={sourceSectionFor(displaySwf.id)}
                   settingsSection={
                     <SettingsEditor
                       apiBase={apiBase}
-                      swfId={selectedSwf.id}
-                      initialSettings={selectedSwf.settings}
+                      swfId={displaySwf.id}
+                      initialSettings={displaySwf.settings}
                       onSaved={() => refresh({ quiet: true })}
                     />
                   }
                 />
-              ) : (
+              ) : !isNarrow ? (
                 <TagOverview manifest={manifest} onSelectTag={addTagFilter} />
-              )}
+              ) : null}
             </main>
           </div>
         </>

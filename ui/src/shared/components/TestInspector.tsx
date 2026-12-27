@@ -269,6 +269,7 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
           {tab === 'properties' && (propertiesSection ?? (
             <div className="card">
               <div className="card-header">Properties</div>
+              <div className="table-scroll">
               <table className="data-table">
                 <thead>
                   <tr>
@@ -293,6 +294,7 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
                   )}
                 </tbody>
               </table>
+              </div>
             </div>
           ))}
         </>

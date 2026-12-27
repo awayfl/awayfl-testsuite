@@ -124,6 +124,7 @@ export const SwfInspector: React.FC<SwfInspectorProps> = ({
       {settingsSection ?? (
         <div className="card">
           <div className="card-header">Properties</div>
+          <div className="table-scroll">
           <table className="data-table">
             <thead>
               <tr>
@@ -140,6 +141,7 @@ export const SwfInspector: React.FC<SwfInspectorProps> = ({
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </div>
