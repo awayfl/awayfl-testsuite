@@ -20,7 +20,8 @@ and compares the result with the baseline.
 
 ```bash
 yarn install
-yarn build:dev          # builds bin/
+yarn start              # watch-builds the player (bin/) and authoring UI with Vite, viewer at http://localhost:8080/
+yarn build:dev          # builds bin/ (dev)
 yarn test               # headless Jest + Puppeteer (starts the viewer on port 8080)
 yarn build:author       # build the authoring UI
 yarn viewer             # viewer + authoring UI at http://localhost:8080/
