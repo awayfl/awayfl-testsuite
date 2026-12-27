@@ -8,7 +8,7 @@ does not write `trace()` output to `flashlog.txt`).
 The debugger and log locations are resolved in this order:
 
 1. environment variables `FP_DEBUGGER_PATH` and `FP_LOGS_PATH`
-2. `pathToFPDebugger` / `pathToFPLogs` in the gitignored `viewer.config.local.json` (created automatically when you save paths in the authoring UI's **Local Settings** dialog), falling back to `viewer.config.json` (committed as `""` so platform defaults apply)
+2. `pathToFPDebugger` / `pathToFPLogs` in the gitignored `server.config.local.json` (created automatically when you save paths in the authoring UI's **Local Settings** dialog), falling back to `server.config.json` (committed as `""` so platform defaults apply)
 3. platform defaults:
 
 | platform | debugger | flashlog.txt |
@@ -18,8 +18,8 @@ The debugger and log locations are resolved in this order:
 | Linux | `test_helpers/flashplayer_debugger` | `~/.macromedia/Flash_Player/Logs/flashlog.txt` |
 
 If the debugger is installed somewhere else, set the `FP_DEBUGGER_PATH` environment variable, save
-it in the authoring UI's **Local Settings** dialog (which writes `viewer.config.local.json`), or
-set `pathToFPDebugger` in `viewer.config.local.json`, for example
+it in the authoring UI's **Local Settings** dialog (which writes `server.config.local.json`), or
+set `pathToFPDebugger` in `server.config.local.json`, for example
 `"pathToFPDebugger": "/Users/me/Applications/Flash Player Debugger.app/Contents/MacOS/Flash Player Debugger"`
 on macOS.
 
@@ -33,7 +33,7 @@ containing `TraceOutputFileEnable=1` (`ErrorReportingEnable=1` is useful too):
 ## Steps
 
 1. Put the SWF at `src/tests/<name>.swf` and set its `settings.json`.
-2. `yarn viewer`, then press record (Flash Player) in the authoring UI, or call
+2. `yarn server`, then press record (Flash Player) in the authoring UI, or call
    `GET /FlashRecorder?swf=<name>&port=8080`.
 3. The debug projector opens the SWF. Close it when the SWF has finished.
 4. The server reads `flashlog.txt` and writes `tests/<name>/FP_0/recordetData.json` (re-recording overwrites the existing `FP_*` folder).

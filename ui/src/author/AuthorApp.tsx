@@ -680,7 +680,7 @@ export const AuthorApp: React.FC = () => {
             <>
               <AlertTriangle size={30} style={{ color: 'var(--error)' }} />
               <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-primary)' }}>
-                Cannot connect to local viewer.js
+                Cannot connect to local server.js
               </div>
               <div className="mono" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                 {loadError}

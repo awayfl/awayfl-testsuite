@@ -81,7 +81,7 @@ yarn build:pages
 
 ## 5. Viewer HTTP endpoints (Authoring UI contract)
 
-`viewer.js` exposes these endpoints for the authoring UI:
+`server.js` exposes these endpoints for the authoring UI:
 
 ### `POST /createTest`
 Creates a new AS3 test via `scripts/new_test.py` and compiles it with `mxmlc`.

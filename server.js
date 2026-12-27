@@ -13,9 +13,9 @@ const { getActiveBaseline, prepareRecordingFolder, setActiveBaseline } = require
 const { getTestHistory } = require('./test_helpers/gitHistory');
 
 let root_directory = process.env.INIT_CWD || process.cwd();
-let TestConfig = require('./viewer.config.json');
+let TestConfig = require('./server.config.json');
 
-const localConfigPath = path.join(root_directory, 'viewer.config.local.json');
+const localConfigPath = path.join(root_directory, 'server.config.local.json');
 
 function readJsonFile(file) {
 	try {
@@ -26,8 +26,8 @@ function readJsonFile(file) {
 }
 
 function getTestConfig() {
-	let merged = readJsonFile(path.join(__dirname, 'viewer.config.json')) || {};
-	let rootConfig = readJsonFile(path.join(root_directory, 'viewer.config.json'));
+	let merged = readJsonFile(path.join(__dirname, 'server.config.json')) || {};
+	let rootConfig = readJsonFile(path.join(root_directory, 'server.config.json'));
 	if (rootConfig) {
 		for (var key in rootConfig) merged[key] = rootConfig[key];
 	}
@@ -41,7 +41,7 @@ function getTestConfig() {
 getTestConfig();
 
 // Flash Player debug projector and flashlog.txt paths.
-// Order: FP_DEBUGGER_PATH / FP_LOGS_PATH env vars, then viewer.config.json, then platform defaults.
+// Order: FP_DEBUGGER_PATH / FP_LOGS_PATH env vars, then server.config.json, then platform defaults.
 function defaultFPDebuggerPath() {
 	if (process.platform == "win32")
 		return "test_helpers/flashplayer_32_sa_debug.exe";
@@ -416,7 +416,7 @@ app.get("/FlashRecorder", function (req, res) {
 	let fp_logs_path = getFPLogsPath();
 	if (!fs.existsSync(fp_player_path)) {
 		console.log("### Flash Player debugger not found:", fp_player_path, "(set FP_DEBUGGER_PATH)");
-		res.status(500).end("Flash Player debugger not found: " + fp_player_path + ". Set FP_DEBUGGER_PATH or pathToFPDebugger in viewer.config.json.");
+		res.status(500).end("Flash Player debugger not found: " + fp_player_path + ". Set FP_DEBUGGER_PATH or pathToFPDebugger in server.config.json.");
 		return;
 	}
 

@@ -24,7 +24,7 @@ yarn start              # watch-builds the player (bin/) and authoring UI with V
 yarn build:dev          # builds bin/ (dev)
 yarn test               # headless Jest + Puppeteer (starts the viewer on port 8080)
 yarn build:author       # build the authoring UI
-yarn viewer             # viewer + authoring UI at http://localhost:8080/
+yarn server             # viewer + authoring UI at http://localhost:8080/
 yarn test:clean         # delete testData.json / testSnapshot_*.png / screenshotDiff_*.png
 yarn build:pages        # static status bundle in dist-pages/
 ```

@@ -3,7 +3,7 @@ const path = require('path');
 const { getActiveBaseline } = require('./baseline');
 
 //todo: this will not work when using testsuite in another project:
-const TestConfig = require('../viewer.config.json');
+const TestConfig = require('../server.config.json');
 
 function loadTestResults(testData) {
 	var targetPath = path.join(testData.targetPath, "testData.json");

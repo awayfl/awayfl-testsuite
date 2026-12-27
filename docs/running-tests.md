@@ -8,7 +8,7 @@ yarn test:clean     # optional: remove results of earlier runs
 yarn test
 ```
 
-`yarn test` first builds `bin/` (the `pretest` script), then Jest starts `viewer.js`
+`yarn test` first builds `bin/` (the `pretest` script), then Jest starts `server.js`
 (port 8080) and opens each test's active baseline in headless Chrome. Each test loads
 `bin/index.html?swf=<name>&test=<baseline>&port=8080`, replays the SWF and uploads its result
 as `tests/<name>/<baseline>/testData.json`. The server compares it with `recordetData.json`.
@@ -24,7 +24,7 @@ Make sure it serves this checkout, otherwise new SWFs are missing and tests time
 
 ## React UIs
 
-The status UI (static, for GitHub Pages) and the authoring UI (talks to `viewer.js`) live in `ui/`
+The status UI (static, for GitHub Pages) and the authoring UI (talks to `server.js`) live in `ui/`
 and are built from the root package:
 
 ```bash
@@ -38,7 +38,7 @@ yarn server:author      # Vite dev server for the authoring UI on port 5174
 yarn export:sample      # sample data/manifest.json in ui/public/data/ for the status dev server
 ```
 
-To use the authoring UI, run `yarn start` (watch-builds the player and the authoring UI, then starts the viewer), or `yarn build:author`, then `yarn build:dev` and `yarn viewer`, and
+To use the authoring UI, run `yarn start` (watch-builds the player and the authoring UI, then starts the viewer), or `yarn build:author`, then `yarn build:dev` and `yarn server`, and
 open http://localhost:8080/ . `/` redirects to `/author/`, which shows the test tree, lets you
 record and run tests, and shows recorded vs. tested traces. If the authoring UI has not been built,
 `/` returns "Authoring UI not built. Run `yarn build:author`."
@@ -48,9 +48,9 @@ because the root TypeScript 4.9 cannot read `ui/tsconfig.json`.
 
 ## Ports
 
-`viewer.config.json` sets `port` (8080) and `jestPath` (`8080/bin/`),
+`server.config.json` sets `port` (8080) and `jestPath` (`8080/bin/`),
 which tells the browser where the player is served.
-The `PORT` environment variable overrides the port, for example `PORT=8161 node viewer.js`.
+The `PORT` environment variable overrides the port, for example `PORT=8161 node server.js`.
 `/all` then reports that port, and the authoring UI at `/author/` connects to it.
 
 ## Current known failures
