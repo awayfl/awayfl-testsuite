@@ -24,9 +24,9 @@
   integrity sha512-/zDOgucYfpgJdCIXoYBQJXpLFaXi2LaY1kRBKzorIdeLjTRD4vjf24D+g4BbdJ6zFdb3k5kD7vjlf56A89ctGg==
 
 "@awayfl/playerglobal@^0.2.0":
-  version "0.2.478"
-  resolved "https://registry.yarnpkg.com/@awayfl/playerglobal/-/playerglobal-0.2.478.tgz#f0cf23fca6cb41f6610bb186cd9ec853edbd4e26"
-  integrity sha512-1ZZuwPLsy3Bk2wA/vAHt/rlgmLQ75vBpqpXabTcGTYrRPc2Zys1qpiCZb2USzr9LM8l2vJIJjoWeUU2IHTDbxA==
+  version "0.2.479"
+  resolved "https://registry.yarnpkg.com/@awayfl/playerglobal/-/playerglobal-0.2.479.tgz#ec47e7d14a2e97ded568ac44f211bc5fda414e8d"
+  integrity sha512-1AA6NY8lfLBvtADT+mRUEKgiEjUCIhzgcw1wpPBjHnOTptZuHCQwwZogat4VxeXlzadA6pQOnZ6Ze7d5ITIlag==
 
 "@awayfl/swf-loader@^0.4.0":
   version "0.4.141"
@@ -64,9 +64,9 @@
     node-html-parser "^1.4.5"
 
 "@awayjs/stage@^0.11.0":
-  version "0.11.181"
-  resolved "https://registry.yarnpkg.com/@awayjs/stage/-/stage-0.11.181.tgz#5a5706cc8e62a4d990bc28384069d1c35ba0dc86"
-  integrity sha512-reoT7u9HY3Bdvdkj3YdjnuYYEU1R/rzJHBAjxLk4dbnMC7i0MpmeWqYyI2pV7Me1L7/m49iWJ5u1EIddHo4OEw==
+  version "0.11.182"
+  resolved "https://registry.yarnpkg.com/@awayjs/stage/-/stage-0.11.182.tgz#3a482d12b17ff92bf6d0e5e88b01b73aee9a0ae0"
+  integrity sha512-EnqgPfiqRDyD2jb/mXzOzJ8HB3+fFoXU4mml26A0l8V+B92xdcwiispOD6SVEV+PDB2JqG8KFiKByHxfn4z/cw==
 
 "@awayjs/view@^0.6.0":
   version "0.6.106"
