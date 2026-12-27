@@ -1,0 +1,16 @@
+version 1
+name "ArithB"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "a", float4, f2, in
+  meta "defaultValue", 4, 7.5, 3, 3
+parameter "b", float4, f3, in
+  meta "defaultValue", 0, 2, 5, 5
+parameter "dst", float4, f1, out
+  rcp f1.r, f2.r
+  mov f1.g, f2.g
+  mod f1.g, f3.g
+  mov f1.b, f2.b
+  min f1.b, f3.b
+  mov f1.a, f2.a
+  max f1.a, f3.a

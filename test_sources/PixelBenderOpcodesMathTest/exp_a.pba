@@ -1,0 +1,11 @@
+version 1
+name "ExpA"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "a", float4, f2, in
+  meta "defaultValue", 1, 3, 7.389056, 8
+parameter "dst", float4, f1, out
+  exp f1.r, f2.r
+  exp2 f1.g, f2.g
+  log f1.b, f2.b
+  log2 f1.a, f2.a

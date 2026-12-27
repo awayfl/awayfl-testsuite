@@ -1,0 +1,68 @@
+{
+  "player": "flashplayer",
+  "duration": 3000,
+  "date": "12/25/2026, 1:34:12 AM",
+  "swf": "PixelBenderShaderFillTest",
+  "settings": {
+    "onlyTraces": true,
+    "snapShotFrames": 0,
+    "stopRecAfterFrame": 10,
+    "tags": [
+      "pixel_bender",
+      "traces"
+    ],
+    "baseline": "FP_0"
+  },
+  "frames": [
+    {
+      "messages": [
+        "rect 0,0 a=255 r=128 g=128 b=64",
+        "rect 1,0 a=255 r=255 g=128 b=64",
+        "rect 0,1 a=255 r=128 g=255 b=64",
+        "outside a=0 r=0 g=0 b=0",
+        "snap first a=255 r=0 g=255 b=0",
+        "snap second a=255 r=0 g=0 b=255",
+        "matrix 0,0 a=255 r=0 g=0 b=64",
+        "matrix 2,1 a=255 r=128 g=128 b=64",
+        "scale 0,0 a=255 r=64 g=64 b=64",
+        "scale 1,0 a=255 r=191 g=64 b=64",
+        "graphicsShaderFill a=255 r=255 g=255 b=0",
+        "graphicsShaderFill outside a=0 r=0 g=0 b=0",
+        "triangle inside a=255 r=255 g=0 b=255",
+        "triangle outside a=0 r=0 g=0 b=0",
+        "null shader id=2007 type=true",
+        "unclosed a=255 r=0 g=128 b=255",
+        "ellipse center a=255 r=255 g=0 b=0",
+        "ellipse outside a=0 r=0 g=0 b=0",
+        "roundrect center a=255 r=0 g=255 b=0",
+        "roundrect corner a=0 r=0 g=0 b=0",
+        "roundrectcomplex center a=255 r=0 g=0 b=255",
+        "roundrectcomplex tl a=0 r=0 g=0 b=0",
+        "wide path a=255 r=255 g=255 b=0",
+        "wide path outside a=0 r=0 g=0 b=0",
+        "evenOdd inner a=0 r=0 g=0 b=0",
+        "evenOdd ring a=255 r=255 g=255 b=255",
+        "nonZero inner a=255 r=255 g=255 b=255",
+        "nonZero ring a=255 r=255 g=255 b=255",
+        "overlap rects a=0 r=0 g=0 b=0",
+        "overlap rect only a=255 r=255 g=0 b=0",
+        "concentric inner a=0 r=0 g=0 b=0",
+        "concentric ring a=255 r=0 g=255 b=0",
+        "omit ellipseHeight mid a=255 r=0 g=0 b=255",
+        "omit ellipseHeight top a=255 r=0 g=0 b=255",
+        "elliptical 2,2 a=255 r=255 g=255 b=0",
+        "elliptical 5,1 a=255 r=255 g=255 b=0",
+        "elliptical 0,0 a=0 r=0 g=0 b=0",
+        "elliptical center a=255 r=255 g=255 b=0",
+        "negative corner a=0 r=0 g=0 b=0",
+        "negative center a=255 r=255 g=0 b=255",
+        "DONE"
+      ],
+      "frameIdx": 0
+    }
+  ],
+  "events": {},
+  "swfInfos": null,
+  "test": "FP_0",
+  "url": "index"
+}

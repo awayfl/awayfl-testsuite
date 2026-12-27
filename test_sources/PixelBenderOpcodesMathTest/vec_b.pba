@@ -1,0 +1,16 @@
+version 1
+name "VecB"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "a", float3, f2.rgb, in
+  meta "defaultValue", 1, 0, 0
+parameter "b", float3, f3.rgb, in
+  meta "defaultValue", 0, 1, 0
+parameter "v", float3, f4.rgb, in
+  meta "defaultValue", 3, 4, 0
+parameter "dst", float4, f1, out
+  mov f5.rgb, f2.rgb
+  cross f5.rgb, f3.rgb
+  norm f6.rgb, f4.rgb
+  mov f1.r, f5.b
+  mov f1.gba, f6.rgb

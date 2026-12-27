@@ -1,0 +1,20 @@
+version 1
+name "LogicOps"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "a", int, i1.r, in
+  meta "defaultValue", 1
+parameter "b", int, i1.g, in
+  meta "defaultValue", 0
+parameter "dst", float4, f1, out
+  mov i2.r, i1.r
+  and i2.r, i1.g
+  itof f1.r, i2.r
+  mov i2.g, i1.r
+  or i2.g, i1.g
+  itof f1.g, i2.g
+  mov i2.b, i1.r
+  xor i2.b, i1.g
+  itof f1.b, i2.b
+  not i2.a, i1.g
+  itof f1.a, i2.a

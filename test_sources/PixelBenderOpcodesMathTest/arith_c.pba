@@ -1,0 +1,15 @@
+version 1
+name "ArithC"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "a", float4, f2, in
+  meta "defaultValue", 3, -3.5, -5, 2
+parameter "b", float4, f3, in
+  meta "defaultValue", 2, 0, 0, 3
+parameter "dst", float4, f1, out
+  mov f1.r, f2.r
+  step f1.r, f3.r
+  abs f1.g, f2.g
+  sign f1.b, f2.b
+  mov f1.a, f2.a
+  pow f1.a, f3.a

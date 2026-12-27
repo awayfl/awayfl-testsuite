@@ -1,0 +1,11 @@
+version 1
+name "ArithD"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "a", float4, f2, in
+  meta "defaultValue", 2.7, 2.2, 3.75, 9
+parameter "dst", float4, f1, out
+  floor f1.r, f2.r
+  ceil f1.g, f2.g
+  fract f1.b, f2.b
+  sqr f1.a, f2.a

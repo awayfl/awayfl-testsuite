@@ -1,0 +1,14 @@
+version 1
+name "TrigA"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "a", float4, f2, in
+  meta "defaultValue", 0.5, 0.5, 0.5, 1
+parameter "b", float, f3.r, in
+  meta "defaultValue", 1
+parameter "dst", float4, f1, out
+  sin f1.r, f2.r
+  cos f1.g, f2.g
+  tan f1.b, f2.b
+  mov f1.a, f2.a
+  atan2 f1.a, f3.r

@@ -1,0 +1,19 @@
+version 1
+name "VecCmpOps"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "a", float3, f2.rgb, in
+  meta "defaultValue", 1, 2, 3
+parameter "b", float3, f3.rgb, in
+  meta "defaultValue", 1, 9, 3
+parameter "bv", bool3, i1.rgb, in
+  meta "defaultValue", 0, 1, 0
+parameter "dst", float4, f1, out
+  vequ f2.rgb, f3.rgb
+  itof f1.r, i0.r
+  vneq f2.rgb, f3.rgb
+  itof f1.g, i0.r
+  any i2.rgb, i1.rgb
+  itof f1.b, i2.r
+  all i3.rgb, i1.rgb
+  itof f1.a, i3.r

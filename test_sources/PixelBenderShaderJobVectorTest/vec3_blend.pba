@@ -1,0 +1,17 @@
+version 1
+name "Vec3Blend"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+texture "texA", t0 (3 channels)
+texture "texB", t1 (3 channels)
+parameter "weight", float, f0.b, in
+  meta "defaultValue", 0.5
+parameter "dst", float3, f1.rgb, out
+  texn f2.rgb, f0.rg, t0
+  texn f3.rgb, f0.rg, t1
+  set f4.r, 1
+  sub f4.r, f0.b
+  mul f2.rgb, f4.rrr
+  mul f3.rgb, f0.bbb
+  add f2.rgb, f3.rgb
+  mov f1.rgb, f2.rgb

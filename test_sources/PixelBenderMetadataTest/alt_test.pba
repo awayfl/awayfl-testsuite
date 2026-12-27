@@ -1,0 +1,11 @@
+version 1
+name "AltKernel"
+kernel "vendor", "AltVendor"
+kernel "version", 2
+
+parameter "_OutCoord", float2, f0.rg, in
+parameter "dst", float4, f1, out
+parameter "scale", float, f0.b, in
+  meta "defaultValue", 3.5
+
+  mov f1, f0.bbbb

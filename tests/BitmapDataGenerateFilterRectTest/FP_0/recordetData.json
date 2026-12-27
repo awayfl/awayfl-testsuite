@@ -1,0 +1,50 @@
+{
+  "player": "flashplayer",
+  "duration": 3000,
+  "date": "12/25/2026, 1:07:03 AM",
+  "swf": "BitmapDataGenerateFilterRectTest",
+  "settings": {
+    "onlyTraces": true,
+    "snapShotFrames": 0,
+    "stopRecAfterFrame": 10,
+    "tags": [
+      "pixel_bender",
+      "traces"
+    ],
+    "baseline": "FP_0"
+  },
+  "frames": [
+    {
+      "messages": [
+        "blur 4,6 0,0,14,14",
+        "blur 4.2,1.1 0,2,14,10",
+        "blur 0,0 1,2,12,10",
+        "glow 4,6 0,-1,14,16",
+        "glow inner 0,0,14,15",
+        "drop dist10 angle0 2,1,22,12",
+        "drop dist10 angle90 0,3,14,20",
+        "drop dist10 angle45 2,3,19,19",
+        "drop inner 2,1,22,12",
+        "bevel dist4 angle45 0,0,16,15",
+        "bevel dist0 0,1,14,12",
+        "convolution 3x3 1,2,12,10",
+        "convolution 5x3 0,2,14,10",
+        "displacement 0,0,17,16",
+        "colormatrix 2,3,10,8",
+        "shader default 0,0,40,30",
+        "shader ext 2,3,4,5 -2,-3,46,38",
+        "full rect blur -1,-1,42,32",
+        "disp semi 80808080 10,10,20,20",
+        "disp semi 80404040 5,5,30,30",
+        "gradient glow inner 0,0,50,40",
+        "gradient glow outer 0,-2,62,44",
+        "DONE"
+      ],
+      "frameIdx": 0
+    }
+  ],
+  "events": {},
+  "swfInfos": null,
+  "test": "FP_0",
+  "url": "index"
+}

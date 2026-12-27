@@ -1,0 +1,17 @@
+version 1
+name "CmpOps"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+parameter "a", float, f2.r, in
+  meta "defaultValue", 3
+parameter "b", float, f2.g, in
+  meta "defaultValue", 5
+parameter "dst", float4, f1, out
+  equ f2.r, f2.g
+  itof f1.r, i0.r
+  neq f2.r, f2.g
+  itof f1.g, i0.r
+  ltn f2.r, f2.g
+  itof f1.b, i0.r
+  lte f2.r, f2.g
+  itof f1.a, i0.r

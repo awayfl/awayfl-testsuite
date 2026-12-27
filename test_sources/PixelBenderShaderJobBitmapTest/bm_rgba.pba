@@ -1,0 +1,13 @@
+version 1
+name "BmRgba"
+kernel "version", 1
+parameter "_OutCoord", float2, f0.rg, in
+texture "src", t0 (4 channels)
+parameter "dst", float4, f1, out
+  texn f2, f0.rg, t0
+  mov f1, f2.gbra
+  set f3.r, 0.5
+  set f3.g, -0.5
+  set f3.b, 0.25
+  set f3.a, 0
+  add f1, f3
