@@ -4,6 +4,10 @@ console.debug("TestPlayer - 0.0.9");
 import { AVMPlayer } from "@awayfl/awayfl-player";
 import { LoaderEvent } from "@awayjs/core"
 import { AVMEvent } from '@awayfl/swf-loader';
+import { Settings as SceneSettings } from "@awayjs/scene";
+
+SceneSettings.USE_UNSAFE_FILTERS = true;
+SceneSettings.USE_UNSAFE_BLENDS = true;
 
 class TestPlayer extends AVMPlayer {
 

@@ -1,0 +1,10 @@
+{
+	"onlyTraces": false,
+	"snapShotFrames": 1,
+	"stopRecAfterFrame": 1,
+	"tags": [
+		"stage_rendering",
+		"pixel_matching"
+	],
+	"baseline": "FP_0"
+}
