@@ -826,34 +826,6 @@ app.post("/buildTest", function (req, res) {
 	});
 });
 
-// Copy a test SWF from src/tests to bin/tests (authoring UI button)
-app.post("/copySwfToBin", function (req, res) {
-	const body = req.body || {};
-	const swf = typeof body.swf === "string" ? body.swf.trim().replace(/\.swf$/i, "") : "";
-	if (!isSafeSegment(swf)) {
-		fail(res, 400, "invalid swf id");
-		return;
-	}
-	const srcSwf = path.join(swfDirectory, swf + ".swf");
-	if (!fs.existsSync(srcSwf)) {
-		fail(res, 404, "swf not found: src/tests/" + swf + ".swf");
-		return;
-	}
-	const binDir = path.join(root_directory, "bin");
-	if (!fs.existsSync(binDir)) {
-		fail(res, 404, "bin/ not found, run yarn build:dev first");
-		return;
-	}
-	try {
-		const binTests = path.join(binDir, "tests");
-		fs.mkdirSync(binTests, { recursive: true });
-		fs.copyFileSync(srcSwf, path.join(binTests, swf + ".swf"));
-		res.json({ ok: true, swf: swf, path: "bin/tests/" + swf + ".swf" });
-	} catch (e) {
-		fail(res, 500, "could not copy swf: " + e.message);
-	}
-});
-
 app.post('/uploadImage', function (req, res) {
 	console.log("uploadImage");
 	var form = new formidable.IncomingForm();
