@@ -38,7 +38,7 @@ yarn server:author      # Vite dev server for the authoring UI on port 5174
 yarn export:sample      # sample data/manifest.json in ui/public/data/ for the status dev server
 ```
 
-To use the authoring UI, run `yarn start` (watch-builds the player and the authoring UI, then starts the viewer), or `yarn build:author`, then `yarn build:dev` and `yarn server`, and
+To use the authoring UI, run `yarn start` (watch-builds the player and the authoring UI, then starts `server.js`), and
 open http://localhost:8080/ . `/` redirects to `/author/`, which shows the test tree, lets you
 record and run tests, and shows recorded vs. tested traces. If the authoring UI has not been built,
 `/` returns "Authoring UI not built. Run `yarn build:author`."
