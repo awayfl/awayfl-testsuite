@@ -36,7 +36,7 @@
 		"version": "npm run yarnImport && npm run copyVersionToIndex && npm run build:prod && npm run updateTestResults",
 		"postversion": "npm run addVersion && git push && git push --tags",
 		"viewer": "node ./viewer.js",
-		"pretest": "vite build --config vite.config.player.ts --mode development",
+		"pretest": "npm run build:dev",
 		"test": "jest",
 		"test:clean": "node ./scripts/build-gh-pages.js --clean",
 		"build:pages": "node ./scripts/build-gh-pages.js",
