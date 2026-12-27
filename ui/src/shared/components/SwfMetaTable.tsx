@@ -25,6 +25,7 @@ export const SwfMetaTable: React.FC<SwfMetaTableProps> = ({ header, recorded, te
   }
 
   return (
+    <div className="table-scroll">
     <table className="data-table">
       <thead>
         <tr>
@@ -57,5 +58,6 @@ export const SwfMetaTable: React.FC<SwfMetaTableProps> = ({ header, recorded, te
         })}
       </tbody>
     </table>
+    </div>
   );
 };

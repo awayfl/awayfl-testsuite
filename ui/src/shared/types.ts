@@ -274,3 +274,18 @@ export const DEFAULT_TEST_SETTINGS = {
 };
 
 export type TestSettingsShape = typeof DEFAULT_TEST_SETTINGS;
+
+const BASE_APP_TITLE = 'AwayFL TestSuite';
+
+/**
+ * Formats the app header title, avoiding duplication when projectName matches
+ * "AwayFL TestSuite" (e.g. "awayfl-testsuite").
+ */
+export function formatAppTitle(projectName?: string | null): string {
+  const trimmed = projectName?.trim();
+  if (!trimmed) return BASE_APP_TITLE;
+  const normBase = BASE_APP_TITLE.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const normProj = trimmed.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!normProj || normProj === normBase) return BASE_APP_TITLE;
+  return `${BASE_APP_TITLE} · ${trimmed}`;
+}

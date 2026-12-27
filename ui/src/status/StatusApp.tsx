@@ -8,6 +8,8 @@ import {
   Moon,
   Package,
   AlertTriangle,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
 import {
   FilterState,
@@ -19,6 +21,7 @@ import {
   formatDuration,
 } from '../shared/types';
 import { readUrlState, writeUrlState } from '../shared/urlState';
+import { useDetailTransition } from '../shared/useDetailTransition';
 import { buildTestRows, countRows, filterRows } from '../shared/testRows';
 import { SummaryBar } from '../shared/components/SummaryBar';
 import { FilterBar } from '../shared/components/FilterBar';
@@ -48,6 +51,7 @@ export const StatusApp: React.FC = () => {
   // which test the loaded detail (and its history) belongs to, so switching tests never shows the previous test's history
   const [detailOwner, setDetailOwner] = useState<string | null>(null);
   const [preview, setPreview] = useState<{ title: string; url: string } | null>(null);
+  const [desktopListOpen, setDesktopListOpen] = useState(true);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -111,20 +115,42 @@ export const StatusApp: React.FC = () => {
         : undefined;
   const selectedRow = selectedId ? rows.find((r) => r.swf.id === selectedId) : undefined;
   const selectedSwf = selectedRow?.swf;
-  const selectedTest = selectedRow?.result ?? undefined;
+
+  const activeSelection = selectedRow ? selection : null;
+  const { isNarrow, detailOpen, renderedSelection, paneRef, onPaneTransitionEnd } =
+    useDetailTransition(activeSelection);
+
+  const displayId =
+    renderedSelection?.kind === 'swf'
+      ? renderedSelection.id
+      : renderedSelection?.kind === 'test'
+        ? manifest?.tests.find((t) => t.id === renderedSelection.id)?.swfId
+        : undefined;
+  const displayRow = displayId ? rows.find((r) => r.swf.id === displayId) : undefined;
+  const displaySwf = displayRow?.swf;
+  const displayTest = displayRow?.result ?? undefined;
+
+  const listVisible = isNarrow ? !detailOpen : desktopListOpen;
+  const handleToggleList = () => {
+    if (isNarrow) {
+      setSelection(null);
+    } else {
+      setDesktopListOpen((open) => !open);
+    }
+  };
 
   useEffect(() => {
-    if (!selectedTest) {
+    if (!displayTest) {
       setDetail(null);
       setDetailError(null);
       setDetailLoading(false);
       return;
     }
     let active = true;
-    const owner = selectedTest.id;
+    const owner = displayTest.id;
     setDetailLoading(true);
     setDetailError(null);
-    fetchTestDetail(selectedTest.detail)
+    fetchTestDetail(displayTest.detail)
       .then((d) => {
         if (!active) return;
         setDetail(d);
@@ -140,7 +166,7 @@ export const StatusApp: React.FC = () => {
     return () => {
       active = false;
     };
-  }, [selectedTest]);
+  }, [displayTest]);
 
   if (loadError) {
     return (
@@ -236,7 +262,7 @@ export const StatusApp: React.FC = () => {
         </div>
 
         {packagesEntries.length > 0 && (
-          <div className="run-banner-group" style={{ gap: 6 }}>
+          <div className="run-banner-group run-banner-packages" style={{ gap: 6 }}>
             <Package size={13} />
             {packagesEntries.slice(0, 6).map(([pkg, ver]) => (
               <span key={pkg} className="pkg-chip" title={`${pkg}@${ver}`}>
@@ -254,8 +280,8 @@ export const StatusApp: React.FC = () => {
         onSelectStatus={(status) => setFilters((prev) => ({ ...prev, status }))}
       />
 
-      <div className="workspace">
-        <aside className="sidebar">
+      <div className={`workspace${detailOpen ? ' detail-open' : ''}${!isNarrow && !desktopListOpen ? ' list-collapsed' : ''}`}>
+        <aside className="sidebar" aria-hidden={!listVisible ? true : undefined}>
           <FilterBar
             filters={filters}
             tags={manifest.tags ?? []}
@@ -266,15 +292,33 @@ export const StatusApp: React.FC = () => {
           <VirtualTreeList rows={filteredRows} selectedSwfId={selectedSwf?.id} onSelect={setSelection} />
         </aside>
 
-        <main className="inspector-pane">
-          {selectedTest ? (
+        <main
+          ref={paneRef}
+          className="inspector-pane"
+          onTransitionEnd={onPaneTransitionEnd}
+          aria-hidden={isNarrow && !detailOpen ? true : undefined}
+        >
+          <div className="list-toggle-bar">
+            <button
+              type="button"
+              className="btn btn-sm list-toggle-btn"
+              onClick={handleToggleList}
+              aria-expanded={listVisible}
+              aria-label={listVisible ? 'Hide test list' : 'Show test list'}
+              title={listVisible ? 'Hide test list' : 'Show test list'}
+            >
+              {listVisible ? <PanelLeftClose size={15} /> : <PanelLeftOpen size={15} />}
+              <span>{listVisible ? 'Hide list' : 'Show list'}</span>
+            </button>
+          </div>
+          {displayTest ? (
             <TestInspector
-              entry={selectedTest}
-              swf={swfMap.get(selectedTest.swfId)}
+              entry={displayTest}
+              swf={swfMap.get(displayTest.swfId)}
               detail={detail}
-              history={detailOwner === selectedTest.id ? detail?.history ?? (detailLoading ? null : []) : null}
-              historyLoading={detailOwner !== selectedTest.id ? !detailError : detailLoading}
-              historyError={detailOwner !== selectedTest.id || !detail ? detailError : null}
+              history={detailOwner === displayTest.id ? detail?.history ?? (detailLoading ? null : []) : null}
+              historyLoading={detailOwner !== displayTest.id ? !detailError : detailLoading}
+              historyError={detailOwner !== displayTest.id || !detail ? detailError : null}
               loading={detailLoading}
               error={detailError}
               tab={tab === 'source' ? 'overview' : tab}
@@ -282,20 +326,20 @@ export const StatusApp: React.FC = () => {
               onOpenPreview={(title, url) => setPreview({ title, url })}
               onSelectTag={(tg) => setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))}
             />
-          ) : selectedSwf ? (
+          ) : displaySwf ? (
             <SwfInspector
-              swf={selectedSwf}
+              swf={displaySwf}
               onOpenPreview={(title, url) => setPreview({ title, url })}
               onSelectTag={(tg) => setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))}
             />
-          ) : (
+          ) : !isNarrow ? (
             <TagOverview
               manifest={manifest}
               onSelectTag={(tg) =>
                 setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))
               }
             />
-          )}
+          ) : null}
         </main>
       </div>
 
