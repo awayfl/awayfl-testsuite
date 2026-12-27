@@ -62,12 +62,6 @@ interface BaselineSnapshot {
   hasResult: boolean;
 }
 
-interface BlockedRun {
-  swfId: string;
-  baseline: string;
-  url: string;
-}
-
 function readPendingRecords(): Set<string> {
   try {
     const raw = sessionStorage.getItem(PENDING_KEY);
@@ -122,7 +116,6 @@ export const AuthorApp: React.FC = () => {
   const [desktopListOpen, setDesktopListOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pollUntil, setPollUntil] = useState(0);
-  const [blockedRuns, setBlockedRuns] = useState<BlockedRun[]>([]);
   const [sourceNotice, setSourceNotice] = useState<{ swfId: string; output: string | null; failed: boolean } | null>(null);
 
   // baseline tracking for "run a new baseline once"
@@ -328,7 +321,6 @@ export const AuthorApp: React.FC = () => {
     prevSnapshot.current = current;
     if (!prev) return; // first load: never auto-run existing tests
 
-    const newlyBlocked: BlockedRun[] = [];
     for (const row of rows) {
       const id = row.swf.id;
       const result = row.result;
@@ -358,28 +350,11 @@ export const AuthorApp: React.FC = () => {
         writePendingRecords(pendingRecords.current);
       }
 
-      const url = builtPlayerUrl(id, 'active');
-      const win = window.open(url, '_blank');
-      if (win) {
-        showToast(`New baseline ${result.name} for ${id}: running it once in the built player.`);
-        startPolling();
-      } else {
-        newlyBlocked.push({ swfId: id, baseline: result.name, url });
-      }
+      // run in the preview modal at the SWF resolution
+      setPreview({ title: `${id} — Run Test`, url: builtPlayerUrl(id, 'active'), swfId: id });
+      showToast(`New baseline ${result.name} for ${id}: running it once in the built player.`);
+      startPolling();
     }
-    if (newlyBlocked.length > 0) {
-      setBlockedRuns((cur) => [
-        ...cur.filter((b) => !newlyBlocked.some((n) => n.swfId === b.swfId)),
-        ...newlyBlocked,
-      ]);
-    }
-    // drop blocked prompts whose baseline now has a result
-    setBlockedRuns((cur) =>
-      cur.filter((b) => {
-        const row = rows.find((r) => r.swf.id === b.swfId);
-        return row?.result && row.result.status === 'untested';
-      })
-    );
   }, [rows, serverData, manifest, builtPlayerUrl, showToast, startPolling]);
 
   const markPendingRecord = (swfId: string) => {
@@ -388,17 +363,10 @@ export const AuthorApp: React.FC = () => {
     startPolling();
   };
 
+  // Record Away opens in the preview modal so the iframe renders at the SWF resolution
   const openAwayRecord = (swfId: string) => {
     if (!serverData) return;
-    const base = serverData.config.awayjsPath;
-    const player = serverData.swfPlayers.get(swfId) || 'index';
-    const port = serverData.config.port || '8080';
-    const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&testURL=${encodeURIComponent(player)}`;
-    const win = window.open(url, '_blank');
-    if (!win) {
-      showToast('Popup blocked: allow popups for this page to open Record Away.');
-      return;
-    }
+    setPreview({ title: `${swfId} — Record Away`, url: builtPlayerUrl(swfId), swfId });
     markPendingRecord(swfId);
     showToast(`Opened Record Away for ${swfId}. Results refresh automatically.`);
   };
@@ -440,12 +408,6 @@ export const AuthorApp: React.FC = () => {
     } catch (err) {
       showToast(`Delete failed: ${err instanceof Error ? err.message : String(err)}`);
     }
-  };
-
-  const runBlocked = (b: BlockedRun) => {
-    setPreview({ title: `${b.swfId} — Run Test`, url: b.url, swfId: b.swfId });
-    setBlockedRuns((cur) => cur.filter((x) => x.swfId !== b.swfId));
-    startPolling();
   };
 
   const sourceSectionFor = (swfId: string) => (
@@ -629,28 +591,6 @@ export const AuthorApp: React.FC = () => {
           </button>
         </div>
       )}
-
-      {blockedRuns.map((b) => (
-        <div key={b.swfId} className="run-banner" style={{ borderBottomColor: 'var(--error)' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <AlertTriangle size={14} style={{ color: 'var(--error)' }} />
-            New baseline <code className="mono">{b.baseline}</code> for <strong>{b.swfId}</strong> has no
-            result yet, but the browser blocked opening the built player to run it.
-          </span>
-          <span style={{ display: 'inline-flex', gap: 6 }}>
-            <button type="button" className="btn btn-primary btn-sm" onClick={() => runBlocked(b)}>
-              <Play size={13} /> Run Test now
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => setBlockedRuns((cur) => cur.filter((x) => x.swfId !== b.swfId))}
-            >
-              Dismiss
-            </button>
-          </span>
-        </div>
-      ))}
 
       {!manifest ? (
         <div className="empty-state" style={{ flex: 1 }}>
