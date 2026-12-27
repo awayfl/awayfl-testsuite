@@ -52,7 +52,7 @@ export const StatusApp: React.FC = () => {
   const [detailError, setDetailError] = useState<string | null>(null);
   // which test the loaded detail (and its history) belongs to, so switching tests never shows the previous test's history
   const [detailOwner, setDetailOwner] = useState<string | null>(null);
-  const [preview, setPreview] = useState<{ title: string; url: string } | null>(null);
+  const [preview, setPreview] = useState<{ title: string; url: string; swfId: string } | null>(null);
   const [desktopListOpen, setDesktopListOpen] = useState(true);
 
   useEffect(() => {
@@ -337,13 +337,13 @@ export const StatusApp: React.FC = () => {
               error={detailError}
               tab={tab === 'source' ? 'overview' : tab}
               onTabChange={setTab}
-              onOpenPreview={(title, url) => setPreview({ title, url })}
+              onOpenPreview={(title, url) => setPreview({ title, url, swfId: displayTest.swfId })}
               onSelectTag={(tg) => setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))}
             />
           ) : displaySwf ? (
             <SwfInspector
               swf={displaySwf}
-              onOpenPreview={(title, url) => setPreview({ title, url })}
+              onOpenPreview={(title, url) => setPreview({ title, url, swfId: displaySwf.id })}
               onSelectTag={(tg) => setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))}
             />
           ) : !isNarrow ? (
@@ -358,7 +358,13 @@ export const StatusApp: React.FC = () => {
       </div>
 
       {preview && (
-        <PreviewModal title={preview.title} url={preview.url} onClose={() => setPreview(null)} />
+        <PreviewModal
+          title={preview.title}
+          url={preview.url}
+          width={swfMap.get(preview.swfId)?.meta.width ?? null}
+          height={swfMap.get(preview.swfId)?.meta.height ?? null}
+          onClose={() => setPreview(null)}
+        />
       )}
     </div>
   );

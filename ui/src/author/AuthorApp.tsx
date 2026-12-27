@@ -117,7 +117,7 @@ export const AuthorApp: React.FC = () => {
   const [filters, setFilters] = useState<FilterState>(initialUrl.filters);
   const [selection, setSelection] = useState<Selection>(initialUrl.selection);
   const [tab, setTab] = useState<InspectorTab>(initialUrl.tab);
-  const [preview, setPreview] = useState<{ title: string; url: string } | null>(null);
+  const [preview, setPreview] = useState<{ title: string; url: string; swfId: string } | null>(null);
   const [showAddSwf, setShowAddSwf] = useState(false);
   const [showCreateTest, setShowCreateTest] = useState(false);
   const [showLocalConfig, setShowLocalConfig] = useState(false);
@@ -405,18 +405,11 @@ export const AuthorApp: React.FC = () => {
     showToast(`Opened Record Away for ${swfId}. Results refresh automatically.`);
   };
 
+  // Run Test opens in the preview modal so the iframe renders at the SWF resolution
   const openAwayRunTest = (swfId: string) => {
     if (!serverData) return;
-    const base = serverData.config.awayjsPath;
-    const player = serverData.swfPlayers.get(swfId) || 'index';
-    const port = serverData.config.port || '8080';
-    // always run against the active baseline
-    const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&test=active&testURL=${encodeURIComponent(player)}`;
-    const win = window.open(url, '_blank');
-    if (!win) {
-      showToast('Popup blocked: allow popups for this page to open Run Test.');
-      return;
-    }
+    const url = builtPlayerUrl(swfId, 'active');
+    setPreview({ title: `${swfId} — Run Test`, url, swfId });
     startPolling();
     showToast(`Run Test: running ${swfId} against its active baseline in the built player. Results refresh automatically.`);
   };
@@ -461,11 +454,7 @@ export const AuthorApp: React.FC = () => {
   };
 
   const runBlocked = (b: BlockedRun) => {
-    const win = window.open(b.url, '_blank');
-    if (!win) {
-      showToast('Popup still blocked: allow popups for this page and try again.');
-      return;
-    }
+    setPreview({ title: `${b.swfId} — Run Test`, url: b.url, swfId: b.swfId });
     setBlockedRuns((cur) => cur.filter((x) => x.swfId !== b.swfId));
     startPolling();
   };
@@ -757,7 +746,7 @@ export const AuthorApp: React.FC = () => {
                   error={null}
                   tab={tab}
                   onTabChange={setTab}
-                  onOpenPreview={(title, url) => setPreview({ title, url })}
+                  onOpenPreview={(title, url) => setPreview({ title, url, swfId: displayTest.swfId })}
                   onSelectTag={addTagFilter}
                   propertiesSection={
                     <SettingsEditor
@@ -816,7 +805,7 @@ export const AuthorApp: React.FC = () => {
               ) : displaySwf ? (
                 <SwfInspector
                   swf={displaySwf}
-                  onOpenPreview={(title, url) => setPreview({ title, url })}
+                  onOpenPreview={(title, url) => setPreview({ title, url, swfId: displaySwf.id })}
                   onSelectTag={addTagFilter}
                   extraActions={
                     <>
@@ -865,7 +854,13 @@ export const AuthorApp: React.FC = () => {
       )}
 
       {preview && (
-        <PreviewModal title={preview.title} url={preview.url} onClose={() => setPreview(null)} />
+        <PreviewModal
+          title={preview.title}
+          url={preview.url}
+          width={swfMap.get(preview.swfId)?.meta.width ?? null}
+          height={swfMap.get(preview.swfId)?.meta.height ?? null}
+          onClose={() => setPreview(null)}
+        />
       )}
 
       {showLocalConfig && (

@@ -45,6 +45,7 @@ interface RawSwfNode {
   settings?: Record<string, unknown>;
   tests?: Record<string, RawTestNode>;
   activeBaseline?: string | null;
+  header?: SwfInfo | null;
 }
 
 interface RawFrame {
@@ -192,6 +193,7 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
     if (node.swfs) {
       for (const [swfName, swfNode] of Object.entries(node.swfs)) {
         const swfId = (swfNode.swfPath || [...dirSegments, swfName].join('/')).replace(/\\/g, '/').replace(/^\/+/, '');
+        const headerInfo = swfNode.header ?? null;
         const mergedSettings: Record<string, unknown> = {
           ...DEFAULT_TEST_SETTINGS,
           ...(raw.defaultSettings || {}),
@@ -302,7 +304,7 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
             swfInfos: {
               recorded: recInfo,
               tested: testInfo,
-              header: null,
+              header: headerInfo,
             },
             frames,
             ...(rec.events ? { events: rec.events } : {}),
@@ -317,17 +319,27 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
           name: swfName,
           category: '',
           swf: `${apiBase}/src/tests/${swfId}.swf`,
-          meta: {
-            asVersion:
-              detectedInfo?.asVersion === 2 || detectedInfo?.asVersion === 3
-                ? (detectedInfo.asVersion as 2 | 3)
-                : null,
-            swfVersion: detectedInfo?.swfVersion ?? null,
-            frameRate: detectedInfo?.frameRate ?? null,
-            width: detectedInfo?.width ?? null,
-            height: detectedInfo?.height ?? null,
-            source: 'recorded',
-          },
+          meta: headerInfo
+            ? {
+                asVersion:
+                  headerInfo.asVersion === 2 || headerInfo.asVersion === 3 ? (headerInfo.asVersion as 2 | 3) : null,
+                swfVersion: headerInfo.swfVersion ?? null,
+                frameRate: headerInfo.frameRate ?? null,
+                width: headerInfo.width ?? null,
+                height: headerInfo.height ?? null,
+                source: 'swfHeader',
+              }
+            : {
+                asVersion:
+                  detectedInfo?.asVersion === 2 || detectedInfo?.asVersion === 3
+                    ? (detectedInfo.asVersion as 2 | 3)
+                    : null,
+                swfVersion: detectedInfo?.swfVersion ?? null,
+                frameRate: detectedInfo?.frameRate ?? null,
+                width: detectedInfo?.width ?? null,
+                height: detectedInfo?.height ?? null,
+                source: 'recorded',
+              },
           settings: mergedSettings,
           tests: swfTestIds,
           tags: effectiveTags,

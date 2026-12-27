@@ -8,6 +8,7 @@ const { PNG } = require('pngjs');
 const { spawn, execFile } = require('child_process');
 const { chunksToLinesAsync, chomp } = require('@rauschma/stringio');
 const rimraf = require('rimraf');
+const zlib = require('zlib');
 const pixelmatch = require('pixelmatch');
 const { getActiveBaseline, prepareRecordingFolder, setActiveBaseline } = require('./test_helpers/baseline');
 const { getTestHistory } = require('./test_helpers/gitHistory');
@@ -74,6 +75,74 @@ const srcDirectoryRoot = TestConfig.srcDirectoryRoot;
 const swfDirectory = path.join(root_directory, srcDirectoryRoot);
 const testSourcesDirectory = path.join(root_directory, "test_sources");
 
+// SWF header info, cached by mtime/size
+const swfHeaderCache = {};
+
+function readSwfRect(buf, offset) {
+	let bit = 0;
+	const readBits = (n, signed) => {
+		let v = 0;
+		for (let i = 0; i < n; i++) {
+			const b = (buf[offset + (bit >> 3)] >> (7 - (bit & 7))) & 1;
+			v = (v << 1) | b;
+			bit++;
+		}
+		if (signed && n > 0 && v & (1 << (n - 1))) v -= 1 << n;
+		return v;
+	};
+	const nbits = readBits(5, false);
+	const xmin = readBits(nbits, true), xmax = readBits(nbits, true);
+	const ymin = readBits(nbits, true), ymax = readBits(nbits, true);
+	return { width: (xmax - xmin) / 20, height: (ymax - ymin) / 20, bytes: Math.ceil(bit / 8) };
+}
+
+function parseSWFHeader(file) {
+	try {
+		const st = fs.statSync(file);
+		const cached = swfHeaderCache[file];
+		if (cached && cached.mtimeMs == st.mtimeMs && cached.size == st.size)
+			return cached.header;
+		const raw = fs.readFileSync(file);
+		const sig = raw.slice(0, 3).toString('latin1');
+		const swfVersion = raw[3];
+		let body = null;
+		if (sig == 'FWS') body = raw.slice(8);
+		else if (sig == 'CWS') body = zlib.inflateSync(raw.slice(8));
+		let header = null;
+		if (body) {
+			const rect = readSwfRect(body, 0);
+			let p = rect.bytes;
+			const frameRate = body.readUInt16LE(p) / 256;
+			p += 4;
+			let asVersion = null;
+			let sawFileAttributes = false;
+			while (p + 2 <= body.length) {
+				const rec = body.readUInt16LE(p);
+				p += 2;
+				const code = rec >> 6;
+				let len = rec & 0x3f;
+				if (len == 0x3f) {
+					len = body.readUInt32LE(p);
+					p += 4;
+				}
+				if (code == 69) {
+					sawFileAttributes = true;
+					asVersion = (body[p] & 0x08) ? 3 : 2;
+					break;
+				}
+				if (code == 0) break;
+				p += len;
+			}
+			if (!sawFileAttributes) asVersion = swfVersion < 9 ? 2 : null;
+			header = { asVersion, swfVersion, frameRate, width: rect.width, height: rect.height };
+		}
+		swfHeaderCache[file] = { mtimeMs: st.mtimeMs, size: st.size, header };
+		return header;
+	} catch (e) {
+		return null;
+	}
+}
+
 function readSrcDirectory(dir, data) {
 	if (!fs.existsSync(dir)) {
 		fs.mkdirSync(dir, { recursive: true });
@@ -89,6 +158,7 @@ function readSrcDirectory(dir, data) {
 			const settings = getTestsSettingsNoMerge(testDir);
 			data.swfs[swfPath] = {
 				name: swfPath,
+				header: parseSWFHeader(filePath),
 				swfPath: swfPath,
 				awayflPlayer: TestConfig.awayflEntryHtml,
 				tests: {},
@@ -347,6 +417,10 @@ function compareSnapshot(dir, snapshot) {
 
 	let recSnapShot = PNG.sync.read(fs.readFileSync(recordetSnapshotPath));
 	let testSnapShot = PNG.sync.read(fs.readFileSync(testSnapshotPath));
+
+	if (recSnapShot.width !== testSnapShot.width || recSnapShot.height !== testSnapShot.height) {
+		return "snapshot " + snapshot + " size mismatch (expected " + recSnapShot.width + "x" + recSnapShot.height + ", got " + testSnapShot.width + "x" + testSnapShot.height + ")";
+	}
 
 	const { width, height } = recSnapShot;
 	const diff = new PNG({ width, height });
