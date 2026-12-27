@@ -67,7 +67,8 @@ function playerAssets(isProd: boolean) {
 					else watched.push(p);
 				}
 			};
-			walk(path.join(root, 'src', 'tests'));
+			// watch the folder so new files are picked up too
+			this.addWatchFile(path.join(root, 'src', 'tests'));
 			if (config.buildinsPath) walk(config.buildinsPath);
 			for (const res of [...(config.resources || []), ...(config.assets || [])]) watched.push(path.join(root, res));
 			for (const f of watched) this.addWatchFile(f);

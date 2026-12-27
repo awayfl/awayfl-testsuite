@@ -689,21 +689,6 @@ export async function buildTestOnServer(
   };
 }
 
-/** POST /copySwfToBin { swf } - copies src/tests/<swf>.swf to bin/tests/<swf>.swf */
-export async function copySwfToBinOnServer(
-  apiBase: string,
-  swf: string
-): Promise<ApiResult<{ swf: string; path: string }>> {
-  const { status, body } = await postJson(`${apiBase}/copySwfToBin`, { swf });
-  if (status < 200 || status >= 300 || body.ok === false) {
-    return { ok: false, error: errorText(body, `HTTP ${status} copying SWF`) };
-  }
-  return {
-    ok: true,
-    data: { swf: String(body.swf ?? swf), path: String(body.path ?? `bin/tests/${swf}.swf`) },
-  };
-}
-
 export interface LocalConfig {
   exists: boolean;
   pathToFPDebugger: string;

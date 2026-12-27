@@ -101,15 +101,10 @@ Saves edited AS3 source back to `test_sources/<swf>/<file>` or the single-file s
 - `200`: `{ "ok": true, "swf": "<name>", "file": "<name>.as", "path": "test_sources/<name>/<name>.as" }`
 
 ### `POST /buildTest`
-Runs `test_sources/<swf>/build.sh` (`mxmlc`). The SWF is written to `src/tests/<swf>.swf`; use `POST /copySwfToBin` to copy it to `bin/tests/`.
+Runs `test_sources/<swf>/build.sh` (`mxmlc`). The SWF is written to `src/tests/<swf>.swf`; `yarn start` (`vite build --watch`) watches `src/tests/` and copies it to `bin/tests/` automatically.
 - Request JSON: `{ "swf": "<name>" }`
 - `200`: `{ "ok": true, "swf": "<name>", "swfPath": "src/tests/<name>.swf", "output": "..." }`
 - `500`: `{ "ok": false, "error": "Build failed (exit N)", "swf": "<name>", "output": "<full compiler stdout+stderr>" }`
-
-### `POST /copySwfToBin`
-Copies `src/tests/<swf>.swf` to `bin/tests/<swf>.swf` for the built player. Nothing copies automatically; the authoring UI has a **Copy SWF to bin** button.
-- Request JSON: `{ "swf": "<name>" }`
-- `200`: `{ "ok": true, "swf": "<name>", "path": "bin/tests/<name>.swf" }`
 
 ### `POST /addSwf`
 Uploads an existing compiled SWF (separate from `/createTest`).
