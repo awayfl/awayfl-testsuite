@@ -8,6 +8,7 @@ import {
   Sliders,
   LayoutDashboard,
   FileCode2,
+  History,
 } from 'lucide-react';
 import {
   InspectorTab,
@@ -20,6 +21,8 @@ import { StatusBadge } from './StatusBadge';
 import { SwfMetaTable } from './SwfMetaTable';
 import { TraceDiffViewer } from './TraceDiffViewer';
 import { SnapshotDiffViewer } from './SnapshotDiffViewer';
+import { HistoryView } from './HistoryView';
+import { HistoryEntry } from '../types';
 
 interface TestInspectorProps {
   entry: TestEntry;
@@ -36,6 +39,10 @@ interface TestInspectorProps {
   propertiesSection?: React.ReactNode;
   /** Authoring source editor; when given, a Source tab is shown. */
   sourceSection?: React.ReactNode;
+  /** Committed run history from git, shown in the History tab. */
+  history?: HistoryEntry[] | null;
+  historyLoading?: boolean;
+  historyError?: string | null;
 }
 
 export const TestInspector: React.FC<TestInspectorProps> = ({
@@ -51,6 +58,9 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
   extraActions,
   propertiesSection,
   sourceSection,
+  history = null,
+  historyLoading = false,
+  historyError = null,
 }) => {
   const settings = detail?.settings ?? swf?.settings ?? {};
   const previewUrl = detail?.preview || entry.preview;
@@ -105,7 +115,7 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
         </div>
       )}
 
-      {error && (
+      {error && !(tab === 'history' && historyError) && (
         <div className="alert-banner error">
           <AlertCircle size={16} style={{ flexShrink: 0 }} />
           <div>Failed to load test detail: {error}</div>
@@ -141,6 +151,13 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
         >
           <Sliders size={14} /> Properties
         </button>
+        <button
+          type="button"
+          className={`tab-btn ${tab === 'history' ? 'active' : ''}`}
+          onClick={() => onTabChange('history')}
+        >
+          <History size={14} /> History{history ? ` (${history.length})` : ''}
+        </button>
         {sourceSection && (
           <button
             type="button"
@@ -154,6 +171,8 @@ export const TestInspector: React.FC<TestInspectorProps> = ({
 
       {tab === 'source' && sourceSection ? (
         sourceSection
+      ) : tab === 'history' ? (
+        <HistoryView history={history} loading={historyLoading} error={historyError} />
       ) : loading && !detail ? (
         <div className="card">
           <div className="card-body" style={{ color: 'var(--text-muted)', padding: 32, textAlign: 'center' }}>

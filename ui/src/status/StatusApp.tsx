@@ -45,6 +45,8 @@ export const StatusApp: React.FC = () => {
   const [detail, setDetail] = useState<TestDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState<string | null>(null);
+  // which test the loaded detail (and its history) belongs to, so switching tests never shows the previous test's history
+  const [detailOwner, setDetailOwner] = useState<string | null>(null);
   const [preview, setPreview] = useState<{ title: string; url: string } | null>(null);
 
   useEffect(() => {
@@ -119,12 +121,14 @@ export const StatusApp: React.FC = () => {
       return;
     }
     let active = true;
+    const owner = selectedTest.id;
     setDetailLoading(true);
     setDetailError(null);
     fetchTestDetail(selectedTest.detail)
       .then((d) => {
         if (!active) return;
         setDetail(d);
+        setDetailOwner(owner);
         setDetailLoading(false);
       })
       .catch((err) => {
@@ -268,6 +272,9 @@ export const StatusApp: React.FC = () => {
               entry={selectedTest}
               swf={swfMap.get(selectedTest.swfId)}
               detail={detail}
+              history={detailOwner === selectedTest.id ? detail?.history ?? (detailLoading ? null : []) : null}
+              historyLoading={detailOwner !== selectedTest.id ? !detailError : detailLoading}
+              historyError={detailOwner !== selectedTest.id || !detail ? detailError : null}
               loading={detailLoading}
               error={detailError}
               tab={tab === 'source' ? 'overview' : tab}

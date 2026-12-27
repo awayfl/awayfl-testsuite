@@ -3,6 +3,7 @@ import {
   DEFAULT_TEST_SETTINGS,
   FrameDiff,
   FrameDiffMessage,
+  HistoryEntry,
   Manifest,
   SnapshotDiffItem,
   Status,
@@ -379,6 +380,15 @@ export function normalizeServerAll(raw: RawServerAll, apiBase: string): Normaliz
     deletePaths,
     swfPlayers,
   };
+}
+
+export async function fetchTestHistory(apiBase: string, swfId: string): Promise<HistoryEntry[]> {
+  const res = await fetch(`${apiBase}/testHistory?swf=${encodeURIComponent(swfId)}`, { cache: 'no-cache' });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} from ${apiBase}/testHistory`);
+  }
+  const data = (await res.json()) as HistoryEntry[];
+  return Array.isArray(data) ? data : [];
 }
 
 export async function fetchServerAll(apiBase: string): Promise<NormalizedServerData> {

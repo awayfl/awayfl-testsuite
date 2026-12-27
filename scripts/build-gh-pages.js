@@ -10,6 +10,7 @@ const path = require('path');
 const zlib = require('zlib');
 const { execSync } = require('child_process');
 const { getActiveBaseline, listRecordingFolders } = require('../test_helpers/baseline');
+const { getAllHistory } = require('../test_helpers/gitHistory');
 
 const root = path.join(__dirname, '..');
 const out = path.join(root, 'dist-pages');
@@ -243,6 +244,9 @@ function build() {
 	const tags = {};
 	const swfs = {};
 	const tests = [];
+	const historyStarted = Date.now();
+	const history = getAllHistory(root);
+	console.log('git history: ' + Object.keys(history).length + ' tests in ' + (Date.now() - historyStarted) + 'ms');
 
 	for (const { swfId, testName, dir, testDir } of listActiveBaselines()) {
 		const id = swfId + '/' + testName;
@@ -325,6 +329,7 @@ function build() {
 		};
 		if (message) detail.message = message;
 		if (recorded.events && Object.keys(recorded.events).length) detail.events = recorded.events;
+		detail.history = history[swfId] || [];
 		const detailPath = path.join(out, 'data', 'tests', id + '.json');
 		fs.mkdirSync(path.dirname(detailPath), { recursive: true });
 		fs.writeFileSync(detailPath, JSON.stringify(detail, null, '\t'));

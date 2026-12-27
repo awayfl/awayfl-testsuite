@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import {
   FilterState,
+  HistoryEntry,
   InspectorTab,
   Selection,
   SwfEntry,
@@ -34,6 +35,7 @@ import {
   deleteTestOnServer,
   copySwfToBinOnServer,
   fetchServerAll,
+  fetchTestHistory,
   getDefaultApiBase,
   triggerFlashRecorder,
 } from './serverAdapter';
@@ -233,6 +235,41 @@ export const AuthorApp: React.FC = () => {
   const selectedRow = selectedId ? rows.find((r) => r.swf.id === selectedId) : undefined;
   const selectedSwf = selectedRow?.swf;
   const selectedTest = selectedRow?.result ?? undefined;
+
+  // committed run history of the selected test
+  const [historyState, setHistoryState] = useState<{
+    swfId: string;
+    entries: HistoryEntry[] | null;
+    error: string | null;
+  } | null>(null);
+  const historySwfId = selectedTest?.swfId;
+  useEffect(() => {
+    if (!historySwfId) return;
+    let active = true;
+    fetchTestHistory(apiBase, historySwfId)
+      .then((h) => {
+        if (!active) return;
+        setHistoryState({ swfId: historySwfId, entries: h, error: null });
+      })
+      .catch((err) => {
+        if (!active) return;
+        const message = err instanceof Error ? err.message : String(err);
+        // keep already loaded history for the same test if a background refresh fails
+        setHistoryState((prev) =>
+          prev && prev.swfId === historySwfId && prev.entries
+            ? prev
+            : { swfId: historySwfId, entries: null, error: message },
+        );
+      });
+    return () => {
+      active = false;
+    };
+  }, [apiBase, historySwfId, serverData]);
+  // only expose history that belongs to the currently selected test (no stale flash while switching)
+  const historyCurrent = historySwfId && historyState?.swfId === historySwfId ? historyState : null;
+  const history = historyCurrent?.entries ?? null;
+  const historyError = historyCurrent?.error ?? null;
+  const historyLoading = !!historySwfId && !historyCurrent;
 
   const builtPlayerUrl = useCallback(
     (swfId: string, test?: string) => {
@@ -578,6 +615,9 @@ export const AuthorApp: React.FC = () => {
                   entry={selectedTest}
                   swf={swfMap.get(selectedTest.swfId)}
                   detail={serverData?.details.get(selectedTest.id) ?? null}
+                  history={history}
+                  historyLoading={historyLoading}
+                  historyError={historyError}
                   loading={false}
                   error={null}
                   tab={tab}

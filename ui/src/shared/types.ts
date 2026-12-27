@@ -156,6 +156,8 @@ export interface TestDetail {
   events?: Record<string, unknown[]>;
   snapshots: SnapshotDiffItem[];
   preview: string;
+  /** Committed run history from git (static status pages). */
+  history?: HistoryEntry[];
 }
 
 export interface FilterState {
@@ -172,7 +174,19 @@ export type Selection =
   | { kind: 'swf'; id: string }
   | null;
 
-export type InspectorTab = 'overview' | 'traces' | 'snapshots' | 'properties' | 'source';
+export interface HistoryEntry {
+  commit: string;
+  date: string;
+  /** Testsuite release tag the result shipped in, e.g. v0.0.8 */
+  version: string | null;
+  awayflVersion: string | null;
+  commitMessage: string;
+  baseline: string;
+  result: 'success' | 'failed' | 'unknown';
+  error?: string;
+}
+
+export type InspectorTab = 'overview' | 'traces' | 'snapshots' | 'properties' | 'history' | 'source';
 
 export function emptyCounts(): Counts {
   return { total: 0, passed: 0, failed: 0, error: 0, untested: 0 };
