@@ -949,6 +949,9 @@ app.post('/upload', function (req, res) {
 			}
 			data.swf = fileName;
 			data.test = folderName;
+			// Replays must open the scaled wrapper, not the embedded player directly.
+			if (data.url === "player")
+				data.url = TestConfig.awayflEntryHtml || "index";
 			const outJson = path.join(folderPath, "recordetData.json");
 			fs.writeFileSync(outJson, JSON.stringify(data));
 			setActiveBaseline(testDir, folderName);
