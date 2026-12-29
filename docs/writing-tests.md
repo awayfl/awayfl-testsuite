@@ -29,13 +29,14 @@ This creates:
   Without it (and without a `[SWF(width=..., height=...)]` metadata tag) `mxmlc` falls back to
   500x375, which clips any test laid out for a larger stage.
 
+- `tests/<name>/settings.json` — defaults to `onlyTraces: false`, `snapShotFrames: 2`,
+  `stopRecAfterFrame: 3`, and the requested `tags`.
+
 Stage size: the generated `.as` declares `[SWF(width="550", height="400", ...)]` and lays out a
 550x400 grid, and `build.sh` passes `-default-size 550 400`. Pass `--width` / `--height` to
 `scripts/new_test.py` when the test content needs a different stage; both the `[SWF]` tag and
 `-default-size` are written from those values. When you change the layout of a test later, keep
 `-default-size` (and `[SWF]`, if present) in sync so every panel stays inside the stage.
-- `tests/<name>/settings.json` — defaults to `onlyTraces: false`, `snapShotFrames: 2`,
-  `stopRecAfterFrame: 3`, and the requested `tags`.
 
 Options: `--no-build` skips compilation, `--force` overwrites an existing test, `--json` outputs
 a machine-readable summary.
