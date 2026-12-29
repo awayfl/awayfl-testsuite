@@ -51,14 +51,17 @@ function copyDir(from: string, to: string) {
 	}
 }
 
-// Copies the static player files and writes bin/index.html from the template
+const wrapperTemplate = path.join(root, 'template', 'wrapper_template.html');
+
+// Copies the static player files, writes the player page to bin/player.html
+// and the scaling wrapper page to bin/index.html
 function playerAssets(isProd: boolean) {
 	return {
 		name: 'testplayer-assets',
 		buildStart() {
 			// rebuild when static player files change in watch mode
 			const config = require('./TestPlayer.config.js');
-			const watched = [config.loaderTemplate, config.gameTemplate, path.join(root, 'TestPlayer.config.js')];
+			const watched = [config.loaderTemplate, config.gameTemplate, wrapperTemplate, path.join(root, 'TestPlayer.config.js')];
 			const walk = (dir: string) => {
 				if (!fs.existsSync(dir)) return;
 				for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -100,7 +103,10 @@ function playerAssets(isProd: boolean) {
 				.replace(/INSERT_TITLE/g, c.rt_title ? c.rt_title : 'UNTITLED')
 				.replace(/INSERT_SPLASHSCREEN/g, c.rt_splash ? 'assets/' + c.rt_splash : c.rt_splash)
 				.replace(/INSERT_CODE/g, code);
-			fs.writeFileSync(path.join(bin, 'index.html'), html);
+			fs.writeFileSync(path.join(bin, 'player.html'), html);
+			const wrapper = fs.readFileSync(wrapperTemplate, 'utf8')
+				.replace(/INSERT_TITLE/g, c.rt_title ? c.rt_title : 'UNTITLED');
+			fs.writeFileSync(path.join(bin, 'index.html'), wrapper);
 		},
 	};
 }

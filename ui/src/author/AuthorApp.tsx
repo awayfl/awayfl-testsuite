@@ -92,6 +92,13 @@ function snapshotRows(rows: TestRow[]): Map<string, BaselineSnapshot> {
   return map;
 }
 
+// optional w/h so bin/index.html doesn't have to read the SWF header
+function sizeParams(swf: SwfEntry | undefined): string {
+  const w = swf?.meta.width;
+  const h = swf?.meta.height;
+  return w && h && w > 0 && h > 0 ? `&w=${w}&h=${h}` : '';
+}
+
 export const AuthorApp: React.FC = () => {
   const initialUrl = useMemo(() => readUrlState(), []);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -109,7 +116,7 @@ export const AuthorApp: React.FC = () => {
   const [filters, setFilters] = useState<FilterState>(initialUrl.filters);
   const [selection, setSelection] = useState<Selection>(initialUrl.selection);
   const [tab, setTab] = useState<InspectorTab>(initialUrl.tab);
-  const [preview, setPreview] = useState<{ title: string; url: string; swfId: string } | null>(null);
+  const [preview, setPreview] = useState<{ title: string; url: string } | null>(null);
   const [showAddSwf, setShowAddSwf] = useState(false);
   const [showCreateTest, setShowCreateTest] = useState(false);
   const [showLocalConfig, setShowLocalConfig] = useState(false);
@@ -121,6 +128,8 @@ export const AuthorApp: React.FC = () => {
   // baseline tracking for "run a new baseline once"
   const prevSnapshot = useRef<Map<string, BaselineSnapshot> | null>(null);
   const pendingRecords = useRef<Set<string>>(readPendingRecords());
+  // Record Away tabs, reused for the automatic run once the recording is saved
+  const recordWindows = useRef<Record<string, Window | null>>({});
   const autoRunAttempted = useRef<Set<string>>(new Set());
   const inFlight = useRef(false);
 
@@ -304,9 +313,9 @@ export const AuthorApp: React.FC = () => {
       const player = serverData.swfPlayers.get(swfId) || 'index';
       const port = serverData.config.port || '8080';
       const testPart = test ? `&test=${encodeURIComponent(test)}` : '';
-      return `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}${testPart}&testURL=${encodeURIComponent(player)}`;
+      return `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}${testPart}&testURL=${encodeURIComponent(player)}${sizeParams(swfMap.get(swfId))}`;
     },
-    [serverData]
+    [serverData, swfMap]
   );
 
   /**
@@ -350,10 +359,24 @@ export const AuthorApp: React.FC = () => {
         writePendingRecords(pendingRecords.current);
       }
 
-      // run in the preview modal at the SWF resolution
-      setPreview({ title: `${id} — Run Test`, url: builtPlayerUrl(id, 'active'), swfId: id });
-      showToast(`New baseline ${result.name} for ${id}: running it once in the built player.`);
-      startPolling();
+      const url = builtPlayerUrl(id, 'active');
+      const recordWin = recordWindows.current[id];
+      delete recordWindows.current[id];
+      if (recordWin && !recordWin.closed) {
+        // reuse the Record Away tab, so no popup blocker is involved
+        recordWin.location.href = url;
+        showToast(`New baseline ${result.name} for ${id}: running it once in the built player.`);
+        startPolling();
+      } else if (!recordWin) {
+        const win = window.open(url, '_blank');
+        if (win) {
+          showToast(`New baseline ${result.name} for ${id}: running it once in the built player.`);
+          startPolling();
+        } else {
+          showToast(`New baseline ${result.name} for ${id}: the browser blocked the automatic run. Use Run Test.`);
+        }
+      }
+      // a closed Record Away tab means the user stopped, so don't run
     }
   }, [rows, serverData, manifest, builtPlayerUrl, showToast, startPolling]);
 
@@ -363,19 +386,25 @@ export const AuthorApp: React.FC = () => {
     startPolling();
   };
 
-  // Record Away opens in the preview modal so the iframe renders at the SWF resolution
   const openAwayRecord = (swfId: string) => {
     if (!serverData) return;
-    setPreview({ title: `${swfId} — Record Away`, url: builtPlayerUrl(swfId), swfId });
+    const win = window.open(builtPlayerUrl(swfId), '_blank');
+    if (!win) {
+      showToast('Popup blocked: allow popups for this page to open Record Away.');
+      return;
+    }
+    recordWindows.current[swfId] = win;
     markPendingRecord(swfId);
     showToast(`Opened Record Away for ${swfId}. Results refresh automatically.`);
   };
 
-  // Run Test opens in the preview modal so the iframe renders at the SWF resolution
   const openAwayRunTest = (swfId: string) => {
     if (!serverData) return;
-    const url = builtPlayerUrl(swfId, 'active');
-    setPreview({ title: `${swfId} — Run Test`, url, swfId });
+    const win = window.open(builtPlayerUrl(swfId, 'active'), '_blank');
+    if (!win) {
+      showToast('Popup blocked: allow popups for this page to open Run Test.');
+      return;
+    }
     startPolling();
     showToast(`Run Test: running ${swfId} against its active baseline in the built player. Results refresh automatically.`);
   };
@@ -675,7 +704,7 @@ export const AuthorApp: React.FC = () => {
                   error={null}
                   tab={tab}
                   onTabChange={setTab}
-                  onOpenPreview={(title, url) => setPreview({ title, url, swfId: displayTest.swfId })}
+                  onOpenPreview={(title, url) => setPreview({ title, url: url + sizeParams(swfMap.get(displayTest.swfId)) })}
                   onSelectTag={addTagFilter}
                   propertiesSection={
                     <SettingsEditor
@@ -726,7 +755,7 @@ export const AuthorApp: React.FC = () => {
               ) : displaySwf ? (
                 <SwfInspector
                   swf={displaySwf}
-                  onOpenPreview={(title, url) => setPreview({ title, url, swfId: displaySwf.id })}
+                  onOpenPreview={(title, url) => setPreview({ title, url: url + sizeParams(swfMap.get(displaySwf.id)) })}
                   onSelectTag={addTagFilter}
                   extraActions={
                     <>
@@ -767,13 +796,7 @@ export const AuthorApp: React.FC = () => {
       )}
 
       {preview && (
-        <PreviewModal
-          title={preview.title}
-          url={preview.url}
-          width={swfMap.get(preview.swfId)?.meta.width ?? null}
-          height={swfMap.get(preview.swfId)?.meta.height ?? null}
-          onClose={() => setPreview(null)}
-        />
+        <PreviewModal title={preview.title} url={preview.url} onClose={() => setPreview(null)} />
       )}
 
       {showLocalConfig && (

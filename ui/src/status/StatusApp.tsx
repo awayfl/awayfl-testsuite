@@ -34,6 +34,13 @@ import { fetchManifest, fetchTestDetail } from './dataLoader';
 import awayflLogoDark from '../shared/assets/awayfl-logo-dark.png';
 import awayflLogoLight from '../shared/assets/awayfl-logo-light.png';
 
+// optional w/h so the player wrapper doesn't have to read the SWF header
+function sizeParams(swf: SwfEntry | undefined): string {
+  const w = swf?.meta.width;
+  const h = swf?.meta.height;
+  return w && h && w > 0 && h > 0 ? `&w=${w}&h=${h}` : '';
+}
+
 export const StatusApp: React.FC = () => {
   const initialUrl = useMemo(() => readUrlState(), []);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -52,7 +59,7 @@ export const StatusApp: React.FC = () => {
   const [detailError, setDetailError] = useState<string | null>(null);
   // which test the loaded detail (and its history) belongs to, so switching tests never shows the previous test's history
   const [detailOwner, setDetailOwner] = useState<string | null>(null);
-  const [preview, setPreview] = useState<{ title: string; url: string; swfId: string } | null>(null);
+  const [preview, setPreview] = useState<{ title: string; url: string } | null>(null);
   const [desktopListOpen, setDesktopListOpen] = useState(true);
 
   useEffect(() => {
@@ -337,13 +344,13 @@ export const StatusApp: React.FC = () => {
               error={detailError}
               tab={tab === 'source' ? 'overview' : tab}
               onTabChange={setTab}
-              onOpenPreview={(title, url) => setPreview({ title, url, swfId: displayTest.swfId })}
+              onOpenPreview={(title, url) => setPreview({ title, url: url + sizeParams(swfMap.get(displayTest.swfId)) })}
               onSelectTag={(tg) => setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))}
             />
           ) : displaySwf ? (
             <SwfInspector
               swf={displaySwf}
-              onOpenPreview={(title, url) => setPreview({ title, url, swfId: displaySwf.id })}
+              onOpenPreview={(title, url) => setPreview({ title, url: url + sizeParams(swfMap.get(displaySwf.id)) })}
               onSelectTag={(tg) => setFilters((prev) => ({ ...prev, tags: prev.tags.includes(tg) ? prev.tags : [...prev.tags, tg] }))}
             />
           ) : !isNarrow ? (
@@ -358,13 +365,7 @@ export const StatusApp: React.FC = () => {
       </div>
 
       {preview && (
-        <PreviewModal
-          title={preview.title}
-          url={preview.url}
-          width={swfMap.get(preview.swfId)?.meta.width ?? null}
-          height={swfMap.get(preview.swfId)?.meta.height ?? null}
-          onClose={() => setPreview(null)}
-        />
+        <PreviewModal title={preview.title} url={preview.url} onClose={() => setPreview(null)} />
       )}
     </div>
   );
