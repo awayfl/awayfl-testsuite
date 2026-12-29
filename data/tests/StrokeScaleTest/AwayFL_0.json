@@ -29,8 +29,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/29/2026, 10:26:12 PM",
-		"durationMs": 879,
+		"date": "12/29/2026, 11:30:45 PM",
+		"durationMs": 990,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -131,6 +131,15 @@
 	],
 	"preview": "player/index.html?swf=StrokeScaleTest",
 	"history": [
+		{
+			"commit": "a83319f",
+			"date": "2026-12-29T23:31:04+01:00",
+			"version": "v0.0.16",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
 		{
 			"commit": "2018b05",
 			"date": "2026-12-29T22:26:32+01:00",

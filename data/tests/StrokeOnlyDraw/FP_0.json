@@ -28,8 +28,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/29/2026, 10:26:11 PM",
-		"durationMs": 441,
+		"date": "12/29/2026, 11:30:44 PM",
+		"durationMs": 511,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -89,6 +89,16 @@
 	"preview": "player/index.html?swf=StrokeOnlyDraw",
 	"message": " frame 0 310 pixels in snapshot 0 do not match ",
 	"history": [
+		{
+			"commit": "a83319f",
+			"date": "2026-12-29T23:31:04+01:00",
+			"version": "v0.0.16",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 310 pixels in snapshot 0 do not match"
+		},
 		{
 			"commit": "2018b05",
 			"date": "2026-12-29T22:26:32+01:00",

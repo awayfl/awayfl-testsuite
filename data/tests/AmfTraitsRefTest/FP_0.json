@@ -22,8 +22,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/29/2026, 10:24:35 PM",
-		"durationMs": 407,
+		"date": "12/29/2026, 11:29:04 PM",
+		"durationMs": 460,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -119,6 +119,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=AmfTraitsRefTest",
 	"history": [
+		{
+			"commit": "a83319f",
+			"date": "2026-12-29T23:31:04+01:00",
+			"version": "v0.0.16",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "2018b05",
 			"date": "2026-12-29T22:26:32+01:00",
