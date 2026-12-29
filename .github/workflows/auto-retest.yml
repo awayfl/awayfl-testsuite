@@ -89,6 +89,21 @@ jobs:
       - name: Bump version, update modules, run all tests and push
         run: npm version patch
 
+      # npm version patch already built the player into bin/.
+      # Pushes made with GITHUB_TOKEN don't trigger publish-pages.yml, so publish here.
+      - name: Build status UI
+        run: npm run build:status
+
+      - name: Build gh-pages bundle
+        run: node scripts/build-gh-pages.js --jest-results jest-results.json
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist-pages
+          publish_branch: gh-pages
+
       - name: Show module versions after update
         if: always()
         run: yarn list --pattern '@(awayfl|awayjs)/' --depth=0 || true
