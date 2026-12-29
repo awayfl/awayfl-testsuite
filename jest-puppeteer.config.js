@@ -14,6 +14,8 @@ module.exports = {
         defaultViewport: null,
         args: [
             '--window-size=1920,1080',
+            // sound tests need a running AudioContext
+            '--autoplay-policy=no-user-gesture-required',
             ...linuxArgs,
         ],
     },
