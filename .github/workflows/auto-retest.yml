@@ -1,0 +1,94 @@
+name: Auto retest on module update
+
+on:
+  repository_dispatch:
+    types: [away-module-updated]
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "npm package that was updated, e.g. @awayfl/swf-loader (optional)"
+        required: false
+        type: string
+      version:
+        description: "Published version to wait for on npm (optional)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+# Releases of several modules at once queue up and run one after another,
+# so their version commits and pushes to master never collide.
+concurrency:
+  group: testsuite-auto-retest
+  cancel-in-progress: false
+
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          # full history and tags: test history is read from git commits and npm version patch tags
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Install Chrome libraries for Puppeteer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 \
+            libpango-1.0-0 libcairo2 libasound2t64 libatspi2.0-0t64 fonts-liberation
+
+      - name: Configure git
+        run: |
+          git config user.name "roncarbot"
+          git config user.email "ron.carbot@awaystudios.com"
+          # actions/checkout leaves a detached HEAD; postversion runs a plain "git push",
+          # which needs to be on master tracking origin/master
+          git checkout -B master origin/master
+          git branch --set-upstream-to=origin/master master
+
+      - name: Wait for the published module on npm
+        env:
+          PKG: ${{ github.event.client_payload.package || inputs.package }}
+          VER: ${{ github.event.client_payload.version || inputs.version }}
+        run: |
+          if [ -z "$PKG" ] || [ -z "$VER" ]; then
+            echo "No package/version supplied; skipping the npm propagation wait."
+            exit 0
+          fi
+          # module postversion pushes to dev before "npm publish", so the dispatch can
+          # arrive before the new version is visible on the registry
+          for i in $(seq 1 19); do
+            found=$(npm view "$PKG@$VER" version 2>/dev/null || true)
+            if [ "$found" = "$VER" ]; then
+              echo "$PKG@$VER is available on npm."
+              exit 0
+            fi
+            echo "Waiting for $PKG@$VER on npm (attempt $i/19)..."
+            sleep 10
+          done
+          echo "::warning::$PKG@$VER was not visible on npm after about 3 minutes; continuing with the latest published versions."
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Show module versions before update
+        run: yarn list --pattern '@(awayfl|awayjs)/' --depth=0 || true
+
+      - name: Bump version, update modules, run all tests and push
+        run: npm version patch
+
+      - name: Show module versions after update
+        if: always()
+        run: yarn list --pattern '@(awayfl|awayjs)/' --depth=0 || true
