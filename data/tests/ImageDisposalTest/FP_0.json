@@ -1,0 +1,195 @@
+{
+	"schemaVersion": 1,
+	"id": "ImageDisposalTest/FP_0",
+	"swfId": "ImageDisposalTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 10,
+		"tags": [
+			"bitmaps",
+			"memory",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/23/2026, 2:08:16 PM",
+		"durationMs": 3541,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:25:10 PM",
+		"durationMs": 817,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 16,
+			"frameRate": 24,
+			"width": 1600,
+			"height": 900
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "IDT ready",
+					"tested": "IDT ready",
+					"match": true
+				},
+				{
+					"recorded": "IDT step 1 begin",
+					"tested": "IDT step 1 begin",
+					"match": true
+				},
+				{
+					"recorded": "IDT step 1",
+					"tested": "IDT step 1",
+					"match": true
+				},
+				{
+					"recorded": "IDT step 2 begin",
+					"tested": "IDT step 2 begin",
+					"match": true
+				},
+				{
+					"recorded": "IDT step 2",
+					"tested": "IDT step 2",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=ImageDisposalTest",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "6a50cbe",
+			"date": "2026-12-27T03:29:56-08:00",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "Enable filters and blend modes in TestPlayer, re-baseline filter tests, add BlendModesTest (#50)",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "bd1be1c",
+			"date": "2026-12-23T07:00:34-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.57",
+			"commitMessage": "Add collected project tests and FP/AFL baseline badges (#42)",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "bd1be1c",
+			"date": "2026-12-23T07:00:34-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.57",
+			"commitMessage": "Add collected project tests and FP/AFL baseline badges (#42)",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

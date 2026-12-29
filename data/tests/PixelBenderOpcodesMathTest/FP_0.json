@@ -1,0 +1,179 @@
+{
+	"schemaVersion": 1,
+	"id": "PixelBenderOpcodesMathTest/FP_0",
+	"swfId": "PixelBenderOpcodesMathTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 10,
+		"tags": [
+			"pixel_bender",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/24/2026, 11:12:42 PM",
+		"durationMs": 3000,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:25:20 PM",
+		"durationMs": 538,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 24,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "PASS arith_a add/sub/mul/div [12.0000,2.0000,15.0000,5.0000]",
+					"tested": "PASS arith_a add/sub/mul/div [12.0000,2.0000,15.0000,5.0000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS arith_b rcp/mod/min/max [0.2500,1.5000,3.0000,5.0000]",
+					"tested": "PASS arith_b rcp/mod/min/max [0.2500,1.5000,3.0000,5.0000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS arith_c step/abs/sign/pow [1.0000,3.5000,-1.0000,8.0000]",
+					"tested": "PASS arith_c step/abs/sign/pow [1.0000,3.5000,-1.0000,8.0000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS arith_d floor/ceil/fract/sqr [2.0000,3.0000,0.7500,3.0000]",
+					"tested": "PASS arith_d floor/ceil/fract/sqr [2.0000,3.0000,0.7500,3.0000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS trig_a sin/cos/tan/atan2 [0.4794,0.8776,0.5463,0.7854]",
+					"tested": "PASS trig_a sin/cos/tan/atan2 [0.4794,0.8776,0.5463,0.7854]",
+					"match": true
+				},
+				{
+					"recorded": "PASS exp_a exp/exp2/log/log2 [2.7183,8.0000,2.0000,3.0000]",
+					"tested": "PASS exp_a exp/exp2/log/log2 [2.7183,8.0000,2.0000,3.0000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS vec_a dot/len/dist/rsqr [16.0000,5.0000,3.0000,0.5000]",
+					"tested": "PASS vec_a dot/len/dist/rsqr [16.0000,5.0000,3.0000,0.5000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS vec_b cross/norm [1.0000,0.6000,0.8000,0.0000]",
+					"tested": "PASS vec_b cross/norm [1.0000,0.6000,0.8000,0.0000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS mat_a mmmul/vmmul/mvmul [23.0000,34.0000,8.0000,11.0000]",
+					"tested": "PASS mat_a mmmul/vmmul/mvmul [23.0000,34.0000,8.0000,11.0000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS conv_a ftoi/itof/ftob [4.0000,2.0000,1.0000,0.0000]",
+					"tested": "PASS conv_a ftoi/itof/ftob [4.0000,2.0000,1.0000,0.0000]",
+					"match": true
+				},
+				{
+					"recorded": "DONE",
+					"tested": "DONE",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=PixelBenderOpcodesMathTest",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

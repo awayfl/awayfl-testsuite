@@ -1,0 +1,201 @@
+{
+	"schemaVersion": 1,
+	"id": "StageMaskDrawTest/AwayFL_0",
+	"swfId": "StageMaskDrawTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": false,
+		"snapShotFrames": 4,
+		"stopRecAfterFrame": 6,
+		"tags": [
+			"masks",
+			"bitmapdata_draw",
+			"stage_rendering",
+			"pixel_matching"
+		],
+		"baseline": "AwayFL_0"
+	},
+	"recorded": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 9:43:46 PM",
+		"durationMs": 1220,
+		"swfInfos": {
+			"frameRate": 24,
+			"swfVersion": 16,
+			"asVersion": 3,
+			"width": 999,
+			"height": 620
+		}
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:26:06 PM",
+		"durationMs": 730,
+		"swfInfos": {
+			"frameRate": 24,
+			"swfVersion": 16,
+			"asVersion": 3,
+			"width": 999,
+			"height": 620
+		}
+	},
+	"swfInfos": {
+		"recorded": {
+			"frameRate": 24,
+			"swfVersion": 16,
+			"asVersion": 3,
+			"width": 999,
+			"height": 620
+		},
+		"tested": {
+			"frameRate": 24,
+			"swfVersion": 16,
+			"asVersion": 3,
+			"width": 999,
+			"height": 620
+		},
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 16,
+			"frameRate": 24,
+			"width": 999,
+			"height": 620
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 3,
+			"testedFrameIdx": 3,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "AWAYFLTEST SNAPSHOT 0",
+					"tested": "AWAYFLTEST SNAPSHOT 0",
+					"match": true,
+					"snapshot": 0
+				}
+			]
+		}
+	],
+	"snapshots": [
+		{
+			"index": 0,
+			"frameIdx": 3,
+			"baseline": "data/tests/StageMaskDrawTest/AwayFL_0/recordetSnapshot_0.png",
+			"actual": "data/tests/StageMaskDrawTest/AwayFL_0/testSnapshot_0.png",
+			"diff": null,
+			"status": "passed"
+		}
+	],
+	"preview": "player/index.html?swf=StageMaskDrawTest",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "f273c71",
+			"date": "2026-12-29T13:23:46-08:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "Set SWF stage size to fit test content and add -default-size to the test template (#56)",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "bd1be1c",
+			"date": "2026-12-23T07:00:34-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.57",
+			"commitMessage": "Add collected project tests and FP/AFL baseline badges (#42)",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		}
+	]
+}

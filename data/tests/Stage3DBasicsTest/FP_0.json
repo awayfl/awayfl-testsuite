@@ -1,0 +1,203 @@
+{
+	"schemaVersion": 1,
+	"id": "Stage3DBasicsTest/FP_0",
+	"swfId": "Stage3DBasicsTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 10,
+		"tags": [
+			"stage3d",
+			"display3d",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/23/2026, 3:39:40 PM",
+		"durationMs": 3003,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:25:58 PM",
+		"durationMs": 449,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 24,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "stage3Ds len=4 fixed=false",
+					"tested": "stage3Ds len=4 fixed=false",
+					"match": true
+				},
+				{
+					"recorded": "s3d init x=0 y=0 visible=true",
+					"tested": "s3d init x=0 y=0 visible=true",
+					"match": true
+				},
+				{
+					"recorded": "s3d moved x=4 y=8",
+					"tested": "s3d moved x=4 y=8",
+					"match": true
+				},
+				{
+					"recorded": "ctx created=true",
+					"tested": "ctx created=true",
+					"match": true
+				},
+				{
+					"recorded": "bb=256x256",
+					"tested": "bb=256x256",
+					"match": true
+				},
+				{
+					"recorded": "quad corner=0x00ff00 center=0xff0000",
+					"tested": "quad corner=0x00ff00 center=0xff0000",
+					"match": true
+				},
+				{
+					"recorded": "scissorClear out=0x0000ff in=0x0000ff",
+					"tested": "scissorClear out=0x0000ff in=0x0000ff",
+					"match": true
+				},
+				{
+					"recorded": "scissorDraw out=0x0000ff in=0xff0000",
+					"tested": "scissorDraw out=0x0000ff in=0xff0000",
+					"match": true
+				},
+				{
+					"recorded": "tex top=0xffff00 bot=0x0000ff",
+					"tested": "tex top=0xffff00 bot=0x0000ff",
+					"match": true
+				},
+				{
+					"recorded": "rectTex=0x00ffff",
+					"tested": "rectTex=0x00ffff",
+					"match": true
+				},
+				{
+					"recorded": "rtt top=0xff0000 bot=0x0000ff",
+					"tested": "rtt top=0xff0000 bot=0x0000ff",
+					"match": true
+				},
+				{
+					"recorded": "DONE",
+					"tested": "DONE",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=Stage3DBasicsTest",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

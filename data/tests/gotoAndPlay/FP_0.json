@@ -1,0 +1,170 @@
+{
+	"schemaVersion": 1,
+	"id": "gotoAndPlay/FP_0",
+	"swfId": "gotoAndPlay",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 10,
+		"tags": [
+			"order_of_execution",
+			"timeline_playhead"
+		]
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "09/07/2020, 18:51:58",
+		"durationMs": 2633,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:26:24 PM",
+		"durationMs": 310,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 15,
+			"frameRate": 24,
+			"width": 550,
+			"height": 400
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "Frame1 start",
+					"tested": "Frame1 start",
+					"match": true
+				},
+				{
+					"recorded": "mc1 - frame 2",
+					"tested": "mc1 - frame 2",
+					"match": true
+				},
+				{
+					"recorded": "Frame1 end",
+					"tested": "Frame1 end",
+					"match": true
+				},
+				{
+					"recorded": "frame2",
+					"tested": "frame2",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=gotoAndPlay",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "df40ff8",
+			"date": "2026-12-22T18:30:32-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.56",
+			"commitMessage": "Add React status and authoring UIs to the testsuite package (#41)",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

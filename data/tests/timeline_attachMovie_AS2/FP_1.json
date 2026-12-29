@@ -1,0 +1,190 @@
+{
+	"schemaVersion": 1,
+	"id": "timeline_attachMovie_AS2/FP_1",
+	"swfId": "timeline_attachMovie_AS2",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 0,
+		"tags": [
+			"display_list",
+			"timeline_playhead"
+		]
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "21/07/2020, 18:01:40",
+		"durationMs": 4995,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:26:31 PM",
+		"durationMs": 4480,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 2,
+			"swfVersion": 8,
+			"frameRate": 24,
+			"width": 550,
+			"height": 400
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "original gameDepth -16383",
+					"tested": "original gameDepth -16383",
+					"match": true
+				},
+				{
+					"recorded": "new gameDepth -16383",
+					"tested": "new gameDepth -16383",
+					"match": true
+				},
+				{
+					"recorded": "original gameDepth -16383",
+					"tested": "original gameDepth -16383",
+					"match": true
+				},
+				{
+					"recorded": "new gameDepth -16383",
+					"tested": "new gameDepth -16383",
+					"match": true
+				},
+				{
+					"recorded": "original gameDepth -16383",
+					"tested": "original gameDepth -16383",
+					"match": true
+				},
+				{
+					"recorded": "new gameDepth -16383",
+					"tested": "new gameDepth -16383",
+					"match": true
+				},
+				{
+					"recorded": "original gameDepth -16383",
+					"tested": "original gameDepth -16383",
+					"match": true
+				},
+				{
+					"recorded": "new gameDepth -16383",
+					"tested": "new gameDepth -16383",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=timeline_attachMovie_AS2",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "FP_1",
+			"result": "success"
+		},
+		{
+			"commit": "df40ff8",
+			"date": "2026-12-22T18:30:32-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.56",
+			"commitMessage": "Add React status and authoring UIs to the testsuite package (#41)",
+			"baseline": "FP_1",
+			"result": "success"
+		}
+	]
+}

@@ -1,0 +1,243 @@
+{
+	"schemaVersion": 1,
+	"id": "TextFieldAppendTextTest/FP_0",
+	"swfId": "TextFieldAppendTextTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 10,
+		"tags": [
+			"text",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/24/2026, 11:54:27 PM",
+		"durationMs": 6039,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:26:15 PM",
+		"durationMs": 397,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 24,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "2lines numLinesMatch=true",
+					"tested": "2lines numLinesMatch=true",
+					"match": true
+				},
+				{
+					"recorded": "2lines textMatch=true",
+					"tested": "2lines textMatch=true",
+					"match": true
+				},
+				{
+					"recorded": "2lines l0=Line1",
+					"tested": "2lines l0=Line1",
+					"match": true
+				},
+				{
+					"recorded": "2lines l1=Line2",
+					"tested": "2lines l1=Line2",
+					"match": true
+				},
+				{
+					"recorded": "2lines off0=0 off1Gt0=true",
+					"tested": "2lines off0=0 off1Gt0=true",
+					"match": true
+				},
+				{
+					"recorded": "2lines metricsOk=true",
+					"tested": "2lines metricsOk=true",
+					"match": true
+				},
+				{
+					"recorded": "3lines numLinesMatch=true",
+					"tested": "3lines numLinesMatch=true",
+					"match": true
+				},
+				{
+					"recorded": "3lines l2=Line3",
+					"tested": "3lines l2=Line3",
+					"match": true
+				},
+				{
+					"recorded": "noNl l0=Hello World numLines=1",
+					"tested": "noNl l0=Hello World numLines=1",
+					"match": true
+				},
+				{
+					"recorded": "cr l0=CR1 l1=CR2",
+					"tested": "cr l0=CR1 l1=CR2",
+					"match": true
+				},
+				{
+					"recorded": "empty text=FromEmpty l0=FromEmpty",
+					"tested": "empty text=FromEmpty l0=FromEmpty",
+					"match": true
+				},
+				{
+					"recorded": "plus l0=Plus1 l1=Plus2",
+					"tested": "plus l0=Plus1 l1=Plus2",
+					"match": true
+				},
+				{
+					"recorded": "draw row1=true row2=true",
+					"tested": "draw row1=true row2=true",
+					"match": true
+				},
+				{
+					"recorded": "appendCR numLines=2 length=6",
+					"tested": "appendCR numLines=2 length=6",
+					"match": true
+				},
+				{
+					"recorded": "appendLF numLines=2 length=6",
+					"tested": "appendLF numLines=2 length=6",
+					"match": true
+				},
+				{
+					"recorded": "appendCRLF numLines=3 length=4",
+					"tested": "appendCRLF numLines=3 length=4",
+					"match": true
+				},
+				{
+					"recorded": "emptyAppendLF numLines=2 length=2",
+					"tested": "emptyAppendLF numLines=2 length=2",
+					"match": true
+				},
+				{
+					"recorded": "entity gt text=E1&gt;E2 length=8 line=E1&gt;E2",
+					"tested": "entity gt text=E1&gt;E2 length=8 line=E1&gt;E2",
+					"match": true
+				},
+				{
+					"recorded": "entity apos text=E1&apos;E2 length=10",
+					"tested": "entity apos text=E1&apos;E2 length=10",
+					"match": true
+				},
+				{
+					"recorded": "appendNull threw=true",
+					"tested": "appendNull threw=true",
+					"match": true
+				},
+				{
+					"recorded": "appendUndefined threw=true",
+					"tested": "appendUndefined threw=true",
+					"match": true
+				},
+				{
+					"recorded": "DONE",
+					"tested": "DONE",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=TextFieldAppendTextTest",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

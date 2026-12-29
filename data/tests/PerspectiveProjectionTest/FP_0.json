@@ -1,0 +1,259 @@
+{
+	"schemaVersion": 1,
+	"id": "PerspectiveProjectionTest/FP_0",
+	"swfId": "PerspectiveProjectionTest",
+	"status": "failed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 5,
+		"tags": [
+			"geom",
+			"perspective",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/23/2026, 2:06:30 PM",
+		"durationMs": 3542,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:25:18 PM",
+		"durationMs": 335,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 16,
+			"frameRate": 24,
+			"width": 550,
+			"height": 400
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": false,
+			"messages": [
+				{
+					"recorded": "1 root: fov=55 fl=528.27 pc=(275,200)",
+					"tested": "1 root: fov=55 fl=528.27 pc=(275,200)",
+					"match": true
+				},
+				{
+					"recorded": "2 same ref: false",
+					"tested": "2 same ref: true",
+					"match": false
+				},
+				{
+					"recorded": "3 root after set: fov=74.265 fl=363.186 pc=(275,200)",
+					"tested": "3 root after set: fov=74.265 fl=363.186 pc=(275,200)",
+					"match": true
+				},
+				{
+					"recorded": "4 old ref: fov=74.265 fl=363.186 pc=(275,200)",
+					"tested": "4 old ref: fov=74.265 fl=363.186 pc=(275,200)",
+					"match": true
+				},
+				{
+					"recorded": "5 child: null",
+					"tested": "5 child: null",
+					"match": true
+				},
+				{
+					"recorded": "6 new: fov=55 fl=480.246 pc=(250,250)",
+					"tested": "6 new: fov=55 fl=480.246 pc=(250,250)",
+					"match": true
+				},
+				{
+					"recorded": "7 new fl=1000: fov=28.072 fl=1000 pc=(250,250)",
+					"tested": "7 new fl=1000: fov=28.072 fl=1000 pc=(250,250)",
+					"match": true
+				},
+				{
+					"recorded": "8 new fov=90: fov=90 fl=250 pc=(250,250)",
+					"tested": "8 new fov=90: fov=90 fl=250 pc=(250,250)",
+					"match": true
+				},
+				{
+					"recorded": "9 child set: fov=90 fl=275 pc=(250,250) same=false",
+					"tested": "9 child set: fov=90 fl=275 pc=(250,250) same=false",
+					"match": true
+				},
+				{
+					"recorded": "10 child after n change: fov=90 fl=275 pc=(250,250)",
+					"tested": "10 child after n change: fov=90 fl=275 pc=(250,250)",
+					"match": true
+				},
+				{
+					"recorded": "11 pc copy: (250,250)",
+					"tested": "11 pc copy: (250,250)",
+					"match": true
+				},
+				{
+					"recorded": "12 toMatrix3D: 363.186,0,0,0,0,363.186,0,0,0,0,1,1,0,0,0,0",
+					"tested": "12 toMatrix3D: 363.186,0,0,0,0,363.186,0,0,0,0,1,1,0,0,0,0",
+					"match": true
+				},
+				{
+					"recorded": "13 child null: null",
+					"tested": "13 child null: null",
+					"match": true
+				},
+				{
+					"recorded": "14 off-stage set: fov=30 fl=1026.314 pc=(250,250)",
+					"tested": "14 off-stage set: fov=30 fl=1026.314 pc=(250,250)",
+					"match": true
+				},
+				{
+					"recorded": "15 off-stage then added: fov=30 fl=1026.314 pc=(250,250)",
+					"tested": "15 off-stage then added: fov=30 fl=1026.314 pc=(250,250)",
+					"match": true
+				},
+				{
+					"recorded": "16 root fl=400: fov=69.017 fl=400 pc=(275,200)",
+					"tested": "16 root fl=400: fov=69.017 fl=400 pc=(275,200)",
+					"match": true
+				},
+				{
+					"recorded": "17 root set n: fov=30 fl=1026.314 pc=(250,250)",
+					"tested": "17 root set n: fov=30 fl=1026.314 pc=(250,250)",
+					"match": true
+				},
+				{
+					"recorded": "18 root null: fov=55 fl=528.27 pc=(275,200)",
+					"tested": "18 root null: fov=55 fl=528.27 pc=(275,200)",
+					"match": true
+				},
+				{
+					"recorded": "DONE passed=0 failed=0",
+					"tested": "DONE passed=0 failed=0",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=PerspectiveProjectionTest",
+	"message": "messages 1 for frame 0 does not match",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 1 for frame 0 does not match"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 1 for frame 0 does not match"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "bd1be1c",
+			"date": "2026-12-23T07:00:34-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.57",
+			"commitMessage": "Add collected project tests and FP/AFL baseline badges (#42)",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		}
+	]
+}

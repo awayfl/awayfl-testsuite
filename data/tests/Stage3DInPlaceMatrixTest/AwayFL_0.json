@@ -1,0 +1,173 @@
+{
+	"schemaVersion": 1,
+	"id": "Stage3DInPlaceMatrixTest/AwayFL_0",
+	"swfId": "Stage3DInPlaceMatrixTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 10,
+		"tags": [
+			"stage3d",
+			"traces"
+		],
+		"baseline": "AwayFL_0"
+	},
+	"recorded": {
+		"player": "awayflplayer",
+		"date": "12/24/2026, 11:55:14 PM",
+		"durationMs": 1141,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:26:01 PM",
+		"durationMs": 469,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 24,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "m33 const=0x0000ff",
+					"tested": "m33 const=0x0000ff",
+					"match": true
+				},
+				{
+					"recorded": "m33 temp=0x0000ff",
+					"tested": "m33 temp=0x0000ff",
+					"match": true
+				},
+				{
+					"recorded": "m43 const=0x0000ff",
+					"tested": "m43 const=0x0000ff",
+					"match": true
+				},
+				{
+					"recorded": "m44 const=0x0000ff",
+					"tested": "m44 const=0x0000ff",
+					"match": true
+				},
+				{
+					"recorded": "m33 defaultMask=0x0000ff",
+					"tested": "m33 defaultMask=0x0000ff",
+					"match": true
+				},
+				{
+					"recorded": "m43 defaultMask=0x0000ff",
+					"tested": "m43 defaultMask=0x0000ff",
+					"match": true
+				},
+				{
+					"recorded": "m33 op defaultMask=0x000000",
+					"tested": "m33 op defaultMask=0x000000",
+					"match": true
+				},
+				{
+					"recorded": "DONE",
+					"tested": "DONE",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=Stage3DInPlaceMatrixTest",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		}
+	]
+}

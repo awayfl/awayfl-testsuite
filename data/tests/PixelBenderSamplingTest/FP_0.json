@@ -1,0 +1,199 @@
+{
+	"schemaVersion": 1,
+	"id": "PixelBenderSamplingTest/FP_0",
+	"swfId": "PixelBenderSamplingTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 10,
+		"tags": [
+			"pixel_bender",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/25/2026, 12:40:00 AM",
+		"durationMs": 3000,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:25:21 PM",
+		"durationMs": 512,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 24,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "PASS texn center (0.5,0.5) [0.000,0.000,0.000,1.000]",
+					"tested": "PASS texn center (0.5,0.5) [0.000,0.000,0.000,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texn center (1.5,0.5) [1.000,0.500,0.250,1.000]",
+					"tested": "PASS texn center (1.5,0.5) [1.000,0.500,0.250,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texn frac (0.75,0.5) [0.000,0.000,0.000,1.000]",
+					"tested": "PASS texn frac (0.75,0.5) [0.000,0.000,0.000,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texn vec oob (-1,0.5) [0.000,0.000,0.000,1.000]",
+					"tested": "PASS texn vec oob (-1,0.5) [0.000,0.000,0.000,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texn vec oob (5,0.5) [1.000,0.500,0.250,1.000]",
+					"tested": "PASS texn vec oob (5,0.5) [1.000,0.500,0.250,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texb center (0.5,0.5) [0.000,0.000,0.000,1.000]",
+					"tested": "PASS texb center (0.5,0.5) [0.000,0.000,0.000,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texb mid (1.0,0.5) [0.500,0.250,0.125,1.000]",
+					"tested": "PASS texb mid (1.0,0.5) [0.500,0.250,0.125,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texb frac (0.75,0.5) [0.250,0.125,0.063,1.000]",
+					"tested": "PASS texb frac (0.75,0.5) [0.250,0.125,0.063,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texb vec oob (-1,0.5) [0.000,0.000,0.000,1.000]",
+					"tested": "PASS texb vec oob (-1,0.5) [0.000,0.000,0.000,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texn bmp oob (-1,0.5) [1.000,0.000,0.000,1.000]",
+					"tested": "PASS texn bmp oob (-1,0.5) [1.000,0.000,0.000,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texb bmp oob (5,0.5) [0.000,1.000,0.000,1.000]",
+					"tested": "PASS texb bmp oob (5,0.5) [0.000,1.000,0.000,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS multi 1/2/3/4ch [0.100,0.300,0.600,1.000]",
+					"tested": "PASS multi 1/2/3/4ch [0.100,0.300,0.600,1.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texn 1ch into f1.g [0.000,0.750,0.000,0.000]",
+					"tested": "PASS texn 1ch into f1.g [0.000,0.750,0.000,0.000]",
+					"match": true
+				},
+				{
+					"recorded": "PASS texn 4ch into f1.ba [0.000,0.000,0.100,0.200]",
+					"tested": "PASS texn 4ch into f1.ba [0.000,0.000,0.100,0.200]",
+					"match": true
+				},
+				{
+					"recorded": "DONE",
+					"tested": "DONE",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=PixelBenderSamplingTest",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

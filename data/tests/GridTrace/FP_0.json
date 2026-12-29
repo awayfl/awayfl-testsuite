@@ -1,0 +1,226 @@
+{
+	"schemaVersion": 1,
+	"id": "GridTrace/FP_0",
+	"swfId": "GridTrace",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 10,
+		"tags": [
+			"shapes",
+			"lines",
+			"text"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/23/2026, 2:07:05 PM",
+		"durationMs": 3541,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:25:04 PM",
+		"durationMs": 431,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 16,
+			"frameRate": 24,
+			"width": 550,
+			"height": 400
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "cell 0 row 0 col 0 color #e53935",
+					"tested": "cell 0 row 0 col 0 color #e53935",
+					"match": true
+				},
+				{
+					"recorded": "cell 1 row 0 col 1 color #fb8c00",
+					"tested": "cell 1 row 0 col 1 color #fb8c00",
+					"match": true
+				},
+				{
+					"recorded": "cell 2 row 0 col 2 color #fdd835",
+					"tested": "cell 2 row 0 col 2 color #fdd835",
+					"match": true
+				},
+				{
+					"recorded": "cell 3 row 0 col 3 color #43a047",
+					"tested": "cell 3 row 0 col 3 color #43a047",
+					"match": true
+				},
+				{
+					"recorded": "cell 4 row 1 col 0 color #acc1",
+					"tested": "cell 4 row 1 col 0 color #acc1",
+					"match": true
+				},
+				{
+					"recorded": "cell 5 row 1 col 1 color #1e88e5",
+					"tested": "cell 5 row 1 col 1 color #1e88e5",
+					"match": true
+				},
+				{
+					"recorded": "cell 6 row 1 col 2 color #3949ab",
+					"tested": "cell 6 row 1 col 2 color #3949ab",
+					"match": true
+				},
+				{
+					"recorded": "cell 7 row 1 col 3 color #8e24aa",
+					"tested": "cell 7 row 1 col 3 color #8e24aa",
+					"match": true
+				},
+				{
+					"recorded": "cell 8 row 2 col 0 color #d81b60",
+					"tested": "cell 8 row 2 col 0 color #d81b60",
+					"match": true
+				},
+				{
+					"recorded": "cell 9 row 2 col 1 color #6d4c41",
+					"tested": "cell 9 row 2 col 1 color #6d4c41",
+					"match": true
+				},
+				{
+					"recorded": "cell 10 row 2 col 2 color #757575",
+					"tested": "cell 10 row 2 col 2 color #757575",
+					"match": true
+				},
+				{
+					"recorded": "cell 11 row 2 col 3 color #212121",
+					"tested": "cell 11 row 2 col 3 color #212121",
+					"match": true
+				},
+				{
+					"recorded": "grid done: 12 cells",
+					"tested": "grid done: 12 cells",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=GridTrace",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "bd1be1c",
+			"date": "2026-12-23T07:00:34-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.57",
+			"commitMessage": "Add collected project tests and FP/AFL baseline badges (#42)",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "df40ff8",
+			"date": "2026-12-22T18:30:32-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.56",
+			"commitMessage": "Add React status and authoring UIs to the testsuite package (#41)",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		}
+	]
+}

@@ -1,0 +1,191 @@
+{
+	"schemaVersion": 1,
+	"id": "Stage3DTriangleTest/AwayFL_0",
+	"swfId": "Stage3DTriangleTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": false,
+		"snapShotFrames": 3,
+		"stopRecAfterFrame": 4,
+		"tags": [
+			"stage3d",
+			"stage_rendering",
+			"pixel_matching"
+		],
+		"baseline": "AwayFL_0"
+	},
+	"recorded": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 9:31:44 PM",
+		"durationMs": 407,
+		"swfInfos": {
+			"frameRate": 24,
+			"swfVersion": 27,
+			"asVersion": 3,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:26:05 PM",
+		"durationMs": 544,
+		"swfInfos": {
+			"frameRate": 24,
+			"swfVersion": 27,
+			"asVersion": 3,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"swfInfos": {
+		"recorded": {
+			"frameRate": 24,
+			"swfVersion": 27,
+			"asVersion": 3,
+			"width": 256,
+			"height": 256
+		},
+		"tested": {
+			"frameRate": 24,
+			"swfVersion": 27,
+			"asVersion": 3,
+			"width": 256,
+			"height": 256
+		},
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 24,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 2,
+			"testedFrameIdx": 2,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "AWAYFLTEST SNAPSHOT 0",
+					"tested": "AWAYFLTEST SNAPSHOT 0",
+					"match": true,
+					"snapshot": 0
+				}
+			]
+		}
+	],
+	"snapshots": [
+		{
+			"index": 0,
+			"frameIdx": 2,
+			"baseline": "data/tests/Stage3DTriangleTest/AwayFL_0/recordetSnapshot_0.png",
+			"actual": "data/tests/Stage3DTriangleTest/AwayFL_0/testSnapshot_0.png",
+			"diff": null,
+			"status": "passed"
+		}
+	],
+	"preview": "player/index.html?swf=Stage3DTriangleTest",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "13da1d3",
+			"date": "2026-12-29T12:59:22-08:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "Guard snapshot size mismatch and scale preview/run-test iframes with CSS (#55)",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		}
+	]
+}

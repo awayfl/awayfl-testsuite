@@ -1,0 +1,330 @@
+{
+	"schemaVersion": 1,
+	"id": "frameconstructed/FP_1",
+	"swfId": "frameconstructed",
+	"status": "failed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 5,
+		"recordInput": true,
+		"recordMouseMove": true,
+		"snapShotOnMouseDown": true,
+		"snapShotOnMouseUP": false,
+		"tags": [
+			"order_of_execution",
+			"timeline_playhead"
+		]
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "17/07/2020, 02:18:53",
+		"durationMs": 2780,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:26:23 PM",
+		"durationMs": 955,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 15,
+			"frameRate": 24,
+			"width": 550,
+			"height": 400
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": false,
+			"messages": [
+				{
+					"recorded": "gotoAndPlay(2)",
+					"tested": "constructor start [object child1] [object MovieClip] c1",
+					"match": false
+				},
+				{
+					"recorded": "gotoAndPlay(2 - finished)",
+					"tested": "constructor child gotoAndStop(2)",
+					"match": false
+				},
+				{
+					"recorded": "constructor start [object child1] [object MovieClip] c1",
+					"tested": "constructor [object innerchild1] c1 innerChild1",
+					"match": false
+				},
+				{
+					"recorded": "constructor child gotoAndStop(2)",
+					"tested": "child_in_button",
+					"match": false
+				},
+				{
+					"recorded": "constructor [object innerchild1] c1 innerChild1",
+					"tested": "constructor CheatButton button_at_root",
+					"match": false
+				},
+				{
+					"recorded": "child_in_button",
+					"tested": "CheatButton gotoAndStop finished",
+					"match": false
+				},
+				{
+					"recorded": "constructor CheatButton button_at_root",
+					"tested": "frameConstructed [object child1] c1",
+					"match": false
+				},
+				{
+					"recorded": "frameConstructed [object child1] c1",
+					"tested": "stage frameConstructed [object child1] c1",
+					"match": false
+				},
+				{
+					"recorded": "stage frameConstructed [object child1] c1",
+					"tested": "frameConstructed [object innerchild1] innerChild1",
+					"match": false
+				},
+				{
+					"recorded": "frameConstructed [object innerchild1] innerChild1",
+					"tested": "child frame 2",
+					"match": false
+				},
+				{
+					"recorded": "child frame 2",
+					"tested": "exitFrame [object child1] c1 2",
+					"match": false
+				},
+				{
+					"recorded": "exitFrame [object child1] c1 2",
+					"tested": "exitFrame [object innerchild1] innerChild1 1",
+					"match": false
+				},
+				{
+					"recorded": "exitFrame [object innerchild1] innerChild1 1",
+					"tested": "constructor dynMC",
+					"match": false
+				},
+				{
+					"recorded": "CheatButton gotoAndStop finished",
+					"tested": "constructor child gotoAndStop(2) finished",
+					"match": false
+				},
+				{
+					"recorded": "frameConstructed [object child1] c1",
+					"tested": "constructor end [object child1] [object MovieClip] c1",
+					"match": false
+				},
+				{
+					"recorded": "stage frameConstructed [object child1] c1",
+					"tested": "child_in_button",
+					"match": false
+				},
+				{
+					"recorded": "frameConstructed [object innerchild1] innerChild1",
+					"tested": "constructor CheatButton button_child",
+					"match": false
+				},
+				{
+					"recorded": "exitFrame [object child1] c1 2",
+					"tested": "CheatButton gotoAndStop finished",
+					"match": false
+				},
+				{
+					"recorded": "exitFrame [object innerchild1] innerChild1 1",
+					"tested": "gotoAndPlay(2)",
+					"match": false
+				},
+				{
+					"recorded": "constructor dynMC",
+					"tested": "gotoAndPlay(2 - finished)",
+					"match": false
+				},
+				{
+					"recorded": "constructor child gotoAndStop(2) finished",
+					"tested": "enterFrame [object child1] c1 2",
+					"match": false
+				},
+				{
+					"recorded": "constructor end [object child1] [object MovieClip] c1",
+					"tested": "frameConstructed [object child1] c1",
+					"match": false
+				},
+				{
+					"recorded": "child_in_button",
+					"tested": "stage frameConstructed [object child1] c1",
+					"match": false
+				},
+				{
+					"recorded": "constructor CheatButton button_child",
+					"tested": "frameConstructed [object innerchild1] innerChild1",
+					"match": false
+				},
+				{
+					"recorded": "frameConstructed [object child1] c1",
+					"tested": "exitFrame [object child1] c1 2",
+					"match": false
+				},
+				{
+					"recorded": "stage frameConstructed [object child1] c1",
+					"tested": "exitFrame [object innerchild1] innerChild1 1",
+					"match": false
+				},
+				{
+					"recorded": "frameConstructed [object innerchild1] innerChild1",
+					"tested": "enterFrame [object child1] c1 2",
+					"match": false
+				},
+				{
+					"recorded": "exitFrame [object child1] c1 2",
+					"tested": "frameConstructed [object child1] c1",
+					"match": false
+				},
+				{
+					"recorded": "exitFrame [object innerchild1] innerChild1 1",
+					"tested": "stage frameConstructed [object child1] c1",
+					"match": false
+				},
+				{
+					"recorded": "CheatButton gotoAndStop finished",
+					"tested": "frameConstructed [object innerchild1] innerChild1",
+					"match": false
+				},
+				{
+					"recorded": "enterFrame [object child1] c1 2",
+					"tested": "exitFrame [object child1] c1 2",
+					"match": false
+				},
+				{
+					"recorded": "enterFrame [object child1] c1 2",
+					"tested": "exitFrame [object innerchild1] innerChild1 1",
+					"match": false
+				},
+				{
+					"recorded": "enterFrame [object child1] c1 2",
+					"tested": "enterFrame [object child1] c1 2",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=frameconstructed",
+	"message": "messages 0 for frame 0 does not match",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "FP_1",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
+		{
+			"commit": "df40ff8",
+			"date": "2026-12-22T18:30:32-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.56",
+			"commitMessage": "Add React status and authoring UIs to the testsuite package (#41)",
+			"baseline": "FP_1",
+			"result": "success"
+		}
+	]
+}

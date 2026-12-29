@@ -1,0 +1,224 @@
+{
+	"schemaVersion": 1,
+	"id": "PixelBenderMetadataTest/FP_0",
+	"swfId": "PixelBenderMetadataTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 10,
+		"tags": [
+			"pixel_bender",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/24/2026, 11:12:21 PM",
+		"durationMs": 3000,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:25:19 PM",
+		"durationMs": 329,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 24,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "PASS name (MetaTestKernel)",
+					"tested": "PASS name (MetaTestKernel)",
+					"match": true
+				},
+				{
+					"recorded": "PASS vendor (AwayFL)",
+					"tested": "PASS vendor (AwayFL)",
+					"match": true
+				},
+				{
+					"recorded": "PASS version (number:1)",
+					"tested": "PASS version (number:1)",
+					"match": true
+				},
+				{
+					"recorded": "PASS description (Metadata inspection test)",
+					"tested": "PASS description (Metadata inspection test)",
+					"match": true
+				},
+				{
+					"recorded": "INFO namespace=com.awayfl.test nameSpace=undefined",
+					"tested": "INFO namespace=com.awayfl.test nameSpace=undefined",
+					"match": true
+				},
+				{
+					"recorded": "PASS no _OutCoord",
+					"tested": "PASS no _OutCoord",
+					"match": true
+				},
+				{
+					"recorded": "PASS no dst",
+					"tested": "PASS no dst",
+					"match": true
+				},
+				{
+					"recorded": "PASS srcA is ShaderInput (4,0)",
+					"tested": "PASS srcA is ShaderInput (4,0)",
+					"match": true
+				},
+				{
+					"recorded": "PASS srcB is ShaderInput (3,1)",
+					"tested": "PASS srcB is ShaderInput (3,1)",
+					"match": true
+				},
+				{
+					"recorded": "PASS fVal meta (float idx=0 val=[0.5] def=[0.5])",
+					"tested": "PASS fVal meta (float idx=0 val=[0.5] def=[0.5])",
+					"match": true
+				},
+				{
+					"recorded": "INFO fVal.value=[0.5]",
+					"tested": "INFO fVal.value=[0.5]",
+					"match": true
+				},
+				{
+					"recorded": "PASS v2Val meta (float2 idx=1 def=[1,2])",
+					"tested": "PASS v2Val meta (float2 idx=1 def=[1,2])",
+					"match": true
+				},
+				{
+					"recorded": "PASS iVal meta (int idx=2 def=[7])",
+					"tested": "PASS iVal meta (int idx=2 def=[7])",
+					"match": true
+				},
+				{
+					"recorded": "PASS bVal meta (bool idx=3 def=[1])",
+					"tested": "PASS bVal meta (bool idx=3 def=[1])",
+					"match": true
+				},
+				{
+					"recorded": "INFO bVal.defaultValue=[1]",
+					"tested": "INFO bVal.defaultValue=[1]",
+					"match": true
+				},
+				{
+					"recorded": "PASS m2Val meta (matrix2x2 idx=4 def=[1,0,0,1])",
+					"tested": "PASS m2Val meta (matrix2x2 idx=4 def=[1,0,0,1])",
+					"match": true
+				},
+				{
+					"recorded": "PASS precisionHint default (full)",
+					"tested": "PASS precisionHint default (full)",
+					"match": true
+				},
+				{
+					"recorded": "PASS precisionHint set FAST (fast)",
+					"tested": "PASS precisionHint set FAST (fast)",
+					"match": true
+				},
+				{
+					"recorded": "PASS reassign data (AltKernel/AltVendor)",
+					"tested": "PASS reassign data (AltKernel/AltVendor)",
+					"match": true
+				},
+				{
+					"recorded": "DONE",
+					"tested": "DONE",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=PixelBenderMetadataTest",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

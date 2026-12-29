@@ -1,0 +1,329 @@
+{
+	"schemaVersion": 1,
+	"id": "PixelBenderShaderFillTest/FP_0",
+	"swfId": "PixelBenderShaderFillTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 10,
+		"tags": [
+			"pixel_bender",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/25/2026, 1:34:12 AM",
+		"durationMs": 3000,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:25:22 PM",
+		"durationMs": 677,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 24,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "rect 0,0 a=255 r=128 g=128 b=64",
+					"tested": "rect 0,0 a=255 r=128 g=128 b=64",
+					"match": true
+				},
+				{
+					"recorded": "rect 1,0 a=255 r=255 g=128 b=64",
+					"tested": "rect 1,0 a=255 r=255 g=128 b=64",
+					"match": true
+				},
+				{
+					"recorded": "rect 0,1 a=255 r=128 g=255 b=64",
+					"tested": "rect 0,1 a=255 r=128 g=255 b=64",
+					"match": true
+				},
+				{
+					"recorded": "outside a=0 r=0 g=0 b=0",
+					"tested": "outside a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "snap first a=255 r=0 g=255 b=0",
+					"tested": "snap first a=255 r=0 g=255 b=0",
+					"match": true
+				},
+				{
+					"recorded": "snap second a=255 r=0 g=0 b=255",
+					"tested": "snap second a=255 r=0 g=0 b=255",
+					"match": true
+				},
+				{
+					"recorded": "matrix 0,0 a=255 r=0 g=0 b=64",
+					"tested": "matrix 0,0 a=255 r=0 g=0 b=64",
+					"match": true
+				},
+				{
+					"recorded": "matrix 2,1 a=255 r=128 g=128 b=64",
+					"tested": "matrix 2,1 a=255 r=128 g=128 b=64",
+					"match": true
+				},
+				{
+					"recorded": "scale 0,0 a=255 r=64 g=64 b=64",
+					"tested": "scale 0,0 a=255 r=64 g=64 b=64",
+					"match": true
+				},
+				{
+					"recorded": "scale 1,0 a=255 r=191 g=64 b=64",
+					"tested": "scale 1,0 a=255 r=191 g=64 b=64",
+					"match": true
+				},
+				{
+					"recorded": "graphicsShaderFill a=255 r=255 g=255 b=0",
+					"tested": "graphicsShaderFill a=255 r=255 g=255 b=0",
+					"match": true
+				},
+				{
+					"recorded": "graphicsShaderFill outside a=0 r=0 g=0 b=0",
+					"tested": "graphicsShaderFill outside a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "triangle inside a=255 r=255 g=0 b=255",
+					"tested": "triangle inside a=255 r=255 g=0 b=255",
+					"match": true
+				},
+				{
+					"recorded": "triangle outside a=0 r=0 g=0 b=0",
+					"tested": "triangle outside a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "null shader id=2007 type=true",
+					"tested": "null shader id=2007 type=true",
+					"match": true
+				},
+				{
+					"recorded": "unclosed a=255 r=0 g=128 b=255",
+					"tested": "unclosed a=255 r=0 g=128 b=255",
+					"match": true
+				},
+				{
+					"recorded": "ellipse center a=255 r=255 g=0 b=0",
+					"tested": "ellipse center a=255 r=255 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "ellipse outside a=0 r=0 g=0 b=0",
+					"tested": "ellipse outside a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "roundrect center a=255 r=0 g=255 b=0",
+					"tested": "roundrect center a=255 r=0 g=255 b=0",
+					"match": true
+				},
+				{
+					"recorded": "roundrect corner a=0 r=0 g=0 b=0",
+					"tested": "roundrect corner a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "roundrectcomplex center a=255 r=0 g=0 b=255",
+					"tested": "roundrectcomplex center a=255 r=0 g=0 b=255",
+					"match": true
+				},
+				{
+					"recorded": "roundrectcomplex tl a=0 r=0 g=0 b=0",
+					"tested": "roundrectcomplex tl a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "wide path a=255 r=255 g=255 b=0",
+					"tested": "wide path a=255 r=255 g=255 b=0",
+					"match": true
+				},
+				{
+					"recorded": "wide path outside a=0 r=0 g=0 b=0",
+					"tested": "wide path outside a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "evenOdd inner a=0 r=0 g=0 b=0",
+					"tested": "evenOdd inner a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "evenOdd ring a=255 r=255 g=255 b=255",
+					"tested": "evenOdd ring a=255 r=255 g=255 b=255",
+					"match": true
+				},
+				{
+					"recorded": "nonZero inner a=255 r=255 g=255 b=255",
+					"tested": "nonZero inner a=255 r=255 g=255 b=255",
+					"match": true
+				},
+				{
+					"recorded": "nonZero ring a=255 r=255 g=255 b=255",
+					"tested": "nonZero ring a=255 r=255 g=255 b=255",
+					"match": true
+				},
+				{
+					"recorded": "overlap rects a=0 r=0 g=0 b=0",
+					"tested": "overlap rects a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "overlap rect only a=255 r=255 g=0 b=0",
+					"tested": "overlap rect only a=255 r=255 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "concentric inner a=0 r=0 g=0 b=0",
+					"tested": "concentric inner a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "concentric ring a=255 r=0 g=255 b=0",
+					"tested": "concentric ring a=255 r=0 g=255 b=0",
+					"match": true
+				},
+				{
+					"recorded": "omit ellipseHeight mid a=255 r=0 g=0 b=255",
+					"tested": "omit ellipseHeight mid a=255 r=0 g=0 b=255",
+					"match": true
+				},
+				{
+					"recorded": "omit ellipseHeight top a=255 r=0 g=0 b=255",
+					"tested": "omit ellipseHeight top a=255 r=0 g=0 b=255",
+					"match": true
+				},
+				{
+					"recorded": "elliptical 2,2 a=255 r=255 g=255 b=0",
+					"tested": "elliptical 2,2 a=255 r=255 g=255 b=0",
+					"match": true
+				},
+				{
+					"recorded": "elliptical 5,1 a=255 r=255 g=255 b=0",
+					"tested": "elliptical 5,1 a=255 r=255 g=255 b=0",
+					"match": true
+				},
+				{
+					"recorded": "elliptical 0,0 a=0 r=0 g=0 b=0",
+					"tested": "elliptical 0,0 a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "elliptical center a=255 r=255 g=255 b=0",
+					"tested": "elliptical center a=255 r=255 g=255 b=0",
+					"match": true
+				},
+				{
+					"recorded": "negative corner a=0 r=0 g=0 b=0",
+					"tested": "negative corner a=0 r=0 g=0 b=0",
+					"match": true
+				},
+				{
+					"recorded": "negative center a=255 r=255 g=0 b=255",
+					"tested": "negative center a=255 r=255 g=0 b=255",
+					"match": true
+				},
+				{
+					"recorded": "DONE",
+					"tested": "DONE",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=PixelBenderShaderFillTest",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

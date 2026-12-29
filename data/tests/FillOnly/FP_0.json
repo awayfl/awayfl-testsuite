@@ -1,0 +1,192 @@
+{
+	"schemaVersion": 1,
+	"id": "FillOnly/FP_0",
+	"swfId": "FillOnly",
+	"status": "failed",
+	"settings": {
+		"onlyTraces": false,
+		"snapShotFrames": 1,
+		"stopRecAfterFrame": 1,
+		"tags": [
+			"shapes",
+			"pixel_matching",
+			"stage_rendering"
+		]
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "2026-12-22T19:00:00.000Z",
+		"durationMs": 0,
+		"swfInfos": {
+			"frameRate": 24,
+			"swfVersion": 16,
+			"asVersion": 3,
+			"width": 550,
+			"height": 400
+		}
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:24:57 PM",
+		"durationMs": 376,
+		"swfInfos": {
+			"frameRate": 24,
+			"swfVersion": 16,
+			"asVersion": 3,
+			"width": 550,
+			"height": 400
+		}
+	},
+	"swfInfos": {
+		"recorded": {
+			"frameRate": 24,
+			"swfVersion": 16,
+			"asVersion": 3,
+			"width": 550,
+			"height": 400
+		},
+		"tested": {
+			"frameRate": 24,
+			"swfVersion": 16,
+			"asVersion": 3,
+			"width": 550,
+			"height": 400
+		},
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 16,
+			"frameRate": 24,
+			"width": 550,
+			"height": 400
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": false,
+			"messages": [
+				{
+					"recorded": "AWAYFLTEST SNAPSHOT 0",
+					"tested": "AWAYFLTEST SNAPSHOT 0#FAILED",
+					"match": false,
+					"snapshot": 0
+				}
+			]
+		}
+	],
+	"snapshots": [
+		{
+			"index": 0,
+			"frameIdx": 0,
+			"baseline": "data/tests/FillOnly/FP_0/recordetSnapshot_0.png",
+			"actual": "data/tests/FillOnly/FP_0/testSnapshot_0.png",
+			"diff": "data/tests/FillOnly/FP_0/screenshotDiff_0.png",
+			"status": "failed"
+		}
+	],
+	"preview": "player/index.html?swf=FillOnly",
+	"message": " frame 0 342 pixels in snapshot 0 do not match ",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 342 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 342 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 342 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 342 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 342 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 342 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 342 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 342 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 342 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 342 pixels in snapshot 0 do not match"
+		}
+	]
+}

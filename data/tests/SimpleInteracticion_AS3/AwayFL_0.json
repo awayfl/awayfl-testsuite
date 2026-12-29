@@ -1,0 +1,760 @@
+{
+	"schemaVersion": 1,
+	"id": "SimpleInteracticion_AS3/AwayFL_0",
+	"swfId": "SimpleInteracticion_AS3",
+	"status": "failed",
+	"settings": {
+		"onlyTraces": false,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 100,
+		"recordInput": true,
+		"recordMouseMove": true,
+		"snapShotOnMouseDown": true,
+		"snapShotOnMouseUP": false,
+		"tags": [
+			"mouse_touch_handling"
+		]
+	},
+	"recorded": {
+		"player": "awayflplayer",
+		"date": "13.7.2020, 03:31:06",
+		"durationMs": 5130,
+		"swfInfos": {
+			"frameRate": 24,
+			"swfVersion": 15,
+			"asVersion": 3,
+			"width": 550,
+			"height": 400
+		}
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:25:54 PM",
+		"durationMs": 4561,
+		"swfInfos": {
+			"frameRate": 24,
+			"swfVersion": 15,
+			"asVersion": 3,
+			"width": 550,
+			"height": 400
+		}
+	},
+	"swfInfos": {
+		"recorded": {
+			"frameRate": 24,
+			"swfVersion": 15,
+			"asVersion": 3,
+			"width": 550,
+			"height": 400
+		},
+		"tested": {
+			"frameRate": 24,
+			"swfVersion": 15,
+			"asVersion": 3,
+			"width": 550,
+			"height": 400
+		},
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 15,
+			"frameRate": 24,
+			"width": 550,
+			"height": 400
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 25,
+			"testedFrameIdx": 25,
+			"match": false,
+			"messages": [
+				{
+					"recorded": "AWAYFLTEST SNAPSHOT 0",
+					"tested": "AWAYFLTEST SNAPSHOT 0",
+					"match": true,
+					"snapshot": 0
+				},
+				{
+					"recorded": "clicked the button. circle.visible =  false",
+					"tested": null,
+					"match": false
+				}
+			]
+		},
+		{
+			"recordedFrameIdx": 49,
+			"testedFrameIdx": 49,
+			"match": false,
+			"messages": [
+				{
+					"recorded": "AWAYFLTEST SNAPSHOT 1",
+					"tested": "AWAYFLTEST SNAPSHOT 1",
+					"match": true,
+					"snapshot": 1
+				},
+				{
+					"recorded": "clicked the button. circle.visible =  true",
+					"tested": null,
+					"match": false
+				}
+			]
+		},
+		{
+			"recordedFrameIdx": 72,
+			"testedFrameIdx": 72,
+			"match": false,
+			"messages": [
+				{
+					"recorded": "AWAYFLTEST SNAPSHOT 2",
+					"tested": "AWAYFLTEST SNAPSHOT 2",
+					"match": true,
+					"snapshot": 2
+				},
+				{
+					"recorded": "clicked the button. circle.visible =  false",
+					"tested": null,
+					"match": false
+				}
+			]
+		},
+		{
+			"recordedFrameIdx": 98,
+			"testedFrameIdx": 98,
+			"match": false,
+			"messages": [
+				{
+					"recorded": "AWAYFLTEST SNAPSHOT 3",
+					"tested": "AWAYFLTEST SNAPSHOT 3",
+					"match": true,
+					"snapshot": 3
+				},
+				{
+					"recorded": "clicked the button. circle.visible =  true",
+					"tested": null,
+					"match": false
+				}
+			]
+		}
+	],
+	"snapshots": [
+		{
+			"index": 0,
+			"frameIdx": 25,
+			"baseline": "data/tests/SimpleInteracticion_AS3/AwayFL_0/recordetSnapshot_0.png",
+			"actual": "data/tests/SimpleInteracticion_AS3/AwayFL_0/testSnapshot_0.png",
+			"diff": null,
+			"status": "passed"
+		},
+		{
+			"index": 1,
+			"frameIdx": 49,
+			"baseline": "data/tests/SimpleInteracticion_AS3/AwayFL_0/recordetSnapshot_1.png",
+			"actual": "data/tests/SimpleInteracticion_AS3/AwayFL_0/testSnapshot_1.png",
+			"diff": null,
+			"status": "passed"
+		},
+		{
+			"index": 2,
+			"frameIdx": 72,
+			"baseline": "data/tests/SimpleInteracticion_AS3/AwayFL_0/recordetSnapshot_2.png",
+			"actual": "data/tests/SimpleInteracticion_AS3/AwayFL_0/testSnapshot_2.png",
+			"diff": null,
+			"status": "passed"
+		},
+		{
+			"index": 3,
+			"frameIdx": 98,
+			"baseline": "data/tests/SimpleInteracticion_AS3/AwayFL_0/recordetSnapshot_3.png",
+			"actual": "data/tests/SimpleInteracticion_AS3/AwayFL_0/testSnapshot_3.png",
+			"diff": null,
+			"status": "passed"
+		}
+	],
+	"preview": "player/index.html?swf=SimpleInteracticion_AS3",
+	"message": "number of messages for frame 0 does not match",
+	"events": {
+		"1": [
+			{
+				"type": "mouseover",
+				"screenX": 823,
+				"screenY": 547,
+				"clientX": 736,
+				"clientY": 386,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 823,
+				"screenY": 547,
+				"clientX": 736,
+				"clientY": 386,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"3": [
+			{
+				"type": "mousemove",
+				"screenX": 822,
+				"screenY": 547,
+				"clientX": 735,
+				"clientY": 386,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 821,
+				"screenY": 548,
+				"clientX": 734,
+				"clientY": 387,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"11": [
+			{
+				"type": "mousemove",
+				"screenX": 813,
+				"screenY": 548,
+				"clientX": 726,
+				"clientY": 387,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 796,
+				"screenY": 545,
+				"clientX": 709,
+				"clientY": 384,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"12": [
+			{
+				"type": "mousemove",
+				"screenX": 773,
+				"screenY": 541,
+				"clientX": 686,
+				"clientY": 380,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 751,
+				"screenY": 539,
+				"clientX": 664,
+				"clientY": 378,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 727,
+				"screenY": 532,
+				"clientX": 640,
+				"clientY": 371,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"13": [
+			{
+				"type": "mousemove",
+				"screenX": 708,
+				"screenY": 522,
+				"clientX": 621,
+				"clientY": 361,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 693,
+				"screenY": 513,
+				"clientX": 606,
+				"clientY": 352,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"14": [
+			{
+				"type": "mousemove",
+				"screenX": 680,
+				"screenY": 503,
+				"clientX": 593,
+				"clientY": 342,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 673,
+				"screenY": 494,
+				"clientX": 586,
+				"clientY": 333,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"15": [
+			{
+				"type": "mousemove",
+				"screenX": 667,
+				"screenY": 485,
+				"clientX": 580,
+				"clientY": 324,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 661,
+				"screenY": 477,
+				"clientX": 574,
+				"clientY": 316,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 658,
+				"screenY": 471,
+				"clientX": 571,
+				"clientY": 310,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"16": [
+			{
+				"type": "mousemove",
+				"screenX": 655,
+				"screenY": 469,
+				"clientX": 568,
+				"clientY": 308,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 652,
+				"screenY": 465,
+				"clientX": 565,
+				"clientY": 304,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"17": [
+			{
+				"type": "mousemove",
+				"screenX": 650,
+				"screenY": 463,
+				"clientX": 563,
+				"clientY": 302,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 649,
+				"screenY": 462,
+				"clientX": 562,
+				"clientY": 301,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 645,
+				"screenY": 459,
+				"clientX": 558,
+				"clientY": 298,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"18": [
+			{
+				"type": "mousemove",
+				"screenX": 642,
+				"screenY": 456,
+				"clientX": 555,
+				"clientY": 295,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 637,
+				"screenY": 454,
+				"clientX": 550,
+				"clientY": 293,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"19": [
+			{
+				"type": "mousemove",
+				"screenX": 633,
+				"screenY": 452,
+				"clientX": 546,
+				"clientY": 291,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 625,
+				"screenY": 449,
+				"clientX": 538,
+				"clientY": 288,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 619,
+				"screenY": 447,
+				"clientX": 532,
+				"clientY": 286,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"20": [
+			{
+				"type": "mousemove",
+				"screenX": 606,
+				"screenY": 443,
+				"clientX": 519,
+				"clientY": 282,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 598,
+				"screenY": 441,
+				"clientX": 511,
+				"clientY": 280,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"21": [
+			{
+				"type": "mousemove",
+				"screenX": 594,
+				"screenY": 441,
+				"clientX": 507,
+				"clientY": 280,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 590,
+				"screenY": 439,
+				"clientX": 503,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "mousemove",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"25": [
+			{
+				"type": "mousedown",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"26": [
+			{
+				"type": "mouseup",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "click",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"49": [
+			{
+				"type": "mousedown",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"52": [
+			{
+				"type": "mouseup",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "click",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"72": [
+			{
+				"type": "mousedown",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"74": [
+			{
+				"type": "mouseup",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "click",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"98": [
+			{
+				"type": "mousedown",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		],
+		"100": [
+			{
+				"type": "mouseup",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			},
+			{
+				"type": "click",
+				"screenX": 589,
+				"screenY": 439,
+				"clientX": 502,
+				"clientY": 278,
+				"ctrlKey": false,
+				"altKey": false,
+				"shiftKey": false
+			}
+		]
+	},
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "number of messages for frame 0 does not match"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "number of messages for frame 0 does not match"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "frame 0 597 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "frame 0 597 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "frame 0 597 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "frame 0 597 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "frame 0 597 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "frame 0 597 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "frame 0 597 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "frame 0 597 pixels in snapshot 0 do not match"
+		},
+		{
+			"commit": "df40ff8",
+			"date": "2026-12-22T18:30:32-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.56",
+			"commitMessage": "Add React status and authoring UIs to the testsuite package (#41)",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		}
+	]
+}

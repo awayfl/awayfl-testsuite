@@ -1,0 +1,188 @@
+{
+	"schemaVersion": 1,
+	"id": "MsaaDropTest/FP_0",
+	"swfId": "MsaaDropTest",
+	"status": "failed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 35,
+		"tags": [
+			"bitmaps",
+			"bitmapdata_draw",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/23/2026, 2:08:21 PM",
+		"durationMs": 4548,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/29/2026, 10:25:14 PM",
+		"durationMs": 1622,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 16,
+			"frameRate": 24,
+			"width": 1000,
+			"height": 620
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": false,
+			"messages": [
+				{
+					"recorded": "MSAA-PHASE drawn",
+					"tested": "MSAA-PHASE drawn",
+					"match": true
+				},
+				{
+					"recorded": "MSAA-PHASE modified",
+					"tested": "MSAA-PHASE modified",
+					"match": true
+				},
+				{
+					"recorded": "MSAA-RESULT a.center=0xFFFF0000 a.block=0xFF0000FF a.corner=0xFFFFFFFF b.center=0xFF00FF00 b.block=0xFF0000FF d.center=0xFFFF0000 d.block=0xFF0000FF d.corner=0xFF00FF00 c.center=0xFFFF0000 c.block=0xFF0000FF c.corner=0xFFFFFFFF",
+					"tested": "MSAA-RESULT a.center=0xFFFF0000 a.block=0xFF0000FF a.corner=0xFFFFFFFF b.center=0xFF00FF00 b.block=0xFF0000FF d.center=0xFFFF0000 d.block=0xFF0000FF d.corner=0xFFFFFFFF c.center=0xFFFF0000 c.block=0xFF0000FF c.corner=0xFFFFFFFF",
+					"match": false
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=MsaaDropTest",
+	"message": "messages 2 for frame 0 does not match",
+	"history": [
+		{
+			"commit": "2018b05",
+			"date": "2026-12-29T22:26:32+01:00",
+			"version": "v0.0.15",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		},
+		{
+			"commit": "7c52b57",
+			"date": "2026-12-29T22:01:53+01:00",
+			"version": "v0.0.14",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		},
+		{
+			"commit": "6c60c18",
+			"date": "2026-12-27T18:55:16+01:00",
+			"version": "v0.0.13",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		},
+		{
+			"commit": "9f2861c",
+			"date": "2026-12-27T18:26:22+01:00",
+			"version": "v0.0.12",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		},
+		{
+			"commit": "9d7f235",
+			"date": "2026-12-27T16:58:28+01:00",
+			"version": "v0.0.11",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		},
+		{
+			"commit": "ab61f00",
+			"date": "2026-12-27T11:32:21Z",
+			"version": "v0.0.10",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		},
+		{
+			"commit": "4a5022a",
+			"date": "2026-12-27T11:28:00Z",
+			"version": "v0.0.9",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		},
+		{
+			"commit": "38c13e8",
+			"date": "2026-12-27T10:13:15Z",
+			"version": "v0.0.8",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		},
+		{
+			"commit": "4994a9d",
+			"date": "2026-12-27T09:46:10Z",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		},
+		{
+			"commit": "9eb8a53",
+			"date": "2026-12-27T01:37:26-08:00",
+			"version": "v0.0.7",
+			"awayflVersion": "0.2.58",
+			"commitMessage": "Run all tests and commit results during npm version patch (#48)",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		},
+		{
+			"commit": "bd1be1c",
+			"date": "2026-12-23T07:00:34-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.57",
+			"commitMessage": "Add collected project tests and FP/AFL baseline badges (#42)",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "bd1be1c",
+			"date": "2026-12-23T07:00:34-08:00",
+			"version": "v0.0.3",
+			"awayflVersion": "0.2.57",
+			"commitMessage": "Add collected project tests and FP/AFL baseline badges (#42)",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		}
+	]
+}
