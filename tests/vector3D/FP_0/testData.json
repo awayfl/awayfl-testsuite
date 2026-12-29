@@ -1,1 +1,1 @@
-{"player":"awayflplayer","duration":366,"date":"12/27/2026, 6:26:21 PM","url":"index","swf":"vector3D","settings":{"onlyTraces":true,"snapShotFrames":0,"stopRecAfterFrame":10},"frames":[{"messages":["In frame 1.","v = Vector3D(1, 2, 3)"],"frameIdx":0}],"events":{},"result":"success"}
+{"player":"awayflplayer","duration":378,"date":"12/27/2026, 6:55:15 PM","url":"index","swf":"vector3D","settings":{"onlyTraces":true,"snapShotFrames":0,"stopRecAfterFrame":10},"frames":[{"messages":["In frame 1.","v = Vector3D(1, 2, 3)"],"frameIdx":0}],"events":{},"result":"success"}
