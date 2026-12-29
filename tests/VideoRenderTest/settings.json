@@ -1,0 +1,14 @@
+{
+	"onlyTraces": false,
+	"snapShotFrames": 0,
+	"snapShotAtFrames": [
+		50
+	],
+	"stopRecAfterFrame": 52,
+	"tags": [
+		"video",
+		"stage_rendering",
+		"pixel_matching"
+	],
+	"baseline": "AwayFL_0"
+}
