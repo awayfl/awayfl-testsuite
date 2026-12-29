@@ -17,11 +17,15 @@ on:
 permissions:
   contents: write
 
-# Releases of several modules at once queue up and run one after another,
-# so their version commits and pushes to master never collide.
+# Releases of several modules at once run one after another, so their version
+# commits and pushes to master never collide. By default GitHub keeps only one
+# pending run per concurrency group and a newer run replaces the pending one;
+# queue: max keeps up to 100 pending runs, so every dispatched module gets its
+# own run that waits for its own package.
 concurrency:
   group: testsuite-auto-retest
   cancel-in-progress: false
+  queue: max
 
 jobs:
   retest:
@@ -69,16 +73,20 @@ jobs:
           fi
           # module postversion pushes to dev before "npm publish", so the dispatch can
           # arrive before the new version is visible on the registry
-          for i in $(seq 1 19); do
+          attempts=31
+          for i in $(seq 1 "$attempts"); do
             found=$(npm view "$PKG@$VER" version 2>/dev/null || true)
             if [ "$found" = "$VER" ]; then
               echo "$PKG@$VER is available on npm."
               exit 0
             fi
-            echo "Waiting for $PKG@$VER on npm (attempt $i/19)..."
-            sleep 10
+            if [ "$i" -lt "$attempts" ]; then
+              echo "Waiting for $PKG@$VER on npm (attempt $i/$attempts)..."
+              sleep 10
+            fi
           done
-          echo "::warning::$PKG@$VER was not visible on npm after about 3 minutes; continuing with the latest published versions."
+          echo "::error::$PKG@$VER was not visible on npm after about 5 minutes; not releasing. Rerun this workflow manually once it is published."
+          exit 1
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
@@ -86,16 +94,118 @@ jobs:
       - name: Show module versions before update
         run: yarn list --pattern '@(awayfl|awayjs)/' --depth=0 || true
 
+      # Same scoped upgrade as the yarnImport release hook, but without committing,
+      # so the installed version can be checked before npm version patch tags and pushes.
+      - name: Upgrade AwayFL/AwayJS modules and verify the dispatched version
+        env:
+          PKG: ${{ github.event.client_payload.package || inputs.package }}
+          VER: ${{ github.event.client_payload.version || inputs.version }}
+        run: |
+          case "$(yarn --version)" in
+            1.*) yarn upgrade --pattern "@(awayfl|awayjs)/*" ;;
+            *) yarn up "@awayfl/*" "@awayjs/*" ;;
+          esac
+          if [ -z "$PKG" ] || [ -z "$VER" ]; then
+            echo "No package/version supplied; skipping the installed-version check."
+            exit 0
+          fi
+          node -e '
+            const fs = require("fs");
+            const pkg = process.env.PKG;
+            const want = process.env.VER;
+            const file = "node_modules/" + pkg + "/package.json";
+            if (!fs.existsSync(file)) {
+              console.log("::error::" + pkg + " is not installed in node_modules; not releasing.");
+              process.exit(1);
+            }
+            const installed = JSON.parse(fs.readFileSync(file, "utf8")).version;
+            const parse = (v) => {
+              const m = /^(\d+)\.(\d+)\.(\d+)/.exec(v);
+              return m ? m.slice(1).map(Number) : null;
+            };
+            const a = parse(installed);
+            const b = parse(want);
+            if (!a || !b) {
+              console.log("::error::Cannot compare installed " + pkg + "@" + installed + " with dispatched " + want + "; not releasing.");
+              process.exit(1);
+            }
+            let c = 0;
+            for (let i = 0; i < 3 && c === 0; i++) c = a[i] - b[i];
+            if (c < 0) {
+              const range = (JSON.parse(fs.readFileSync("package.json", "utf8")).dependencies || {})[pkg];
+              console.log("::error::Installed " + pkg + "@" + installed + " is older than dispatched " + pkg + "@" + want +
+                " (package.json range " + range + "). The range probably excludes this release; update the dependency range. Not releasing.");
+              process.exit(1);
+            }
+            console.log("Installed " + pkg + "@" + installed + " satisfies dispatched " + pkg + "@" + want + ".");
+          '
+
       - name: Bump version, update modules, run all tests and push
         run: npm version patch
 
-      # npm version patch already built the player into bin/.
-      # Pushes made with GITHUB_TOKEN don't trigger publish-pages.yml, so publish here.
+      - name: Keep Jest results for the Pages build
+        uses: actions/upload-artifact@v4
+        with:
+          name: jest-results
+          path: jest-results.json
+          if-no-files-found: warn
+          retention-days: 1
+
+      - name: Show module versions after update
+        if: always()
+        run: yarn list --pattern '@(awayfl|awayjs)/' --depth=0 || true
+
+  # Separate job so Pages publishing shares a job-level concurrency group with
+  # publish-pages.yml without putting the retest runs themselves in that group.
+  # Pushes made with GITHUB_TOKEN don't trigger publish-pages.yml, so publish here.
+  publish:
+    needs: retest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: testsuite-gh-pages
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - name: Check out latest master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          # full history so the status pages can show per-test run history
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Download Jest results from the retest
+        uses: actions/download-artifact@v4
+        with:
+          name: jest-results
+          path: .
+        continue-on-error: true
+
+      # npm version patch already built the production player, but this job starts fresh.
+      - name: Build player
+        run: npm run build:prod
+
       - name: Build status UI
         run: npm run build:status
 
       - name: Build gh-pages bundle
-        run: node scripts/build-gh-pages.js --jest-results jest-results.json
+        run: |
+          # record the checked-out release commit, not the pre-release commit that triggered the run
+          export GITHUB_SHA="$(git rev-parse HEAD)"
+          if [ -f jest-results.json ]; then
+            node scripts/build-gh-pages.js --jest-results jest-results.json
+          else
+            node scripts/build-gh-pages.js
+          fi
 
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
@@ -103,7 +213,3 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist-pages
           publish_branch: gh-pages
-
-      - name: Show module versions after update
-        if: always()
-        run: yarn list --pattern '@(awayfl|awayjs)/' --depth=0 || true
