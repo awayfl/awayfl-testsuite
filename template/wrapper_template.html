@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>INSERT_TITLE</title>
+	<style>
+		html,
+		body {
+			margin: 0;
+			width: 100%;
+			height: 100%;
+			overflow: hidden;
+			background-color: #222;
+		}
+
+		#wrap {
+			position: absolute;
+			overflow: hidden;
+		}
+
+		iframe {
+			border: none;
+			display: block;
+			transform-origin: top left;
+		}
+	</style>
+</head>
+<body>
+	<div id="wrap">
+		<iframe id="player" title="INSERT_TITLE"></iframe>
+	</div>
+	<script>
+		(function () {
+			var wrap = document.getElementById('wrap');
+			var frame = document.getElementById('player');
+			var params = new URLSearchParams(location.search);
+			var swfW = 0;
+			var swfH = 0;
+
+			// the player itself runs in player.html with the same query string
+			frame.src = 'player.html' + location.search;
+
+			function fillWindow() {
+				wrap.style.left = '0';
+				wrap.style.top = '0';
+				wrap.style.width = '100%';
+				wrap.style.height = '100%';
+				frame.style.width = '100%';
+				frame.style.height = '100%';
+				frame.style.transform = '';
+			}
+
+			function layout() {
+				if (!(swfW > 0 && swfH > 0)) {
+					fillWindow();
+					return;
+				}
+				var vw = window.innerWidth;
+				var vh = window.innerHeight;
+				// wait until the viewport has a size
+				if (!vw || !vh) return;
+				var scale = Math.min(1, vw / swfW, vh / swfH);
+				var w = Math.round(swfW * scale);
+				var h = Math.round(swfH * scale);
+				frame.style.width = swfW + 'px';
+				frame.style.height = swfH + 'px';
+				frame.style.transform = 'scale(' + scale + ')';
+				wrap.style.width = w + 'px';
+				wrap.style.height = h + 'px';
+				wrap.style.left = Math.round((vw - w) / 2) + 'px';
+				wrap.style.top = Math.round((vh - h) / 2) + 'px';
+			}
+
+			function setSize(w, h) {
+				swfW = w;
+				swfH = h;
+				layout();
+			}
+
+			function positiveInt(v) {
+				return /^\d+$/.test(v || '') && parseInt(v, 10) > 0 ? parseInt(v, 10) : 0;
+			}
+
+			// read the SWF RECT (stage size in twips) from the start of the SWF body
+			function readRect(bytes) {
+				var bit = 0;
+				function readBits(n, signed) {
+					var v = 0;
+					for (var i = 0; i < n; i++) {
+						var b = (bytes[bit >> 3] >> (7 - (bit & 7))) & 1;
+						v = v * 2 + b;
+						bit++;
+					}
+					if (signed && n > 0 && v >= Math.pow(2, n - 1)) v -= Math.pow(2, n);
+					return v;
+				}
+				var nbits = readBits(5, false);
+				var xmin = readBits(nbits, true), xmax = readBits(nbits, true);
+				var ymin = readBits(nbits, true), ymax = readBits(nbits, true);
+				return { width: (xmax - xmin) / 20, height: (ymax - ymin) / 20 };
+			}
+
+			async function readSwfSize(name) {
+				var res = await fetch('tests/' + name.split('/').map(encodeURIComponent).join('/') + '.swf');
+				if (!res.ok) return null;
+				var raw = new Uint8Array(await res.arrayBuffer());
+				var sig = String.fromCharCode(raw[0], raw[1], raw[2]);
+				var body;
+				if (sig == 'FWS') {
+					body = raw.subarray(8);
+				} else if (sig == 'CWS') {
+					var stream = new Blob([raw.subarray(8)]).stream().pipeThrough(new DecompressionStream('deflate'));
+					body = new Uint8Array(await new Response(stream).arrayBuffer());
+				} else {
+					return null;
+				}
+				return readRect(body);
+			}
+
+			window.addEventListener('resize', layout);
+			if (typeof ResizeObserver !== 'undefined') {
+				new ResizeObserver(layout).observe(document.documentElement);
+			}
+			fillWindow();
+
+			var w = positiveInt(params.get('w'));
+			var h = positiveInt(params.get('h'));
+			if (w && h) {
+				setSize(w, h);
+			} else if (params.get('swf')) {
+				readSwfSize(params.get('swf')).then(function (size) {
+					if (size && size.width > 0 && size.height > 0) setSize(size.width, size.height);
+				}).catch(function () {});
+			}
+		})();
+	</script>
+</body>
+</html>

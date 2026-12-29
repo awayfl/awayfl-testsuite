@@ -62,12 +62,6 @@ interface BaselineSnapshot {
   hasResult: boolean;
 }
 
-interface BlockedRun {
-  swfId: string;
-  baseline: string;
-  url: string;
-}
-
 function readPendingRecords(): Set<string> {
   try {
     const raw = sessionStorage.getItem(PENDING_KEY);
@@ -98,6 +92,13 @@ function snapshotRows(rows: TestRow[]): Map<string, BaselineSnapshot> {
   return map;
 }
 
+// optional w/h so bin/index.html doesn't have to read the SWF header
+function sizeParams(swf: SwfEntry | undefined): string {
+  const w = swf?.meta.width;
+  const h = swf?.meta.height;
+  return w && h && w > 0 && h > 0 ? `&w=${w}&h=${h}` : '';
+}
+
 export const AuthorApp: React.FC = () => {
   const initialUrl = useMemo(() => readUrlState(), []);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -122,12 +123,13 @@ export const AuthorApp: React.FC = () => {
   const [desktopListOpen, setDesktopListOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pollUntil, setPollUntil] = useState(0);
-  const [blockedRuns, setBlockedRuns] = useState<BlockedRun[]>([]);
   const [sourceNotice, setSourceNotice] = useState<{ swfId: string; output: string | null; failed: boolean } | null>(null);
 
   // baseline tracking for "run a new baseline once"
   const prevSnapshot = useRef<Map<string, BaselineSnapshot> | null>(null);
   const pendingRecords = useRef<Set<string>>(readPendingRecords());
+  // Record Away tabs, reused for the automatic run once the recording is saved
+  const recordWindows = useRef<Record<string, Window | null>>({});
   const autoRunAttempted = useRef<Set<string>>(new Set());
   const inFlight = useRef(false);
 
@@ -311,9 +313,9 @@ export const AuthorApp: React.FC = () => {
       const player = serverData.swfPlayers.get(swfId) || 'index';
       const port = serverData.config.port || '8080';
       const testPart = test ? `&test=${encodeURIComponent(test)}` : '';
-      return `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}${testPart}&testURL=${encodeURIComponent(player)}`;
+      return `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}${testPart}&testURL=${encodeURIComponent(player)}${sizeParams(swfMap.get(swfId))}`;
     },
-    [serverData]
+    [serverData, swfMap]
   );
 
   /**
@@ -328,7 +330,6 @@ export const AuthorApp: React.FC = () => {
     prevSnapshot.current = current;
     if (!prev) return; // first load: never auto-run existing tests
 
-    const newlyBlocked: BlockedRun[] = [];
     for (const row of rows) {
       const id = row.swf.id;
       const result = row.result;
@@ -359,27 +360,24 @@ export const AuthorApp: React.FC = () => {
       }
 
       const url = builtPlayerUrl(id, 'active');
-      const win = window.open(url, '_blank');
-      if (win) {
+      const recordWin = recordWindows.current[id];
+      delete recordWindows.current[id];
+      if (recordWin && !recordWin.closed) {
+        // reuse the Record Away tab, so no popup blocker is involved
+        recordWin.location.href = url;
         showToast(`New baseline ${result.name} for ${id}: running it once in the built player.`);
         startPolling();
-      } else {
-        newlyBlocked.push({ swfId: id, baseline: result.name, url });
+      } else if (!recordWin) {
+        const win = window.open(url, '_blank');
+        if (win) {
+          showToast(`New baseline ${result.name} for ${id}: running it once in the built player.`);
+          startPolling();
+        } else {
+          showToast(`New baseline ${result.name} for ${id}: the browser blocked the automatic run. Use Run Test.`);
+        }
       }
+      // a closed Record Away tab means the user stopped, so don't run
     }
-    if (newlyBlocked.length > 0) {
-      setBlockedRuns((cur) => [
-        ...cur.filter((b) => !newlyBlocked.some((n) => n.swfId === b.swfId)),
-        ...newlyBlocked,
-      ]);
-    }
-    // drop blocked prompts whose baseline now has a result
-    setBlockedRuns((cur) =>
-      cur.filter((b) => {
-        const row = rows.find((r) => r.swf.id === b.swfId);
-        return row?.result && row.result.status === 'untested';
-      })
-    );
   }, [rows, serverData, manifest, builtPlayerUrl, showToast, startPolling]);
 
   const markPendingRecord = (swfId: string) => {
@@ -390,27 +388,19 @@ export const AuthorApp: React.FC = () => {
 
   const openAwayRecord = (swfId: string) => {
     if (!serverData) return;
-    const base = serverData.config.awayjsPath;
-    const player = serverData.swfPlayers.get(swfId) || 'index';
-    const port = serverData.config.port || '8080';
-    const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&testURL=${encodeURIComponent(player)}`;
-    const win = window.open(url, '_blank');
+    const win = window.open(builtPlayerUrl(swfId), '_blank');
     if (!win) {
       showToast('Popup blocked: allow popups for this page to open Record Away.');
       return;
     }
+    recordWindows.current[swfId] = win;
     markPendingRecord(swfId);
     showToast(`Opened Record Away for ${swfId}. Results refresh automatically.`);
   };
 
   const openAwayRunTest = (swfId: string) => {
     if (!serverData) return;
-    const base = serverData.config.awayjsPath;
-    const player = serverData.swfPlayers.get(swfId) || 'index';
-    const port = serverData.config.port || '8080';
-    // always run against the active baseline
-    const url = `http://localhost:${base}${player}.html?swf=${encodeURIComponent(swfId)}&port=${encodeURIComponent(port)}&test=active&testURL=${encodeURIComponent(player)}`;
-    const win = window.open(url, '_blank');
+    const win = window.open(builtPlayerUrl(swfId, 'active'), '_blank');
     if (!win) {
       showToast('Popup blocked: allow popups for this page to open Run Test.');
       return;
@@ -447,16 +437,6 @@ export const AuthorApp: React.FC = () => {
     } catch (err) {
       showToast(`Delete failed: ${err instanceof Error ? err.message : String(err)}`);
     }
-  };
-
-  const runBlocked = (b: BlockedRun) => {
-    const win = window.open(b.url, '_blank');
-    if (!win) {
-      showToast('Popup still blocked: allow popups for this page and try again.');
-      return;
-    }
-    setBlockedRuns((cur) => cur.filter((x) => x.swfId !== b.swfId));
-    startPolling();
   };
 
   const sourceSectionFor = (swfId: string) => (
@@ -641,28 +621,6 @@ export const AuthorApp: React.FC = () => {
         </div>
       )}
 
-      {blockedRuns.map((b) => (
-        <div key={b.swfId} className="run-banner" style={{ borderBottomColor: 'var(--error)' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <AlertTriangle size={14} style={{ color: 'var(--error)' }} />
-            New baseline <code className="mono">{b.baseline}</code> for <strong>{b.swfId}</strong> has no
-            result yet, but the browser blocked opening the built player to run it.
-          </span>
-          <span style={{ display: 'inline-flex', gap: 6 }}>
-            <button type="button" className="btn btn-primary btn-sm" onClick={() => runBlocked(b)}>
-              <Play size={13} /> Run Test now
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => setBlockedRuns((cur) => cur.filter((x) => x.swfId !== b.swfId))}
-            >
-              Dismiss
-            </button>
-          </span>
-        </div>
-      ))}
-
       {!manifest ? (
         <div className="empty-state" style={{ flex: 1 }}>
           {loadError ? (
@@ -746,7 +704,7 @@ export const AuthorApp: React.FC = () => {
                   error={null}
                   tab={tab}
                   onTabChange={setTab}
-                  onOpenPreview={(title, url) => setPreview({ title, url })}
+                  onOpenPreview={(title, url) => setPreview({ title, url: url + sizeParams(swfMap.get(displayTest.swfId)) })}
                   onSelectTag={addTagFilter}
                   propertiesSection={
                     <SettingsEditor
@@ -797,7 +755,7 @@ export const AuthorApp: React.FC = () => {
               ) : displaySwf ? (
                 <SwfInspector
                   swf={displaySwf}
-                  onOpenPreview={(title, url) => setPreview({ title, url })}
+                  onOpenPreview={(title, url) => setPreview({ title, url: url + sizeParams(swfMap.get(displaySwf.id)) })}
                   onSelectTag={addTagFilter}
                   extraActions={
                     <>
