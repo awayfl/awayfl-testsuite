@@ -6,5 +6,6 @@
 		"shapes",
 		"pixel_matching",
 		"stage_rendering"
-	]
+	],
+	"baseline": "AwayFL_0"
 }
