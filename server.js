@@ -970,6 +970,8 @@ app.post('/upload', function (req, res) {
 			var targetDir = path.join(testDir, recName);
 			let recordetData = JSON.parse(fs.readFileSync(path.join(targetDir, "recordetData.json"), "utf-8"));
 			let testData = JSON.parse(fs.readFileSync(oldpath, "utf-8"));
+			if (testData.url === "player")
+				testData.url = TestConfig.awayflEntryHtml || "index";
 
 			for (let i = 0; i < testData.frames.length; i++) {
 				for (let m = 0; m < testData.frames[i].messages.length; m++) {

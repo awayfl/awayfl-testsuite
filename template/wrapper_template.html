@@ -57,6 +57,8 @@
 				}
 				var vw = window.innerWidth;
 				var vh = window.innerHeight;
+				// wait until the viewport has a size
+				if (!vw || !vh) return;
 				var scale = Math.min(1, vw / swfW, vh / swfH);
 				var w = Math.round(swfW * scale);
 				var h = Math.round(swfH * scale);
@@ -116,6 +118,9 @@
 			}
 
 			window.addEventListener('resize', layout);
+			if (typeof ResizeObserver !== 'undefined') {
+				new ResizeObserver(layout).observe(document.documentElement);
+			}
 			fillWindow();
 
 			var w = positiveInt(params.get('w'));
