@@ -30,6 +30,7 @@ mkdir -p "$OUT"
   -debug=false \
   -omit-trace-statements=false \
   -default-background-color 0x2266BB \
+  -default-size 1000 720 \
   -source-path "$ROOT" \
   -output "$OUT/CrossCaptureTest.swf" \
   "$ROOT/CrossCaptureTest.as"

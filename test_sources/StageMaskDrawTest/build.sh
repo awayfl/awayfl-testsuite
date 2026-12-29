@@ -30,6 +30,7 @@ mkdir -p "$OUT"
   -debug=false \
   -omit-trace-statements=false \
   -default-background-color 0x2266BB \
+  -default-size 999 620 \
   -source-path "$ROOT" \
   -output "$OUT/StageMaskDrawTest.swf" \
   "$ROOT/StageMaskDrawTest.as"

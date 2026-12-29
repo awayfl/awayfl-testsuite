@@ -30,6 +30,7 @@ mkdir -p "$OUT"
   -debug=false \
   -omit-trace-statements=false \
   -default-background-color 0x222222 \
+  -default-size 950 660 \
   -source-path "$ROOT" \
   -output "$OUT/StrokeBoundsTest.swf" \
   "$ROOT/StrokeBoundsTest.as"

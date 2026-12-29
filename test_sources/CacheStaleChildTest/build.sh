@@ -30,6 +30,7 @@ mkdir -p "$OUT"
   -debug=false \
   -omit-trace-statements=false \
   -default-background-color 0x2266BB \
+  -default-size 800 400 \
   -source-path "$ROOT" \
   -output "$OUT/CacheStaleChildTest.swf" \
   "$ROOT/CacheStaleChildTest.as"
