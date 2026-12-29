@@ -30,6 +30,7 @@ mkdir -p "$OUT"
   -debug=false \
   -omit-trace-statements=false \
   -default-background-color 0x2266BB \
+  -default-size 1400 1180 \
   -source-path "$ROOT" \
   -output "$OUT/FilterPadTest.swf" \
   "$ROOT/FilterPadTest.as"

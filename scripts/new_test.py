@@ -18,15 +18,19 @@ NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 TAG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 
 
-def render_as3(name: str) -> str:
+DEFAULT_WIDTH = 550
+DEFAULT_HEIGHT = 400
+
+
+def render_as3(name: str, width: int = DEFAULT_WIDTH, height: int = DEFAULT_HEIGHT) -> str:
     return (
         "package {\n"
         "\timport flash.display.Sprite;\n"
                 "\n"
-        '\t[SWF(width="550", height="400", frameRate="24", backgroundColor="#102A4C")]\n'
+        f'\t[SWF(width="{width}", height="{height}", frameRate="24", backgroundColor="#102A4C")]\n'
         f"\tpublic class {name} extends GridTestBase {{\n"
         "\t\toverride protected function setup():void {\n"
-        "\t\t\tinitGrid(2, 2, 550, 400);\n"
+        f"\t\t\tinitGrid(2, 2, {width}, {height});\n"
         "\n"
         '\t\t\tvar p0:Sprite = addPanel(0, 0, "1  reference grid");\n'
         "\t\t\tvar g0:Sprite = makeGrid(200, 140, 0xE04848, 0xF2C230, 20);\n"
@@ -46,7 +50,7 @@ def render_as3(name: str) -> str:
     )
 
 
-def render_build_sh(name: str) -> str:
+def render_build_sh(name: str, width: int = DEFAULT_WIDTH, height: int = DEFAULT_HEIGHT) -> str:
     return f"""#!/bin/bash
 # Build {name}.swf with Apache Flex mxmlc
 set -euo pipefail
@@ -80,6 +84,7 @@ mkdir -p "$OUT"
   -debug=false \\
   -omit-trace-statements=false \\
   -default-background-color 0x102A4C \\
+  -default-size {width} {height} \\
   -source-path "$ROOT" \\
   -source-path "$ROOT/../framework" \\
   -output "$OUT/{name}.swf" \\
@@ -95,6 +100,8 @@ def main() -> int:
     parser.add_argument("--as", dest="as_version", type=int, default=3, choices=[3], help="ActionScript version (default: 3; mxmlc compiles AS3)")
     parser.add_argument("--no-build", action="store_true", help="Skip running build.sh")
     parser.add_argument("--force", action="store_true", help="Overwrite existing test files")
+    parser.add_argument("--width", type=int, default=DEFAULT_WIDTH, help=f"Stage width in pixels, written to [SWF] and mxmlc -default-size (default: {DEFAULT_WIDTH})")
+    parser.add_argument("--height", type=int, default=DEFAULT_HEIGHT, help=f"Stage height in pixels, written to [SWF] and mxmlc -default-size (default: {DEFAULT_HEIGHT})")
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON result")
     args = parser.parse_args()
 
@@ -120,6 +127,14 @@ def main() -> int:
     test_dir = TESTS_DIR / name
     swf_path = SRC_TESTS / f"{name}.swf"
 
+    if args.width <= 0 or args.height <= 0:
+        msg = f"Invalid stage size {args.width}x{args.height}: --width and --height must be positive integers."
+        if args.json:
+            print(json.dumps({"ok": False, "error": msg}))
+        else:
+            print(msg, file=sys.stderr)
+        return 2
+
     if not args.force and (source_dir.exists() or swf_path.exists()):
         msg = f"Test '{name}' already exists (pass --force to overwrite)."
         if args.json:
@@ -136,8 +151,8 @@ def main() -> int:
     build_sh_path = source_dir / "build.sh"
     settings_path = test_dir / "settings.json"
 
-    as_path.write_text(render_as3(name), encoding="utf-8")
-    build_sh_path.write_text(render_build_sh(name), encoding="utf-8")
+    as_path.write_text(render_as3(name, args.width, args.height), encoding="utf-8")
+    build_sh_path.write_text(render_build_sh(name, args.width, args.height), encoding="utf-8")
     build_sh_path.chmod(build_sh_path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
 
     settings = {

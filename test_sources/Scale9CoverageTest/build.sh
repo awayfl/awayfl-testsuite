@@ -30,6 +30,7 @@ mkdir -p "$OUT"
   -debug=false \
   -omit-trace-statements=false \
   -default-background-color 0x222222 \
+  -default-size 1900 1320 \
   -source-path "$ROOT" \
   -output "$OUT/Scale9CoverageTest.swf" \
   "$ROOT/Scale9CoverageTest.as"

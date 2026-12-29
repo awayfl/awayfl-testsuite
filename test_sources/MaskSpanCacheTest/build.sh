@@ -30,6 +30,7 @@ mkdir -p "$OUT"
   -debug=false \
   -omit-trace-statements=false \
   -default-background-color 0x2266BB \
+  -default-size 1000 900 \
   -source-path "$ROOT" \
   -output "$OUT/MaskSpanCacheTest.swf" \
   "$ROOT/MaskSpanCacheTest.as"

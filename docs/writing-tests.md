@@ -25,6 +25,15 @@ This creates:
 - `test_sources/<name>/build.sh` — compiles with Apache Flex SDK 4.16.1 `mxmlc` (putting
   `test_sources/` on `-source-path` so `framework.GridTestBase` resolves) to
   `src/tests/<name>.swf`. Keep `-omit-trace-statements=false` so `trace()` output is preserved.
+  It always passes `-default-size <width> <height>` so the SWF stage matches the test content.
+  Without it (and without a `[SWF(width=..., height=...)]` metadata tag) `mxmlc` falls back to
+  500x375, which clips any test laid out for a larger stage.
+
+Stage size: the generated `.as` declares `[SWF(width="550", height="400", ...)]` and lays out a
+550x400 grid, and `build.sh` passes `-default-size 550 400`. Pass `--width` / `--height` to
+`scripts/new_test.py` when the test content needs a different stage; both the `[SWF]` tag and
+`-default-size` are written from those values. When you change the layout of a test later, keep
+`-default-size` (and `[SWF]`, if present) in sync so every panel stays inside the stage.
 - `tests/<name>/settings.json` — defaults to `onlyTraces: false`, `snapShotFrames: 2`,
   `stopRecAfterFrame: 3`, and the requested `tags`.
 

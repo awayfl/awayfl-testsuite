@@ -30,6 +30,7 @@ mkdir -p "$OUT"
   -debug=false \
   -omit-trace-statements=false \
   -default-background-color 0x2266BB \
+  -default-size 1020 640 \
   -source-path "$ROOT" \
   -output "$OUT/CacheMaskRecacheTest.swf" \
   "$ROOT/CacheMaskRecacheTest.as"
