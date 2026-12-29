@@ -53,25 +53,40 @@ swfInfos: {recorded, tested, header}, frames, events?, snapshots, preview}`. `re
 Malformed nested `settings.settings` (old HelloWorld recordings) is unwrapped. A snapshot's
 `diff` image is included only when that snapshot failed in the current run.
 
-## CI workflow
+## CI workflows
 
-`.github/workflows/run-tests.yml` (template at `docs/workflows/run-tests.yml`) runs on push to `master`, on `workflow_dispatch`, and on
-`repository_dispatch` with type `module-updated`. It installs dependencies, updates
-`@awayjs/*` / `@awayfl/*` to the latest versions on `module-updated`, builds `bin/`, removes stale
-output, runs the headless tests, builds the status UI
-(`yarn build:status`), builds `dist-pages/` and publishes it to `gh-pages`.
-The job fails at the end if tests failed, after publishing the status.
+Two workflows in `.github/workflows/` publish the status site to the `gh-pages` branch:
+
+- `publish-pages.yml` runs on every push to `master` and on `workflow_dispatch`. It checks out
+  the latest `master`, builds the player and the status UI, builds `dist-pages/` from the
+  committed test results and publishes it to `gh-pages`.
+- `auto-retest.yml` runs on `repository_dispatch` with type `away-module-updated` and on
+  `workflow_dispatch`. When a package and version are supplied, it waits up to about 5 minutes
+  for that version to appear on npm and fails if it does not. It then installs dependencies,
+  upgrades `@awayjs/*` / `@awayfl/*` within the ranges in `package.json`, and fails if the
+  installed version of the dispatched package is older than the dispatched version (for example
+  when a `0.x` caret range excludes a minor bump). Only then does it run `npm version patch`,
+  which updates the modules, builds `bin/`, runs all tests, commits the results and pushes the
+  new version commit and tag to `master`. A second job then builds `dist-pages/` from the
+  latest `master` (including the Jest results of the retest) and publishes it to `gh-pages`.
+  Pushes made with `GITHUB_TOKEN` do not trigger `publish-pages.yml`, which is why
+  `auto-retest.yml` publishes Pages itself.
+
+Both publishing jobs use the job-level concurrency group `testsuite-gh-pages`, so they never
+deploy at the same time, and both build the latest `master`.
 
 Enable GitHub Pages for the repository from the `gh-pages` branch.
 
 ## Triggering a retest from a module release
 
-In a module repository (for example `awayfl/swf-loader`), after publishing to npm:
+Each `@awayfl/*` and `@awayjs/*` module repository has a `notify-testsuite.yml` workflow that
+dispatches `away-module-updated` to this repository when the `version` in its `package.json`
+changes on `dev`. The same dispatch can be sent by hand, after publishing to npm:
 
 ```bash
 gh api repos/awayfl/awayfl-testsuite/dispatches \
-  -f event_type=module-updated \
-  -f 'client_payload[module]=@awayfl/swf-loader' \
+  -f event_type=away-module-updated \
+  -f 'client_payload[package]=@awayfl/swf-loader' \
   -f 'client_payload[version]=0.4.140'
 ```
 
@@ -80,12 +95,10 @@ Or from a workflow in the module repository:
 ```yaml
 - name: Retest AwayFL TestSuite
   run: |
-    curl -X POST -H "Authorization: token ${{ secrets.TESTSUITE_DISPATCH_TOKEN }}" \
+    curl -X POST -H "Authorization: Bearer ${{ secrets.TESTSUITE_DISPATCH_TOKEN }}" \
       -H "Accept: application/vnd.github+json" \
       https://api.github.com/repos/awayfl/awayfl-testsuite/dispatches \
-      -d '{"event_type":"module-updated","client_payload":{"module":"@awayfl/swf-loader"}}'
+      -d '{"event_type":"away-module-updated","client_payload":{"package":"@awayfl/swf-loader","version":"0.4.140"}}'
 ```
 
 The token needs `repo` scope (or contents write) on `awayfl/awayfl-testsuite`.
-
-> **Enabling the workflow:** The workflow template is stored at `docs/workflows/run-tests.yml` (the bot's GitHub OAuth token does not carry the `workflow` scope). To enable it on GitHub Actions, move it to `.github/workflows/run-tests.yml` and push.

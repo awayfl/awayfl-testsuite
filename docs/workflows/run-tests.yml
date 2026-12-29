@@ -1,11 +1,14 @@
 name: Run tests and publish status
+# Superseded template: the active workflows are .github/workflows/auto-retest.yml
+# (repository_dispatch away-module-updated, client_payload.package / client_payload.version)
+# and .github/workflows/publish-pages.yml (push to master). See docs/gh-pages-and-ci.md.
 
 on:
   push:
     branches: [master]
   workflow_dispatch:
   repository_dispatch:
-    types: [module-updated]
+    types: [away-module-updated]
 
 permissions:
   contents: write
