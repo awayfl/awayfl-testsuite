@@ -1,5 +1,5 @@
 
-console.debug("TestPlayer - 0.0.18");
+console.debug("TestPlayer - 0.0.19");
 
 import { AVMPlayer } from "@awayfl/awayfl-player";
 import { LoaderEvent } from "@awayjs/core"
