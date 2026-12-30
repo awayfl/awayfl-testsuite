@@ -1,0 +1,220 @@
+{
+	"schemaVersion": 1,
+	"id": "SoundDataTest/FP_0",
+	"swfId": "SoundDataTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 200,
+		"tags": [
+			"sound",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/30/2026, 12:14:13 AM",
+		"durationMs": 1571,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/30/2026, 11:40:35 PM",
+		"durationMs": 400,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 30,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "PASS empty length 0",
+					"tested": "PASS empty length 0",
+					"match": true
+				},
+				{
+					"recorded": "PASS empty bytes 0",
+					"tested": "PASS empty bytes 0",
+					"match": true
+				},
+				{
+					"recorded": "PASS empty url null",
+					"tested": "PASS empty url null",
+					"match": true
+				},
+				{
+					"recorded": "PASS empty not buffering",
+					"tested": "PASS empty not buffering",
+					"match": true
+				},
+				{
+					"recorded": "PASS empty id3 object",
+					"tested": "PASS empty id3 object",
+					"match": true
+				},
+				{
+					"recorded": "PASS empty extract 0",
+					"tested": "PASS empty extract 0",
+					"match": true
+				},
+				{
+					"recorded": "PASS pcm length",
+					"tested": "PASS pcm length",
+					"match": true
+				},
+				{
+					"recorded": "PASS pcm bytes",
+					"tested": "PASS pcm bytes",
+					"match": true
+				},
+				{
+					"recorded": "PASS extract count",
+					"tested": "PASS extract count",
+					"match": true
+				},
+				{
+					"recorded": "PASS extract writes 8 bytes per frame",
+					"tested": "PASS extract writes 8 bytes per frame",
+					"match": true
+				},
+				{
+					"recorded": "PASS extract interleaved stereo",
+					"tested": "PASS extract interleaved stereo",
+					"match": true
+				},
+				{
+					"recorded": "PASS extract continues",
+					"tested": "PASS extract continues",
+					"match": true
+				},
+				{
+					"recorded": "PASS extract clamps at end",
+					"tested": "PASS extract clamps at end",
+					"match": true
+				},
+				{
+					"recorded": "PASS extract past end 0",
+					"tested": "PASS extract past end 0",
+					"match": true
+				},
+				{
+					"recorded": "PASS short mono consumed",
+					"tested": "PASS short mono consumed",
+					"match": true
+				},
+				{
+					"recorded": "PASS short mono length and bytes",
+					"tested": "PASS short mono length and bytes",
+					"match": true
+				},
+				{
+					"recorded": "PASS short mono extract",
+					"tested": "PASS short mono extract",
+					"match": true
+				},
+				{
+					"recorded": "PASS bad format error 2005",
+					"tested": "PASS bad format error 2005",
+					"match": true
+				},
+				{
+					"recorded": "PASS short data error 2030",
+					"tested": "PASS short data error 2030",
+					"match": true
+				},
+				{
+					"recorded": "PASS compressed events",
+					"tested": "PASS compressed events",
+					"match": true
+				},
+				{
+					"recorded": "PASS compressed consumed",
+					"tested": "PASS compressed consumed",
+					"match": true
+				},
+				{
+					"recorded": "PASS compressed bytes",
+					"tested": "PASS compressed bytes",
+					"match": true
+				},
+				{
+					"recorded": "PASS compressed length",
+					"tested": "PASS compressed length",
+					"match": true
+				},
+				{
+					"recorded": "PASS id3 fields",
+					"tested": "PASS id3 fields",
+					"match": true
+				},
+				{
+					"recorded": "PASS id3 raw frame",
+					"tested": "PASS id3 raw frame",
+					"match": true
+				},
+				{
+					"recorded": "PASS embedded length",
+					"tested": "PASS embedded length",
+					"match": true
+				},
+				{
+					"recorded": "PASS embedded bytes",
+					"tested": "PASS embedded bytes",
+					"match": true
+				},
+				{
+					"recorded": "PASS compressed extract",
+					"tested": "PASS compressed extract",
+					"match": true
+				},
+				{
+					"recorded": "PASS embedded extract",
+					"tested": "PASS embedded extract",
+					"match": true
+				},
+				{
+					"recorded": "DONE",
+					"tested": "DONE",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=SoundDataTest",
+	"history": [
+		{
+			"commit": "d8b80de",
+			"date": "2026-12-30T23:40:45+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "Update to awayfl-player 0.2.60 and playerglobal 0.2.481 and record sound test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "3e002f5",
+			"date": "2026-12-30T23:36:04+01:00",
+			"version": null,
+			"awayflVersion": "0.2.59",
+			"commitMessage": "Add Sound API tests",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

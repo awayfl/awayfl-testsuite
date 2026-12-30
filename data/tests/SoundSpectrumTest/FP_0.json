@@ -1,0 +1,205 @@
+{
+	"schemaVersion": 1,
+	"id": "SoundSpectrumTest/FP_0",
+	"swfId": "SoundSpectrumTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 400,
+		"tags": [
+			"sound",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/30/2026, 12:14:11 AM",
+		"durationMs": 4383,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/30/2026, 11:40:37 PM",
+		"durationMs": 1438,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 30,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "PASS length is 2048",
+					"tested": "PASS length is 2048",
+					"match": true
+				},
+				{
+					"recorded": "PASS position reset to 0",
+					"tested": "PASS position reset to 0",
+					"match": true
+				},
+				{
+					"recorded": "PASS silence is zero",
+					"tested": "PASS silence is zero",
+					"match": true
+				},
+				{
+					"recorded": "PASS null output error 2007",
+					"tested": "PASS null output error 2007",
+					"match": true
+				},
+				{
+					"recorded": "PASS negative stretch error 2027",
+					"tested": "PASS negative stretch error 2027",
+					"match": true
+				},
+				{
+					"recorded": "PASS waveform left channel",
+					"tested": "PASS waveform left channel",
+					"match": true
+				},
+				{
+					"recorded": "PASS waveform right channel",
+					"tested": "PASS waveform right channel",
+					"match": true
+				},
+				{
+					"recorded": "PASS big-endian float layout",
+					"tested": "PASS big-endian float layout",
+					"match": true
+				},
+				{
+					"recorded": "PASS right channel at byte 1024",
+					"tested": "PASS right channel at byte 1024",
+					"match": true
+				},
+				{
+					"recorded": "PASS fft dc bin left",
+					"tested": "PASS fft dc bin left",
+					"match": true
+				},
+				{
+					"recorded": "PASS fft dc bin right",
+					"tested": "PASS fft dc bin right",
+					"match": true
+				},
+				{
+					"recorded": "PASS fft stretch 0 skips odd bins",
+					"tested": "PASS fft stretch 0 skips odd bins",
+					"match": true
+				},
+				{
+					"recorded": "PASS fft stretch 1 keeps odd bins",
+					"tested": "PASS fft stretch 1 keeps odd bins",
+					"match": true
+				},
+				{
+					"recorded": "PASS fft stretch 2 equals 1",
+					"tested": "PASS fft stretch 2 equals 1",
+					"match": true
+				},
+				{
+					"recorded": "PASS fft stretch 3 doubles bins",
+					"tested": "PASS fft stretch 3 doubles bins",
+					"match": true
+				},
+				{
+					"recorded": "PASS channel volume applied",
+					"tested": "PASS channel volume applied",
+					"match": true
+				},
+				{
+					"recorded": "PASS channel swap applied",
+					"tested": "PASS channel swap applied",
+					"match": true
+				},
+				{
+					"recorded": "PASS pan applied",
+					"tested": "PASS pan applied",
+					"match": true
+				},
+				{
+					"recorded": "PASS mixer volume applied",
+					"tested": "PASS mixer volume applied",
+					"match": true
+				},
+				{
+					"recorded": "PASS waveform clipped to [-1, 1]",
+					"tested": "PASS waveform clipped to [-1, 1]",
+					"match": true
+				},
+				{
+					"recorded": "PASS waveform stretch 0 takes every other sample",
+					"tested": "PASS waveform stretch 0 takes every other sample",
+					"match": true
+				},
+				{
+					"recorded": "PASS waveform stretch 2 equals 1",
+					"tested": "PASS waveform stretch 2 equals 1",
+					"match": true
+				},
+				{
+					"recorded": "PASS waveform stretch 3 doubles samples",
+					"tested": "PASS waveform stretch 3 doubles samples",
+					"match": true
+				},
+				{
+					"recorded": "PASS fft tone left near bin 32",
+					"tested": "PASS fft tone left near bin 32",
+					"match": true
+				},
+				{
+					"recorded": "PASS fft tone right near bin 128",
+					"tested": "PASS fft tone right near bin 128",
+					"match": true
+				},
+				{
+					"recorded": "PASS silence after stopAll",
+					"tested": "PASS silence after stopAll",
+					"match": true
+				},
+				{
+					"recorded": "DONE",
+					"tested": "DONE",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=SoundSpectrumTest",
+	"history": [
+		{
+			"commit": "d8b80de",
+			"date": "2026-12-30T23:40:45+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "Update to awayfl-player 0.2.60 and playerglobal 0.2.481 and record sound test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "3e002f5",
+			"date": "2026-12-30T23:36:04+01:00",
+			"version": null,
+			"awayflVersion": "0.2.59",
+			"commitMessage": "Add Sound API tests",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

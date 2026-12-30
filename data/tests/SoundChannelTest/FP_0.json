@@ -1,0 +1,200 @@
+{
+	"schemaVersion": 1,
+	"id": "SoundChannelTest/FP_0",
+	"swfId": "SoundChannelTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 400,
+		"tags": [
+			"sound",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/30/2026, 12:14:17 AM",
+		"durationMs": 3344,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "12/30/2026, 11:40:35 PM",
+		"durationMs": 2601,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 30,
+			"width": 256,
+			"height": 256
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "PASS transform defaults",
+					"tested": "PASS transform defaults",
+					"match": true
+				},
+				{
+					"recorded": "PASS transform ctor",
+					"tested": "PASS transform ctor",
+					"match": true
+				},
+				{
+					"recorded": "PASS pan sets matrix",
+					"tested": "PASS pan sets matrix",
+					"match": true
+				},
+				{
+					"recorded": "PASS cross matrix",
+					"tested": "PASS cross matrix",
+					"match": true
+				},
+				{
+					"recorded": "PASS pan resets cross matrix",
+					"tested": "PASS pan resets cross matrix",
+					"match": true
+				},
+				{
+					"recorded": "PASS mixer bufferTime default",
+					"tested": "PASS mixer bufferTime default",
+					"match": true
+				},
+				{
+					"recorded": "PASS mixer bufferTime set",
+					"tested": "PASS mixer bufferTime set",
+					"match": true
+				},
+				{
+					"recorded": "PASS sounds accessible",
+					"tested": "PASS sounds accessible",
+					"match": true
+				},
+				{
+					"recorded": "PASS mixer transform copied",
+					"tested": "PASS mixer transform copied",
+					"match": true
+				},
+				{
+					"recorded": "PASS SampleDataEvent fields",
+					"tested": "PASS SampleDataEvent fields",
+					"match": true
+				},
+				{
+					"recorded": "PASS channel transform from play",
+					"tested": "PASS channel transform from play",
+					"match": true
+				},
+				{
+					"recorded": "PASS channel transform copied",
+					"tested": "PASS channel transform copied",
+					"match": true
+				},
+				{
+					"recorded": "PASS position advances in ms",
+					"tested": "PASS position advances in ms",
+					"match": true
+				},
+				{
+					"recorded": "PASS leftPeak",
+					"tested": "PASS leftPeak",
+					"match": true
+				},
+				{
+					"recorded": "PASS rightPeak",
+					"tested": "PASS rightPeak",
+					"match": true
+				},
+				{
+					"recorded": "PASS peaks follow transform",
+					"tested": "PASS peaks follow transform",
+					"match": true
+				},
+				{
+					"recorded": "PASS stop freezes position",
+					"tested": "PASS stop freezes position",
+					"match": true
+				},
+				{
+					"recorded": "PASS stop clears peaks",
+					"tested": "PASS stop clears peaks",
+					"match": true
+				},
+				{
+					"recorded": "PASS soundComplete fired once",
+					"tested": "PASS soundComplete fired once",
+					"match": true
+				},
+				{
+					"recorded": "PASS two loops take about 400ms",
+					"tested": "PASS two loops take about 400ms",
+					"match": true
+				},
+				{
+					"recorded": "PASS position at end",
+					"tested": "PASS position at end",
+					"match": true
+				},
+				{
+					"recorded": "PASS stopAll stops every channel",
+					"tested": "PASS stopAll stops every channel",
+					"match": true
+				},
+				{
+					"recorded": "PASS sampleData requested on play",
+					"tested": "PASS sampleData requested on play",
+					"match": true
+				},
+				{
+					"recorded": "PASS sampleData positions",
+					"tested": "PASS sampleData positions",
+					"match": true
+				},
+				{
+					"recorded": "PASS sampleData stream completes",
+					"tested": "PASS sampleData stream completes",
+					"match": true
+				},
+				{
+					"recorded": "DONE",
+					"tested": "DONE",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=SoundChannelTest",
+	"history": [
+		{
+			"commit": "d8b80de",
+			"date": "2026-12-30T23:40:45+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "Update to awayfl-player 0.2.60 and playerglobal 0.2.481 and record sound test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "3e002f5",
+			"date": "2026-12-30T23:36:04+01:00",
+			"version": null,
+			"awayflVersion": "0.2.59",
+			"commitMessage": "Add Sound API tests",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}
