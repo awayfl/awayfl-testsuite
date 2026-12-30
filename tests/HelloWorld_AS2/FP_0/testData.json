@@ -1,1 +1,1 @@
-{"player":"awayflplayer","duration":280,"date":"12/29/2026, 11:29:36 PM","url":"index","swf":"HelloWorld_AS2","settings":{"onlyTraces":true,"snapShotFrames":0,"stopRecAfterFrame":10,"tags":["traces"]},"frames":[{"messages":["Hello World"],"frameIdx":0}],"events":{},"result":"success"}
+{"player":"awayflplayer","duration":262,"date":"12/30/2026, 1:18:11 PM","url":"index","swf":"HelloWorld_AS2","settings":{"onlyTraces":true,"snapShotFrames":0,"stopRecAfterFrame":10,"tags":["traces"]},"frames":[{"messages":["Hello World"],"frameIdx":0}],"events":{},"result":"success"}
