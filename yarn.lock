@@ -19,14 +19,14 @@
     xregexp "^4.4.0"
 
 "@awayfl/awayfl-player@^0.2.0":
-  version "0.2.59"
-  resolved "https://registry.yarnpkg.com/@awayfl/awayfl-player/-/awayfl-player-0.2.59.tgz#bab648fdfef491cd976ea94d84af70c48df0c59e"
-  integrity sha512-/zDOgucYfpgJdCIXoYBQJXpLFaXi2LaY1kRBKzorIdeLjTRD4vjf24D+g4BbdJ6zFdb3k5kD7vjlf56A89ctGg==
+  version "0.2.60"
+  resolved "https://registry.yarnpkg.com/@awayfl/awayfl-player/-/awayfl-player-0.2.60.tgz#20063aa8d430f6f68783029424bb93bf554ca1d9"
+  integrity sha512-t8yEYX9km9Kw3h51KbORccuSrl5itOptYnI/UPFkpB929+thfETq9Osqan0O/cTWz4odHuwOuLAAiQf0hL5Z5A==
 
 "@awayfl/playerglobal@^0.2.0":
-  version "0.2.480"
-  resolved "https://registry.yarnpkg.com/@awayfl/playerglobal/-/playerglobal-0.2.480.tgz#642f3790127b4b44656ac1ea761056fe95387d59"
-  integrity sha512-lYh9HvNl9pOFZIGbM+JOWLx+YmJK1Hkdr89OmhhbYmZpe4nHDVkCp5oDbXoIkI7dja6TKD7Yed2NngsSPBwkbQ==
+  version "0.2.481"
+  resolved "https://registry.yarnpkg.com/@awayfl/playerglobal/-/playerglobal-0.2.481.tgz#715f05e3b9767a28ed311d6fdeebb28ade713661"
+  integrity sha512-XN+zKF9MBdD0LWuzX6oPJNQMxsIb4PJwnj2RojTXUZ5b6SOOqMKQygZ1eMeNAcE4YbgEgCEotjrm/mbg0cW3DQ==
 
 "@awayfl/swf-loader@^0.4.0":
   version "0.4.142"
