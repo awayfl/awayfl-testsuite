@@ -28,8 +28,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 9:39:05 PM",
-		"durationMs": 944,
+		"date": "12/30/2026, 9:44:56 PM",
+		"durationMs": 751,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -88,6 +88,15 @@
 	],
 	"preview": "player/index.html?swf=TallStripTest",
 	"history": [
+		{
+			"commit": "3fc1685",
+			"date": "2026-12-30T21:45:18Z",
+			"version": "v0.0.19",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
 		{
 			"commit": "96625a5",
 			"date": "2026-12-30T21:39:22Z",

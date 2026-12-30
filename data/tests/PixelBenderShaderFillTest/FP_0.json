@@ -21,8 +21,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 9:38:17 PM",
-		"durationMs": 625,
+		"date": "12/30/2026, 9:43:53 PM",
+		"durationMs": 881,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -253,6 +253,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=PixelBenderShaderFillTest",
 	"history": [
+		{
+			"commit": "3fc1685",
+			"date": "2026-12-30T21:45:18Z",
+			"version": "v0.0.19",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "96625a5",
 			"date": "2026-12-30T21:39:22Z",
