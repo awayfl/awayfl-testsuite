@@ -29,9 +29,9 @@
   integrity sha512-1AA6NY8lfLBvtADT+mRUEKgiEjUCIhzgcw1wpPBjHnOTptZuHCQwwZogat4VxeXlzadA6pQOnZ6Ze7d5ITIlag==
 
 "@awayfl/swf-loader@^0.4.0":
-  version "0.4.141"
-  resolved "https://registry.yarnpkg.com/@awayfl/swf-loader/-/swf-loader-0.4.141.tgz#6ee8e899e8ebd5d609b37c5786f0f67cd2b10b98"
-  integrity sha512-3P5FuqybHpw+l/PCxnDMQzzzQhu4lMwHGZRgmLhBcrQ61LVyC9+HKrIwCOc1xzzbSUcLbPjs2JaYY34uxrLz8g==
+  version "0.4.142"
+  resolved "https://registry.yarnpkg.com/@awayfl/swf-loader/-/swf-loader-0.4.142.tgz#070e5f4aa4dafdbb4cbda6e6d6a1847c65e9fcfc"
+  integrity sha512-49DqAD5IXxSHNy6CesHUuUc+vaZqDfoT2oN6gQX1mt0754ahLqwj+Fs5yfJxnSDSm8C7ArSgxMvM3vLfewL6LA==
 
 "@awayjs/core@^0.9.0":
   version "0.9.68"
