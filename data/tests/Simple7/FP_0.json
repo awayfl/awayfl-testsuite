@@ -19,7 +19,7 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 10:44:34 PM",
+		"date": "12/30/2026, 11:56:42 PM",
 		"durationMs": 1324,
 		"swfInfos": null
 	},
@@ -39,6 +39,16 @@
 	"preview": "player/index.html?swf=Simple7",
 	"message": "no test frames on testData",
 	"history": [
+		{
+			"commit": "56a9ff8",
+			"date": "2026-12-30T23:57:38Z",
+			"version": "v0.0.21",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "no test frames on testData"
+		},
 		{
 			"commit": "5f93623",
 			"date": "2026-12-30T22:45:37Z",

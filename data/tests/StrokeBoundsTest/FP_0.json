@@ -23,8 +23,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 10:45:10 PM",
-		"durationMs": 466,
+		"date": "12/30/2026, 11:57:13 PM",
+		"durationMs": 426,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -81,6 +81,16 @@
 	"preview": "player/index.html?swf=StrokeBoundsTest",
 	"message": "messages 1 for frame 0 does not match",
 	"history": [
+		{
+			"commit": "56a9ff8",
+			"date": "2026-12-30T23:57:38Z",
+			"version": "v0.0.21",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 1 for frame 0 does not match"
+		},
 		{
 			"commit": "5f93623",
 			"date": "2026-12-30T22:45:37Z",

@@ -30,8 +30,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 10:45:11 PM",
-		"durationMs": 1155,
+		"date": "12/30/2026, 11:57:14 PM",
+		"durationMs": 1250,
 		"swfInfos": {
 			"frameRate": 30,
 			"swfVersion": 43,
@@ -142,6 +142,15 @@
 	],
 	"preview": "player/index.html?swf=StrokeGradTest",
 	"history": [
+		{
+			"commit": "56a9ff8",
+			"date": "2026-12-30T23:57:38Z",
+			"version": "v0.0.21",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
 		{
 			"commit": "5f93623",
 			"date": "2026-12-30T22:45:37Z",

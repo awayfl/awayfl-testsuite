@@ -21,8 +21,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 10:44:11 PM",
-		"durationMs": 590,
+		"date": "12/30/2026, 11:56:21 PM",
+		"durationMs": 522,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -123,6 +123,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=PixelBenderSamplingTest",
 	"history": [
+		{
+			"commit": "56a9ff8",
+			"date": "2026-12-30T23:57:38Z",
+			"version": "v0.0.21",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "5f93623",
 			"date": "2026-12-30T22:45:37Z",

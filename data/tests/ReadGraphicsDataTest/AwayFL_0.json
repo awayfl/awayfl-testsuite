@@ -29,8 +29,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 10:44:17 PM",
-		"durationMs": 2312,
+		"date": "12/30/2026, 11:56:27 PM",
+		"durationMs": 2417,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 41,
@@ -141,6 +141,15 @@
 	],
 	"preview": "player/index.html?swf=ReadGraphicsDataTest",
 	"history": [
+		{
+			"commit": "56a9ff8",
+			"date": "2026-12-30T23:57:38Z",
+			"version": "v0.0.21",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
 		{
 			"commit": "5f93623",
 			"date": "2026-12-30T22:45:37Z",
