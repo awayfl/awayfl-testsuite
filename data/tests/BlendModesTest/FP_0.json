@@ -27,8 +27,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/29/2026, 11:29:10 PM",
-		"durationMs": 520,
+		"date": "12/30/2026, 1:17:44 PM",
+		"durationMs": 1196,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -88,6 +88,16 @@
 	"preview": "player/index.html?swf=BlendModesTest",
 	"message": " frame 0 32776 pixels in snapshot 0 do not match ",
 	"history": [
+		{
+			"commit": "1041424",
+			"date": "2026-12-30T13:19:42+01:00",
+			"version": "v0.0.17",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 32776 pixels in snapshot 0 do not match"
+		},
 		{
 			"commit": "a83319f",
 			"date": "2026-12-29T23:31:04+01:00",

@@ -21,8 +21,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/29/2026, 11:30:35 PM",
-		"durationMs": 329,
+		"date": "12/30/2026, 1:19:12 PM",
+		"durationMs": 394,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -73,6 +73,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=Stage3DMatrix3DRecomposeTest",
 	"history": [
+		{
+			"commit": "1041424",
+			"date": "2026-12-30T13:19:42+01:00",
+			"version": "v0.0.17",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "a83319f",
 			"date": "2026-12-29T23:31:04+01:00",
