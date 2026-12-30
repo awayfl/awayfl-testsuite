@@ -63,7 +63,7 @@ export function readUrlState(): UrlState {
   return { filters, selection, tab };
 }
 
-export function writeUrlState(state: UrlState): void {
+export function buildUrlHash(state: UrlState): string {
   const params = new URLSearchParams();
   if (state.filters.q) params.set('q', state.filters.q);
   if (state.filters.status !== 'all') params.set('status', state.filters.status);
@@ -78,8 +78,20 @@ export function writeUrlState(state: UrlState): void {
   if (state.tab !== 'overview') params.set('tab', state.tab);
 
   const str = params.toString();
-  const nextHash = str ? `#${str}` : '';
-  if (window.location.hash !== nextHash) {
-    window.history.replaceState(null, '', nextHash || window.location.pathname + window.location.search);
+  return str ? `#${str}` : '';
+}
+
+export function writeUrlState(state: UrlState, mode: 'replace' | 'push' = 'replace', historyState: unknown = null): void {
+  const nextHash = buildUrlHash(state);
+  if (mode === 'replace' && window.location.hash === nextHash) {
+    // keep history.state in sync even when the hash is unchanged
+    window.history.replaceState(historyState, '', window.location.href);
+    return;
+  }
+  const url = nextHash || window.location.pathname + window.location.search;
+  if (mode === 'push') {
+    window.history.pushState(historyState, '', url);
+  } else {
+    window.history.replaceState(historyState, '', url);
   }
 }

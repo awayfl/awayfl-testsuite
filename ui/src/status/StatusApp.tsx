@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   GitBranch,
   GitCommit,
@@ -20,7 +20,8 @@ import {
   TestDetail,
   formatDuration,
 } from '../shared/types';
-import { readUrlState, writeUrlState } from '../shared/urlState';
+import { UrlState, readUrlState } from '../shared/urlState';
+import { useUrlHistory } from '../shared/useUrlHistory';
 import { useDetailTransition } from '../shared/useDetailTransition';
 import { buildTestRows, countRows, filterRows } from '../shared/testRows';
 import { SummaryBar } from '../shared/components/SummaryBar';
@@ -88,19 +89,10 @@ export const StatusApp: React.FC = () => {
     };
   }, []);
 
-  useEffect(() => {
-    writeUrlState({ filters, selection, tab });
-  }, [filters, selection, tab]);
-
-  useEffect(() => {
-    const onHash = () => {
-      const next = readUrlState();
-      setFilters(next.filters);
-      setSelection(next.selection);
-      setTab(next.tab);
-    };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+  const applyUrlState = useCallback((next: UrlState) => {
+    setFilters(next.filters);
+    setSelection(next.selection);
+    setTab(next.tab);
   }, []);
 
   const swfMap = useMemo(() => {
@@ -139,10 +131,12 @@ export const StatusApp: React.FC = () => {
   const displaySwf = displayRow?.swf;
   const displayTest = displayRow?.result ?? undefined;
 
+  const { returnToList } = useUrlHistory(filters, selection, tab, isNarrow, applyUrlState);
+
   const listVisible = isNarrow ? !detailOpen : desktopListOpen;
   const handleToggleList = () => {
     if (isNarrow) {
-      setSelection(null);
+      returnToList(() => setSelection(null));
     } else {
       setDesktopListOpen((open) => !open);
     }
