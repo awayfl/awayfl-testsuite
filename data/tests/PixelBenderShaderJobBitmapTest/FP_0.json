@@ -21,8 +21,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 1:18:27 PM",
-		"durationMs": 441,
+		"date": "12/30/2026, 9:38:18 PM",
+		"durationMs": 316,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -78,6 +78,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=PixelBenderShaderJobBitmapTest",
 	"history": [
+		{
+			"commit": "96625a5",
+			"date": "2026-12-30T21:39:22Z",
+			"version": "v0.0.18",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "1041424",
 			"date": "2026-12-30T13:19:42+01:00",

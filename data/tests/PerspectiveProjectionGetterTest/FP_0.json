@@ -29,8 +29,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 10:34:14 PM",
-		"durationMs": 695,
+		"date": "12/30/2026, 9:38:14 PM",
+		"durationMs": 412,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -216,9 +216,19 @@
 	"message": "messages 1 for frame 0 does not match",
 	"history": [
 		{
+			"commit": "96625a5",
+			"date": "2026-12-30T21:39:22Z",
+			"version": "v0.0.18",
+			"awayflVersion": "0.2.59",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 1 for frame 0 does not match"
+		},
+		{
 			"commit": "41f3022",
 			"date": "2026-12-30T22:34:22+01:00",
-			"version": null,
+			"version": "v0.0.18",
 			"awayflVersion": "0.2.59",
 			"commitMessage": "Add PerspectiveProjectionGetterTest (Flash Player baseline)",
 			"baseline": "FP_0",
