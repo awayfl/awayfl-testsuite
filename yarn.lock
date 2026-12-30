@@ -64,9 +64,9 @@
     node-html-parser "^1.4.5"
 
 "@awayjs/stage@^0.11.0":
-  version "0.11.182"
-  resolved "https://registry.yarnpkg.com/@awayjs/stage/-/stage-0.11.182.tgz#3a482d12b17ff92bf6d0e5e88b01b73aee9a0ae0"
-  integrity sha512-EnqgPfiqRDyD2jb/mXzOzJ8HB3+fFoXU4mml26A0l8V+B92xdcwiispOD6SVEV+PDB2JqG8KFiKByHxfn4z/cw==
+  version "0.11.183"
+  resolved "https://registry.yarnpkg.com/@awayjs/stage/-/stage-0.11.183.tgz#1c7c05862e5de3a01822ff710c78624c4823f640"
+  integrity sha512-zh+OayyWu+Rt+JcOXoqVxl+Kpbkn45uVLWqFkQxSzuzSqr8FGcJJoFBLdl1bTgfurUdZ8Olrr7jIhD5G6EpqIA==
 
 "@awayjs/view@^0.6.0":
   version "0.6.106"
