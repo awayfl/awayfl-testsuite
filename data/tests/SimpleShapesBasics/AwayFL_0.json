@@ -26,7 +26,7 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 9:44:31 PM",
+		"date": "12/30/2026, 10:44:49 PM",
 		"durationMs": 511,
 		"swfInfos": {
 			"frameRate": 24,
@@ -92,6 +92,16 @@
 	"preview": "player/index.html?swf=SimpleShapesBasics",
 	"message": " frame 0 671 pixels in snapshot 0 do not match ",
 	"history": [
+		{
+			"commit": "5f93623",
+			"date": "2026-12-30T22:45:37Z",
+			"version": "v0.0.20",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "frame 0 671 pixels in snapshot 0 do not match"
+		},
 		{
 			"commit": "3fc1685",
 			"date": "2026-12-30T21:45:18Z",

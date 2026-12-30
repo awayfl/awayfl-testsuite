@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "MsaaDropTest/FP_0",
 	"swfId": "MsaaDropTest",
-	"status": "failed",
+	"status": "passed",
 	"settings": {
 		"onlyTraces": true,
 		"snapShotFrames": 0,
@@ -22,8 +22,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 9:43:41 PM",
-		"durationMs": 1920,
+		"date": "12/30/2026, 10:44:01 PM",
+		"durationMs": 1880,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -41,7 +41,7 @@
 		{
 			"recordedFrameIdx": 0,
 			"testedFrameIdx": 0,
-			"match": false,
+			"match": true,
 			"messages": [
 				{
 					"recorded": "MSAA-PHASE drawn",
@@ -55,16 +55,24 @@
 				},
 				{
 					"recorded": "MSAA-RESULT a.center=0xFFFF0000 a.block=0xFF0000FF a.corner=0xFFFFFFFF b.center=0xFF00FF00 b.block=0xFF0000FF d.center=0xFFFF0000 d.block=0xFF0000FF d.corner=0xFF00FF00 c.center=0xFFFF0000 c.block=0xFF0000FF c.corner=0xFFFFFFFF",
-					"tested": "MSAA-RESULT a.center=0xFFFF0000 a.block=0xFF0000FF a.corner=0xFFFFFFFF b.center=0xFF00FF00 b.block=0xFF0000FF d.center=0xFFFF0000 d.block=0xFF0000FF d.corner=0xFFFFFFFF c.center=0xFFFF0000 c.block=0xFF0000FF c.corner=0xFFFFFFFF",
-					"match": false
+					"tested": "MSAA-RESULT a.center=0xFFFF0000 a.block=0xFF0000FF a.corner=0xFFFFFFFF b.center=0xFF00FF00 b.block=0xFF0000FF d.center=0xFFFF0000 d.block=0xFF0000FF d.corner=0xFF00FF00 c.center=0xFFFF0000 c.block=0xFF0000FF c.corner=0xFFFFFFFF",
+					"match": true
 				}
 			]
 		}
 	],
 	"snapshots": [],
 	"preview": "player/index.html?swf=MsaaDropTest",
-	"message": "messages 2 for frame 0 does not match",
 	"history": [
+		{
+			"commit": "5f93623",
+			"date": "2026-12-30T22:45:37Z",
+			"version": "v0.0.20",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "3fc1685",
 			"date": "2026-12-30T21:45:18Z",

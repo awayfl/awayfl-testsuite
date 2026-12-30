@@ -19,8 +19,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 9:45:08 PM",
-		"durationMs": 440,
+		"date": "12/30/2026, 10:45:28 PM",
+		"durationMs": 428,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -76,6 +76,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=getChildAt_AS3",
 	"history": [
+		{
+			"commit": "5f93623",
+			"date": "2026-12-30T22:45:37Z",
+			"version": "v0.0.20",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "3fc1685",
 			"date": "2026-12-30T21:45:18Z",

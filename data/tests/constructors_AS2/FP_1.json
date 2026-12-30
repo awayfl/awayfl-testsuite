@@ -20,8 +20,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 9:45:02 PM",
-		"durationMs": 420,
+		"date": "12/30/2026, 10:45:23 PM",
+		"durationMs": 394,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -172,6 +172,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=constructors_AS2",
 	"history": [
+		{
+			"commit": "5f93623",
+			"date": "2026-12-30T22:45:37Z",
+			"version": "v0.0.20",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
 		{
 			"commit": "3fc1685",
 			"date": "2026-12-30T21:45:18Z",

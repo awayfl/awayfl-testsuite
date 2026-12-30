@@ -21,8 +21,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 11:40:37 PM",
-		"durationMs": 1438,
+		"date": "12/30/2026, 10:44:56 PM",
+		"durationMs": 1528,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -184,9 +184,18 @@
 	"preview": "player/index.html?swf=SoundSpectrumTest",
 	"history": [
 		{
+			"commit": "5f93623",
+			"date": "2026-12-30T22:45:37Z",
+			"version": "v0.0.20",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
 			"commit": "d8b80de",
 			"date": "2026-12-30T23:40:45+01:00",
-			"version": null,
+			"version": "v0.0.20",
 			"awayflVersion": "0.2.60",
 			"commitMessage": "Update to awayfl-player 0.2.60 and playerglobal 0.2.481 and record sound test results",
 			"baseline": "FP_0",
@@ -195,7 +204,7 @@
 		{
 			"commit": "3e002f5",
 			"date": "2026-12-30T23:36:04+01:00",
-			"version": null,
+			"version": "v0.0.20",
 			"awayflVersion": "0.2.59",
 			"commitMessage": "Add Sound API tests",
 			"baseline": "FP_0",
