@@ -27,8 +27,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 10:59:56 PM",
-		"durationMs": 307,
+		"date": "1/1/2027, 11:03:45 PM",
+		"durationMs": 459,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -88,6 +88,16 @@
 	"preview": "player/index.html?swf=FillStrokeDraw",
 	"message": " frame 0 308 pixels in snapshot 0 do not match ",
 	"history": [
+		{
+			"commit": "6028180",
+			"date": "2027-01-01T23:05:27Z",
+			"version": "v0.0.26",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 308 pixels in snapshot 0 do not match"
+		},
 		{
 			"commit": "b9aaba6",
 			"date": "2027-01-01T23:01:16Z",

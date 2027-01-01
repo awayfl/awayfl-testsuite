@@ -29,8 +29,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 11:00:06 PM",
-		"durationMs": 926,
+		"date": "1/1/2027, 11:04:00 PM",
+		"durationMs": 1251,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -131,6 +131,15 @@
 	],
 	"preview": "player/index.html?swf=MaskSpanCacheTest",
 	"history": [
+		{
+			"commit": "6028180",
+			"date": "2027-01-01T23:05:27Z",
+			"version": "v0.0.26",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
 		{
 			"commit": "b9aaba6",
 			"date": "2027-01-01T23:01:16Z",

@@ -29,8 +29,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 11:00:13 PM",
-		"durationMs": 348,
+		"date": "1/1/2027, 11:04:08 PM",
+		"durationMs": 521,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -215,6 +215,16 @@
 	"preview": "player/index.html?swf=PerspectiveProjectionGetterTest",
 	"message": "messages 1 for frame 0 does not match",
 	"history": [
+		{
+			"commit": "6028180",
+			"date": "2027-01-01T23:05:27Z",
+			"version": "v0.0.26",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 1 for frame 0 does not match"
+		},
 		{
 			"commit": "b9aaba6",
 			"date": "2027-01-01T23:01:16Z",

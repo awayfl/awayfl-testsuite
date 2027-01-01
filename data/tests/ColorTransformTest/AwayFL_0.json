@@ -30,8 +30,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 10:59:50 PM",
-		"durationMs": 620,
+		"date": "1/1/2027, 11:03:38 PM",
+		"durationMs": 879,
 		"swfInfos": {
 			"frameRate": 30,
 			"swfVersion": 16,
@@ -90,6 +90,15 @@
 	],
 	"preview": "player/index.html?swf=ColorTransformTest",
 	"history": [
+		{
+			"commit": "6028180",
+			"date": "2027-01-01T23:05:27Z",
+			"version": "v0.0.26",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
 		{
 			"commit": "b9aaba6",
 			"date": "2027-01-01T23:01:16Z",
