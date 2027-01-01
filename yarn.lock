@@ -69,9 +69,9 @@
   integrity sha512-zh+OayyWu+Rt+JcOXoqVxl+Kpbkn45uVLWqFkQxSzuzSqr8FGcJJoFBLdl1bTgfurUdZ8Olrr7jIhD5G6EpqIA==
 
 "@awayjs/view@^0.6.0":
-  version "0.6.106"
-  resolved "https://registry.yarnpkg.com/@awayjs/view/-/view-0.6.106.tgz#2813d6bad220f5eb907877cf012160cd743d912c"
-  integrity sha512-qFyn0sD9gokp9nrI5giNPVKmgWhul0twgUnImwi73xsTBOo+hV5viaMEEnNGNLuxDu9Q9MPQa7xOt15asfrn1A==
+  version "0.6.107"
+  resolved "https://registry.yarnpkg.com/@awayjs/view/-/view-0.6.107.tgz#8300b248bb6ba659630d8366658704e7ca136a38"
+  integrity sha512-XGjYV6wpQQ8JALyEC92OvOO37l59/woAddPGWlGiIncKJX90C5p1Xa3EEr+V2lTIGcBlfaAAVohbZ22RZefbvA==
 
 "@babel/code-frame@^7.0.0":
   version "7.10.4"
