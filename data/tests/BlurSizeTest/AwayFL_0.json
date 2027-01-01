@@ -28,8 +28,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 10:56:16 PM",
-		"durationMs": 834,
+		"date": "1/1/2027, 10:59:42 PM",
+		"durationMs": 695,
 		"swfInfos": {
 			"frameRate": 30,
 			"swfVersion": 16,
@@ -130,6 +130,15 @@
 	],
 	"preview": "player/index.html?swf=BlurSizeTest",
 	"history": [
+		{
+			"commit": "b9aaba6",
+			"date": "2027-01-01T23:01:16Z",
+			"version": "v0.0.25",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
 		{
 			"commit": "4b399a7",
 			"date": "2027-01-01T22:57:48Z",

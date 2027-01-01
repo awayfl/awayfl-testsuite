@@ -19,8 +19,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 10:56:18 PM",
-		"durationMs": 1336,
+		"date": "1/1/2027, 10:59:43 PM",
+		"durationMs": 1310,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -57,6 +57,16 @@
 	"preview": "player/index.html?swf=ButtonComponent",
 	"message": "number of messages for frame 0 does not match",
 	"history": [
+		{
+			"commit": "b9aaba6",
+			"date": "2027-01-01T23:01:16Z",
+			"version": "v0.0.25",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "number of messages for frame 0 does not match"
+		},
 		{
 			"commit": "4b399a7",
 			"date": "2027-01-01T22:57:48Z",
