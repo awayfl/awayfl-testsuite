@@ -16,14 +16,14 @@
 	},
 	"recorded": {
 		"player": "flashplayer",
-		"date": "12/23/2026, 2:08:37 PM",
-		"durationMs": 4040,
+		"date": "1/1/2027, 5:33:45 PM",
+		"durationMs": 4515,
 		"swfInfos": null
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 4:15:07 PM",
-		"durationMs": 3415,
+		"date": "1/1/2027, 5:35:17 PM",
+		"durationMs": 2665,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -34,7 +34,7 @@
 			"swfVersion": 16,
 			"frameRate": 24,
 			"width": 1500,
-			"height": 1440
+			"height": 1800
 		}
 	},
 	"frames": [
@@ -132,6 +132,26 @@
 					"recorded": "  mask 2700/2700 rest 9000/9000 out 0",
 					"tested": "  mask 2700/2700 rest 9000/9000 out 0",
 					"match": true
+				},
+				{
+					"recorded": "OM-M draw 2x+(30,20): PASS ok",
+					"tested": "OM-M draw 2x+(30,20): PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 3000/3000 out 0",
+					"tested": "  in 3000/3000 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-N draw 2x+(30,20): PASS ok",
+					"tested": "OM-N draw 2x+(30,20): PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 3000/3000 out 0",
+					"tested": "  in 3000/3000 out 0",
+					"match": true
 				}
 			]
 		}
@@ -139,6 +159,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=OrphanMaskTest",
 	"history": [
+		{
+			"commit": "7027118",
+			"date": "2027-01-01T17:35:32+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "OrphanMaskTest: add 2x+translate off-stage sibling mask draw panels (M, N)",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "4c76ed3",
 			"date": "2027-01-01T16:16:42Z",
