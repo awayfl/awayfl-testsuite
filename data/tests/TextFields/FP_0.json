@@ -21,8 +21,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 11:57:22 PM",
-		"durationMs": 743,
+		"date": "1/1/2027, 4:11:42 PM",
+		"durationMs": 455,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -69,6 +69,16 @@
 	"preview": "player/index.html?swf=TextFields",
 	"message": "messages 2 for frame 0 does not match",
 	"history": [
+		{
+			"commit": "3fdcec4",
+			"date": "2027-01-01T16:12:00Z",
+			"version": "v0.0.22",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 2 for frame 0 does not match"
+		},
 		{
 			"commit": "56a9ff8",
 			"date": "2026-12-30T23:57:38Z",

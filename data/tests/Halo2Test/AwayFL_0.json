@@ -28,8 +28,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 11:56:03 PM",
-		"durationMs": 740,
+		"date": "1/1/2027, 4:10:08 PM",
+		"durationMs": 873,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -88,6 +88,15 @@
 	],
 	"preview": "player/index.html?swf=Halo2Test",
 	"history": [
+		{
+			"commit": "3fdcec4",
+			"date": "2027-01-01T16:12:00Z",
+			"version": "v0.0.22",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
 		{
 			"commit": "56a9ff8",
 			"date": "2026-12-30T23:57:38Z",
