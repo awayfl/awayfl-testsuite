@@ -57,9 +57,9 @@
   integrity sha512-91GIpDkMxi2AcSuHL+uYMGhlB1a+kbNcTp9S9Ov5ArGEqamdsrrXnw3L54zlAqAitiiTtF2/JwHSi6evKFXN7w==
 
 "@awayjs/scene@^0.13.0":
-  version "0.13.343"
-  resolved "https://registry.yarnpkg.com/@awayjs/scene/-/scene-0.13.343.tgz#2c2b7040bf3089f5a089047a80778c273d3eba55"
-  integrity sha512-PZs8c4gxtQHnNO3oyzd12QVJILzoY/ojucnqj3SZeI3e/tVR0XUXtADoDjzsgEmI1Te0lPR/1MkoUpIrazBsiQ==
+  version "0.13.344"
+  resolved "https://registry.yarnpkg.com/@awayjs/scene/-/scene-0.13.344.tgz#9dc710f3e1f31f469767fe204710537aedc7b7ae"
+  integrity sha512-RUmhYgDg2XWwhauZoIntHdzlRZiRhz+VGr+4vkMGrOOwsXbGhgk7ty9/m99W+C8vW7ydXfKyOWmjezsiEyWnLw==
   dependencies:
     node-html-parser "^1.4.5"
 
