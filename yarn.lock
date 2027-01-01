@@ -52,9 +52,9 @@
   integrity sha512-1Cw7hrHAEDlYXzWUSwLOtUT0j4Ls5NKqejhwTNsPgEIgbfzJDjL50s2EgXbrcltmlv+EAqxXNvGL+KhfzksQbw==
 
 "@awayjs/renderer@^0.11.0":
-  version "0.11.117"
-  resolved "https://registry.yarnpkg.com/@awayjs/renderer/-/renderer-0.11.117.tgz#ed5382ccfd36d22cd54679d8b343f9e4d862154d"
-  integrity sha512-HkPx+W0vw0s1g5/AJH/pvh4S8dxpRORNf9JfisrceVCvrsqDVM4+bkc6fpD856FItldMzTmC6hwhJQ3p9SS1fg==
+  version "0.11.118"
+  resolved "https://registry.yarnpkg.com/@awayjs/renderer/-/renderer-0.11.118.tgz#3802f7cdde30062cfd72812ba1ff26ba51a25182"
+  integrity sha512-9YpX6X/Ak/3H5goGJFiEsNXwfXfFoLTFiKXuaW7AyH/WIMr2Q0S6GicIDw6T8h33/XFbq4H0VPxdASOIcDpIfA==
 
 "@awayjs/scene@^0.13.0":
   version "0.13.342"
