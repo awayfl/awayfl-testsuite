@@ -20,8 +20,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 4:16:40 PM",
-		"durationMs": 4703,
+		"date": "1/1/2027, 10:57:47 PM",
+		"durationMs": 4392,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -87,6 +87,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=timeline_attachMovie_AS2",
 	"history": [
+		{
+			"commit": "4b399a7",
+			"date": "2027-01-01T22:57:48Z",
+			"version": "v0.0.24",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
 		{
 			"commit": "4c76ed3",
 			"date": "2027-01-01T16:16:42Z",

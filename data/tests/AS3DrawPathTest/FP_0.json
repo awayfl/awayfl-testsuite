@@ -29,8 +29,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 4:14:07 PM",
-		"durationMs": 1065,
+		"date": "1/1/2027, 10:56:08 PM",
+		"durationMs": 644,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 10,
@@ -131,6 +131,15 @@
 	],
 	"preview": "player/index.html?swf=AS3DrawPathTest",
 	"history": [
+		{
+			"commit": "4b399a7",
+			"date": "2027-01-01T22:57:48Z",
+			"version": "v0.0.24",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "4c76ed3",
 			"date": "2027-01-01T16:16:42Z",

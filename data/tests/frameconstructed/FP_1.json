@@ -24,8 +24,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 4:16:30 PM",
-		"durationMs": 649,
+		"date": "1/1/2027, 10:57:40 PM",
+		"durationMs": 383,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -217,6 +217,16 @@
 	"preview": "player/index.html?swf=frameconstructed",
 	"message": "messages 0 for frame 0 does not match",
 	"history": [
+		{
+			"commit": "4b399a7",
+			"date": "2027-01-01T22:57:48Z",
+			"version": "v0.0.24",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "failed",
+			"error": "messages 0 for frame 0 does not match"
+		},
 		{
 			"commit": "4c76ed3",
 			"date": "2027-01-01T16:16:42Z",

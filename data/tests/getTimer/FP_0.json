@@ -19,8 +19,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 4:16:32 PM",
-		"durationMs": 614,
+		"date": "1/1/2027, 10:57:41 PM",
+		"durationMs": 327,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -47,7 +47,7 @@
 				},
 				{
 					"recorded": "this.getTimer() = 22",
-					"tested": "this.getTimer() = 6",
+					"tested": "this.getTimer() = 4",
 					"match": false
 				}
 			]
@@ -57,6 +57,16 @@
 	"preview": "player/index.html?swf=getTimer",
 	"message": "messages 1 for frame 0 does not match",
 	"history": [
+		{
+			"commit": "4b399a7",
+			"date": "2027-01-01T22:57:48Z",
+			"version": "v0.0.24",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 1 for frame 0 does not match"
+		},
 		{
 			"commit": "4c76ed3",
 			"date": "2027-01-01T16:16:42Z",

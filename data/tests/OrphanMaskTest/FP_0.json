@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "OrphanMaskTest/FP_0",
 	"swfId": "OrphanMaskTest",
-	"status": "passed",
+	"status": "failed",
 	"settings": {
 		"onlyTraces": true,
 		"snapShotFrames": 0,
@@ -22,8 +22,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 5:35:17 PM",
-		"durationMs": 2665,
+		"date": "1/1/2027, 10:56:46 PM",
+		"durationMs": 2389,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -41,7 +41,7 @@
 		{
 			"recordedFrameIdx": 0,
 			"testedFrameIdx": 0,
-			"match": true,
+			"match": false,
 			"messages": [
 				{
 					"recorded": "OM-D draw 1: PASS ok",
@@ -135,34 +135,45 @@
 				},
 				{
 					"recorded": "OM-M draw 2x+(30,20): PASS ok",
-					"tested": "OM-M draw 2x+(30,20): PASS ok",
-					"match": true
+					"tested": "OM-M draw 2x+(30,20): FAIL ok",
+					"match": false
 				},
 				{
 					"recorded": "  in 3000/3000 out 0",
-					"tested": "  in 3000/3000 out 0",
-					"match": true
+					"tested": "  in 25/3000 out 600",
+					"match": false
 				},
 				{
 					"recorded": "OM-N draw 2x+(30,20): PASS ok",
-					"tested": "OM-N draw 2x+(30,20): PASS ok",
-					"match": true
+					"tested": "OM-N draw 2x+(30,20): FAIL ok",
+					"match": false
 				},
 				{
 					"recorded": "  in 3000/3000 out 0",
-					"tested": "  in 3000/3000 out 0",
-					"match": true
+					"tested": "  in 25/3000 out 600",
+					"match": false
 				}
 			]
 		}
 	],
 	"snapshots": [],
 	"preview": "player/index.html?swf=OrphanMaskTest",
+	"message": "messages 18 for frame 0 does not match",
 	"history": [
+		{
+			"commit": "4b399a7",
+			"date": "2027-01-01T22:57:48Z",
+			"version": "v0.0.24",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 18 for frame 0 does not match"
+		},
 		{
 			"commit": "7027118",
 			"date": "2027-01-01T17:35:32+01:00",
-			"version": null,
+			"version": "v0.0.24",
 			"awayflVersion": "0.2.60",
 			"commitMessage": "OrphanMaskTest: add 2x+translate off-stage sibling mask draw panels (M, N)",
 			"baseline": "FP_0",
