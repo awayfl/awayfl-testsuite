@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "DrawMatrixTest/FP_0",
 	"swfId": "DrawMatrixTest",
-	"status": "failed",
+	"status": "passed",
 	"settings": {
 		"onlyTraces": true,
 		"snapShotFrames": 0,
@@ -24,8 +24,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 4:09:54 PM",
-		"durationMs": 795,
+		"date": "1/1/2027, 4:14:36 PM",
+		"durationMs": 823,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -43,7 +43,7 @@
 		{
 			"recordedFrameIdx": 0,
 			"testedFrameIdx": 0,
-			"match": false,
+			"match": true,
 			"messages": [
 				{
 					"recorded": "DRAWTEST none: (5,5)=ffff0000 (25,25)=ff0000ff (30,30)=ff0000ff (45,45)=0 (60,60)=0 (70,20)=0 (75,75)=0",
@@ -77,8 +77,8 @@
 				},
 				{
 					"recorded": "DRAWTEST childGlow scale2: (5,5)=ffff0000 (25,25)=ffff0000 (30,30)=ffff0000 (45,45)=ffff0000 (60,60)=ff0000ff (70,20)=0 (75,75)=0",
-					"tested": "DRAWTEST childGlow scale2: (5,5)=ffff0000 (25,25)=ffff0000 (30,30)=ffff0000 (45,45)=ffcf3000 (60,60)=ff0000ff (70,20)=0 (75,75)=3000ff00",
-					"match": false
+					"tested": "DRAWTEST childGlow scale2: (5,5)=ffff0000 (25,25)=ffff0000 (30,30)=ffff0000 (45,45)=ffff0000 (60,60)=ff0000ff (70,20)=0 (75,75)=0",
+					"match": true
 				},
 				{
 					"recorded": "DRAWTEST childGlow rot45: (5,5)=0 (25,25)=ffff0000 (30,30)=ffff0000 (45,45)=ff0000ff (60,60)=0 (70,20)=0 (75,75)=0",
@@ -135,8 +135,16 @@
 	],
 	"snapshots": [],
 	"preview": "player/index.html?swf=DrawMatrixTest",
-	"message": "messages 6 for frame 0 does not match",
 	"history": [
+		{
+			"commit": "4c76ed3",
+			"date": "2027-01-01T16:16:42Z",
+			"version": "v0.0.23",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "3fdcec4",
 			"date": "2027-01-01T16:12:00Z",

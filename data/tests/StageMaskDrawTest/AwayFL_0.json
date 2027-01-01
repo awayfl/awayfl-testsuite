@@ -29,8 +29,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 4:11:29 PM",
-		"durationMs": 1093,
+		"date": "1/1/2027, 4:16:10 PM",
+		"durationMs": 1177,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -89,6 +89,15 @@
 	],
 	"preview": "player/index.html?swf=StageMaskDrawTest",
 	"history": [
+		{
+			"commit": "4c76ed3",
+			"date": "2027-01-01T16:16:42Z",
+			"version": "v0.0.23",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
 		{
 			"commit": "3fdcec4",
 			"date": "2027-01-01T16:12:00Z",

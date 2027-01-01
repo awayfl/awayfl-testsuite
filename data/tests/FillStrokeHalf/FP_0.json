@@ -27,8 +27,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 4:10:01 PM",
-		"durationMs": 582,
+		"date": "1/1/2027, 4:14:43 PM",
+		"durationMs": 513,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -88,6 +88,16 @@
 	"preview": "player/index.html?swf=FillStrokeHalf",
 	"message": " frame 0 451 pixels in snapshot 0 do not match ",
 	"history": [
+		{
+			"commit": "4c76ed3",
+			"date": "2027-01-01T16:16:42Z",
+			"version": "v0.0.23",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "frame 0 451 pixels in snapshot 0 do not match"
+		},
 		{
 			"commit": "3fdcec4",
 			"date": "2027-01-01T16:12:00Z",
