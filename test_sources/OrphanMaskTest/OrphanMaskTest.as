@@ -139,6 +139,7 @@ package
 
          makeDrawPanels();
          makeRemovedMaskPanels();
+         makeScaledDrawPanels();
 
          addEventListener(Event.ENTER_FRAME, onFrame);
       }
@@ -236,6 +237,100 @@ package
          tfL.selectable = false;
          tfL.text = "mask not moved yet";
          addChild(tfL);
+      }
+
+      private var scaledPanels:Array = [];
+
+      private function makeScaledDrawPanels():void
+      {
+         makePanel(0, 4, "M  draw 2x+(30,20): off-stage sibling mask");
+         makePanel(1, 4, "N  draw 2x+(30,20): off-stage sibling mask (cache)");
+         addScaledDrawPanel(0, "M", false);
+         addScaledDrawPanel(1, "N", true);
+      }
+
+      private function addScaledDrawPanel(col:int, tag:String, useCache:Boolean):void
+      {
+         var top:Sprite = new Sprite();
+         top.x = 5;
+         top.y = 5;
+         var content:Sprite = new Sprite();
+         content.graphics.beginFill(0xE07020);
+         content.graphics.drawRect(0, 0, 120, 90);
+         content.graphics.endFill();
+         var maskShape:Shape = new Shape();
+         maskShape.graphics.beginFill(0x000000);
+         maskShape.graphics.drawRect(0, 0, 60, 50);
+         maskShape.graphics.endFill();
+         maskShape.x = 15;
+         maskShape.y = 15;
+         top.addChild(content);
+         top.addChild(maskShape);
+         content.mask = maskShape;
+         content.cacheAsBitmap = useCache;
+
+         var bmd:BitmapData = new BitmapData(300, 200, true, 0);
+         var bm:Bitmap = new Bitmap(bmd);
+         bm.x = col * PW + 20;
+         bm.y = 4 * PH + 40;
+         addChild(bm);
+
+         // green outline at expected transformed mask rect: (70, 60, 120, 100)
+         var guide:Shape = new Shape();
+         guide.graphics.lineStyle(1, 0x00FF00);
+         guide.graphics.drawRect(col * PW + 20 + 70, 4 * PH + 40 + 60, 120, 100);
+         addChild(guide);
+
+         var tf:TextField = new TextField();
+         tf.autoSize = TextFieldAutoSize.LEFT;
+         tf.defaultTextFormat = new TextFormat("_sans", 12, 0xFFFFFF);
+         tf.x = col * PW + 16;
+         tf.y = 4 * PH + 244;
+         tf.selectable = false;
+         tf.text = "not drawn";
+         addChild(tf);
+
+         scaledPanels.push({
+            tag: tag,
+            source: content,
+            parent: top,
+            bmd: bmd,
+            tf: tf
+         });
+      }
+
+      private function drawScaledPanel(index:int):void
+      {
+         var d:Object = scaledPanels[index];
+         d.bmd.fillRect(d.bmd.rect, 0);
+         var result:String;
+         try
+         {
+            d.bmd.draw(d.source, new Matrix(2, 0, 0, 2, 30, 20));
+            result = "ok";
+         }
+         catch (err:*)
+         {
+            result = "threw " + err;
+         }
+         if (d.source.parent != d.parent)
+            result += ", parent changed";
+         var inside:int = 0;
+         var outside:int = 0;
+         for (var y:int = 0; y < 200; y += 2)
+            for (var x:int = 0; x < 300; x += 2)
+               if ((d.bmd.getPixel32(x, y) >>> 24) > 0x80)
+               {
+                  if (x >= 70 && x < 190 && y >= 60 && y < 160)
+                     inside++;
+                  else
+                     outside++;
+               }
+         var passed:Boolean = result == "ok" && inside == 3000 && outside == 0;
+         var msg:String = "draw 2x+(30,20): " + (passed ? "PASS " : "FAIL ") + result
+            + "\n  in " + inside + "/3000 out " + outside;
+         d.tf.text = msg;
+         trace("OM-" + d.tag + " " + msg);
       }
 
       private function namedClip(col:int, x:Number, y:Number, symbol:Class = null):MovieClip
@@ -524,7 +619,12 @@ package
             removedK.x += dx;
             removedL.x += dx;
          }
-         else if (frames > 11)
+         else if (frames == 12)
+         {
+            drawScaledPanel(0);
+            drawScaledPanel(1);
+         }
+         else if (frames > 12)
          {
             removeEventListener(Event.ENTER_FRAME, onFrame);
          }
