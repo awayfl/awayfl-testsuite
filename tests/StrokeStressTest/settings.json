@@ -1,0 +1,12 @@
+{
+	"onlyTraces": true,
+	"snapShotFrames": 0,
+	"stopRecAfterFrame": 12,
+	"tags": [
+		"shapes",
+		"lines",
+		"strokes",
+		"performance"
+	],
+	"baseline": "FP_0"
+}

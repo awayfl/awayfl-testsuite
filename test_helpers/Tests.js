@@ -35,6 +35,18 @@ function readSettings(testDir) {
 	}
 }
 
+async function readStrokeTiming() {
+	for (const frame of page.frames()) {
+		try {
+			const timing = await frame.evaluate(() => window.getStrokeTiming ? window.getStrokeTiming() : null);
+			if (timing) return timing;
+		} catch (e) {
+			// A frame may have navigated; timing is informational.
+		}
+	}
+	return null;
+}
+
 let runTestsOnFolder = function (testsRoot) {
 	if (!fs.existsSync(testsRoot)) return;
 	let entries = fs.readdirSync(testsRoot).sort();
@@ -82,6 +94,48 @@ let runTestsOnFolder = function (testsRoot) {
 
 				loadTestResults(testData);
 				expect(testData.testData).toMatchObject({ result: "success" });
+
+				if (name === "StrokeStressTest") {
+					const mainPath = path.join(folderPath, "testData.json");
+					const mainResult = fs.readFileSync(mainPath);
+					const first = await readStrokeTiming();
+					if (first) {
+						console.log("StrokeStressTest " + first.mode.toUpperCase() + ": " + first.tessellationMs.toFixed(1) + " ms tessellation");
+						if (first.supported) {
+							let fallback;
+							let fallbackDone;
+							const fallbackFinished = new Promise((done) => { fallbackDone = done; });
+							const listener = (message) => {
+								if (isEndMessage(message)) fallbackDone();
+							};
+							page.on("console", listener);
+							try {
+								await page.goto(url + "&strokeTessellator=ts");
+								await fallbackFinished;
+								fallback = await readStrokeTiming();
+								loadTestResults(testData);
+								expect(testData.testData).toMatchObject({ result: "success" });
+							} finally {
+								page.off("console", listener);
+								// Keep the default run's result unless the fallback output failed.
+								let failed = false;
+								try {
+									failed = JSON.parse(fs.readFileSync(mainPath, "utf8")).result !== "success";
+								} catch (e) {
+									failed = true;
+								}
+								if (!failed) fs.writeFileSync(mainPath, mainResult);
+							}
+							if (fallback) {
+								console.log("StrokeStressTest " + fallback.mode.toUpperCase() + ": " + fallback.tessellationMs.toFixed(1) + " ms tessellation");
+								if (first.mode === "wasm" && fallback.mode === "ts" && first.tessellationMs > 0)
+									console.log("StrokeStressTest speed-up: " + (fallback.tessellationMs / first.tessellationMs).toFixed(2) + "x");
+							}
+						} else {
+							console.log("StrokeStressTest: installed graphics has no USE_WASM_STROKES setting; skipped TypeScript fallback run.");
+						}
+					}
+				}
 			});
 		});
 	}

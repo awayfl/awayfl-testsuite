@@ -22,6 +22,24 @@ as `tests/<name>/<baseline>/testData.json`. The server compares it with `recorde
 If port 8080 is already used, jest-puppeteer reuses that server (`usedPortAction: 'ignore'`).
 Make sure it serves this checkout, otherwise new SWFs are missing and tests time out.
 
+## Stroke tessellation benchmark
+
+The normal Jest run of `StrokeStressTest` prints the WASM and TypeScript tessellation times and
+the speed-up. Only the SWF's deterministic traces are compared with its baseline. On graphics
+versions without `USE_WASM_STROKES`, it runs once with the default tessellator.
+
+For repeated runs, use the separate benchmark script. It starts its own server and does not
+overwrite test results:
+
+```bash
+yarn build:dev
+node scripts/bench-strokes.js --runs 3
+node scripts/bench-strokes.js --runs 3 --out /tmp/stroke-timing.json
+```
+
+Individual runs can be selected in the player URL with `strokeTessellator=wasm` or
+`strokeTessellator=ts`, which sets `graphics.USE_WASM_STROKES` through `ConfigManager`.
+
 ## React UIs
 
 The status UI (static, for GitHub Pages) and the authoring UI (talks to `server.js`) live in `ui/`

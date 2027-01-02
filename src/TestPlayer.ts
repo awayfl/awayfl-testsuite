@@ -5,9 +5,11 @@ import { AVMPlayer } from "@awayfl/awayfl-player";
 import { LoaderEvent } from "@awayjs/core"
 import { AVMEvent } from '@awayfl/swf-loader';
 import { Settings as SceneSettings } from "@awayjs/scene";
+import { setupStrokeTiming } from "./strokeTiming";
 
 SceneSettings.USE_UNSAFE_FILTERS = true;
 SceneSettings.USE_UNSAFE_BLENDS = true;
+setupStrokeTiming();
 
 class TestPlayer extends AVMPlayer {
 

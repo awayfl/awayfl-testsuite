@@ -25,6 +25,7 @@
 		"postversion": "npm run addVersion && git push && git push --tags",
 		"pretest": "npm run build:dev",
 		"test": "jest",
+		"bench:strokes": "node ./scripts/bench-strokes.js",
 		"test:clean": "node ./scripts/build-gh-pages.js --clean",
 		"build:pages": "node ./scripts/build-gh-pages.js",
 		"export:sample": "node ui/scripts/export-local-sample.mjs"
