@@ -19,8 +19,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 9:27:28 AM",
-		"durationMs": 1043,
+		"date": "1/2/2027, 9:30:27 AM",
+		"durationMs": 1283,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -57,9 +57,18 @@
 	"preview": "player/index.html?swf=Simple9",
 	"history": [
 		{
+			"commit": "7a9bec7",
+			"date": "2027-01-02T09:31:29+01:00",
+			"version": "v0.0.28",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
 			"commit": "37e2855",
 			"date": "2027-01-02T09:28:40+01:00",
-			"version": null,
+			"version": "v0.0.28",
 			"awayflVersion": "0.2.60",
 			"commitMessage": "update test results",
 			"baseline": "FP_0",

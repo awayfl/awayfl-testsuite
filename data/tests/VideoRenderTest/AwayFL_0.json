@@ -31,8 +31,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 9:28:05 AM",
-		"durationMs": 2635,
+		"date": "1/2/2027, 9:31:10 AM",
+		"durationMs": 2824,
 		"swfInfos": {
 			"frameRate": 20,
 			"swfVersion": 27,
@@ -92,9 +92,18 @@
 	"preview": "player/index.html?swf=VideoRenderTest",
 	"history": [
 		{
+			"commit": "7a9bec7",
+			"date": "2027-01-02T09:31:29+01:00",
+			"version": "v0.0.28",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
 			"commit": "37e2855",
 			"date": "2027-01-02T09:28:40+01:00",
-			"version": null,
+			"version": "v0.0.28",
 			"awayflVersion": "0.2.60",
 			"commitMessage": "update test results",
 			"baseline": "AwayFL_0",
@@ -103,7 +112,7 @@
 		{
 			"commit": "3dce1c0",
 			"date": "2027-01-02T09:26:13+01:00",
-			"version": null,
+			"version": "v0.0.28",
 			"awayflVersion": "0.2.60",
 			"commitMessage": "Add Flash video tests",
 			"baseline": "AwayFL_0",
