@@ -1,3 +1,4 @@
+import { parseSearch, tagTermMode } from './search';
 import {
   Counts,
   FilterState,
@@ -109,7 +110,21 @@ export function countRows(rows: TestRow[]): Counts {
 }
 
 export function filterRows(rows: TestRow[], filters: FilterState, includeEmpty: boolean): TestRow[] {
-  const q = filters.q.trim().toLowerCase();
+  const terms = parseSearch(filters.q);
+  const knownTags: Record<string, boolean> = Object.create(null);
+  if (terms.some((term) => term.kind === 'tag' && term.value)) {
+    for (const row of rows) {
+      for (const tag of rowTags(row)) knownTags[tag.toLowerCase()] = true;
+    }
+  }
+  const knownTagNames = Object.keys(knownTags);
+  const matchers = terms
+    .filter((term) => term.kind !== 'tag' || term.value !== '')
+    .map((term) => ({
+      ...term,
+      mode: term.kind === 'tag' ? tagTermMode(term.value, knownTagNames) : 'exact',
+    }));
+
   return rows.filter((row) => {
     const { swf, result } = row;
     if (!result && !includeEmpty) return false;
@@ -123,14 +138,15 @@ export function filterRows(rows: TestRow[], filters: FilterState, includeEmpty: 
       if (filters.tagMode === 'all' ? !filters.tags.every(hit) : !filters.tags.some(hit)) return false;
     }
 
-    if (q) {
-      const found =
-        swf.name.toLowerCase().includes(q) ||
-        swf.id.toLowerCase().includes(q) ||
-        tags.some((tg) => tg.includes(q)) ||
-        Boolean(result?.message && result.message.toLowerCase().includes(q));
-      if (!found) return false;
-    }
-    return true;
+    if (matchers.length === 0) return true;
+    const name = swf.name.toLowerCase();
+    const id = swf.id.toLowerCase();
+    return matchers.every((term) => {
+      if (term.kind === 'name') return name.includes(term.value) || id.includes(term.value);
+      return tags.some((tag) => {
+        const lower = tag.toLowerCase();
+        return term.mode === 'exact' ? lower === term.value : lower.startsWith(term.value);
+      });
+    });
   });
 }

@@ -62,6 +62,13 @@ Tags are lowercase slugs (`a-z`, `0-9`, `_`, `-`), describing the features or su
 `timeline_playhead`, `mouse_touch_handling`, `ui_components`, `bitmaps`, `pixel_matching`,
 `stage_rendering`, `bitmapdata_draw`).
 
+Both the status UI and the authoring UI search by test name and tags. Separate terms with spaces;
+a test must match every term. Plain words match a case-insensitive substring of the test name or id.
+A term starting with `#` matches that exact tag, ignoring case. For example, `#shapes simple`
+finds tests tagged `shapes` whose name contains `simple`. While typing, the search box suggests
+matching tags; an incomplete `#sha` matches tags starting with `sha`, and a bare `#` does not filter.
+Selected tag chips in the filter bar are combined with the search.
+
 ## 3. Baseline selection and re-recording
 
 - **Overwrite on re-record:** Re-recording overwrites the existing recording folder for that player
