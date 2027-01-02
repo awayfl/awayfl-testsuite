@@ -8,7 +8,7 @@ export interface SearchTerm {
 
 export const MAX_TAG_SUGGESTIONS = 12;
 
-/** #tag matches tags; every other whitespace-separated term matches test names or ids. */
+/** Split into whitespace-separated terms. Hash terms are resolved against existing tags below. */
 export function parseSearch(query: string): SearchTerm[] {
   const trimmed = query.trim();
   if (!trimmed) return [];
@@ -19,17 +19,12 @@ export function parseSearch(query: string): SearchTerm[] {
   );
 }
 
-export type TagTermMode = 'any' | 'exact' | 'prefix' | 'unknown';
-
-export function tagTermMode(value: string, knownTags: Iterable<string>): TagTermMode {
-  let prefix = false;
-  if (!value) return 'any';
-  for (const tag of knownTags) {
-    const lower = tag.toLowerCase();
-    if (lower === value) return 'exact';
-    if (lower.startsWith(value)) prefix = true;
+/** Only an exact existing #tag filters by tag. Other terms filter by test name or id. */
+export function resolveSearchTerm(term: SearchTerm, isKnownTag: (lowerTag: string) => boolean): SearchTerm {
+  if (term.kind === 'tag' && term.value !== '' && !isKnownTag(term.value)) {
+    return { ...term, kind: 'name' };
   }
-  return prefix ? 'prefix' : 'unknown';
+  return term;
 }
 
 const isSpace = (ch: string | undefined) => ch !== undefined && /\s/.test(ch);

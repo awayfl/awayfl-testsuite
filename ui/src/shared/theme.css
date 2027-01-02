@@ -408,7 +408,13 @@ a:hover {
 
 .search-clear {
   position: absolute;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
   right: 6px;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
   background: transparent;
   border: none;
   color: var(--text-muted);

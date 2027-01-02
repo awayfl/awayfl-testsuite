@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Search, X, Tag } from 'lucide-react';
 import { FilterState, TagEntry } from '../types';
-import { parseSearch, replaceTermWithTag, suggestTags, tagTermMode, termAtCaret } from '../search';
+import { parseSearch, replaceTermWithTag, resolveSearchTerm, suggestTags, termAtCaret } from '../search';
 
 interface FilterBarProps {
   filters: FilterState;
@@ -53,7 +53,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
   const current = termAtCaret(searchDraft, caret);
   const terms = useMemo(() => parseSearch(searchDraft), [searchDraft]);
-  const knownTagNames = useMemo(() => tags.map((t) => t.name), [tags]);
+  const knownTagNames = useMemo(() => tags.map((t) => t.name.toLowerCase()), [tags]);
   const suggestions = useMemo(() => {
     const otherTerms = parseSearch(
       searchDraft.slice(0, current.start) + ' ' + searchDraft.slice(current.end),
@@ -217,10 +217,14 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           <button
             type="button"
             className="search-clear"
+            onMouseDown={(e) => e.preventDefault()}
             onClick={() => {
+              pendingCaret.current = 0;
               closeSuggestions();
+              setCaret(0);
               setSearchDraft('');
               onChange({ ...filters, q: '' });
+              inputRef.current?.focus({ preventScroll: true });
             }}
             title="Clear search"
             aria-label="Clear search"
@@ -269,28 +273,26 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         ) : (
           <>
             <span className="search-terms-label">{terms.length > 1 ? 'Match all:' : 'Match:'}</span>
-            {terms.map((term, index) => {
-              if (term.kind === 'name') {
+            {terms.map((parsed, index) => {
+              const term = resolveSearchTerm(parsed, (tag) => knownTagNames.includes(tag));
+              if (term.kind === 'tag' && term.value === '') {
                 return (
-                  <span key={index} className="search-term" title={'Test name or id contains "' + term.raw + '"'}>
-                    <span className="search-term-kind">name:</span> {term.raw}
+                  <span key={index} className="search-term" title="A bare # does not filter tests">
+                    <span className="search-term-kind">ignored:</span> #
                   </span>
                 );
               }
-              const mode = tagTermMode(term.value, knownTagNames);
-              const label =
-                mode === 'exact' ? 'tag:' :
-                mode === 'prefix' ? 'tag prefix:' :
-                mode === 'any' ? 'any tag:' :
-                'unknown tag:';
-              const title =
-                mode === 'exact' ? 'Tests with exactly this tag' :
-                mode === 'prefix' ? 'Tests with a tag starting with ' + term.value :
-                mode === 'any' ? 'A bare # does not filter tests' :
-                'No tag starts with ' + term.value;
+              if (term.kind === 'name') {
+                const display = parsed.raw.startsWith('#') ? parsed.raw.slice(1) : parsed.raw;
+                return (
+                  <span key={index} className="search-term" title={'Test name or id contains "' + display + '"'}>
+                    <span className="search-term-kind">name:</span> {display}
+                  </span>
+                );
+              }
               return (
-                <span key={index} className="search-term search-term-tag" title={title}>
-                  <span className="search-term-kind">{label}</span> {term.raw}
+                <span key={index} className="search-term search-term-tag" title="Tests with exactly this tag">
+                  <span className="search-term-kind">tag:</span> {term.raw}
                 </span>
               );
             })}

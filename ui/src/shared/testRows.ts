@@ -1,4 +1,4 @@
-import { parseSearch, tagTermMode } from './search';
+import { parseSearch, resolveSearchTerm } from './search';
 import {
   Counts,
   FilterState,
@@ -117,13 +117,9 @@ export function filterRows(rows: TestRow[], filters: FilterState, includeEmpty: 
       for (const tag of rowTags(row)) knownTags[tag.toLowerCase()] = true;
     }
   }
-  const knownTagNames = Object.keys(knownTags);
   const matchers = terms
-    .filter((term) => term.kind !== 'tag' || term.value !== '')
-    .map((term) => ({
-      ...term,
-      mode: term.kind === 'tag' ? tagTermMode(term.value, knownTagNames) : 'exact',
-    }));
+    .filter((term) => term.value !== '')
+    .map((term) => resolveSearchTerm(term, (tag) => knownTags[tag] === true));
 
   return rows.filter((row) => {
     const { swf, result } = row;
@@ -143,10 +139,7 @@ export function filterRows(rows: TestRow[], filters: FilterState, includeEmpty: 
     const id = swf.id.toLowerCase();
     return matchers.every((term) => {
       if (term.kind === 'name') return name.includes(term.value) || id.includes(term.value);
-      return tags.some((tag) => {
-        const lower = tag.toLowerCase();
-        return term.mode === 'exact' ? lower === term.value : lower.startsWith(term.value);
-      });
+      return tags.some((tag) => tag.toLowerCase() === term.value);
     });
   });
 }
