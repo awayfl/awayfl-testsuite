@@ -28,8 +28,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "12/30/2026, 12:14:05 AM",
-		"durationMs": 634,
+		"date": "1/2/2027, 9:52:01 AM",
+		"durationMs": 396,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 16,
@@ -89,9 +89,18 @@
 	"preview": "player/index.html?swf=FillStroke",
 	"history": [
 		{
+			"commit": "37a953e",
+			"date": "2027-01-02T09:53:52+01:00",
+			"version": "v0.0.30",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
 			"commit": "c1d0470",
 			"date": "2027-01-02T00:47:44-08:00",
-			"version": null,
+			"version": "v0.0.30",
 			"awayflVersion": "0.2.60",
 			"commitMessage": "Switch unmatchable shape and line tests to AwayFL baselines (#59)",
 			"baseline": "AwayFL_0",

@@ -21,8 +21,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 9:39:04 AM",
-		"durationMs": 355,
+		"date": "1/2/2027, 9:53:07 AM",
+		"durationMs": 392,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -63,6 +63,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=Stage3DFragmentMatrixTest",
 	"history": [
+		{
+			"commit": "37a953e",
+			"date": "2027-01-02T09:53:52+01:00",
+			"version": "v0.0.30",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "26c8984",
 			"date": "2027-01-02T09:39:49+01:00",
