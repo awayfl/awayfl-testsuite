@@ -24,9 +24,9 @@
   integrity sha512-t8yEYX9km9Kw3h51KbORccuSrl5itOptYnI/UPFkpB929+thfETq9Osqan0O/cTWz4odHuwOuLAAiQf0hL5Z5A==
 
 "@awayfl/playerglobal@^0.2.0":
-  version "0.2.481"
-  resolved "https://registry.yarnpkg.com/@awayfl/playerglobal/-/playerglobal-0.2.481.tgz#715f05e3b9767a28ed311d6fdeebb28ade713661"
-  integrity sha512-XN+zKF9MBdD0LWuzX6oPJNQMxsIb4PJwnj2RojTXUZ5b6SOOqMKQygZ1eMeNAcE4YbgEgCEotjrm/mbg0cW3DQ==
+  version "0.2.484"
+  resolved "https://registry.yarnpkg.com/@awayfl/playerglobal/-/playerglobal-0.2.484.tgz#32ba54d7c0b32d287db2e920828e1e6821d8c614"
+  integrity sha512-qi6KeOoQOQZgXl8oLeKJSFY6puEThGZiZFwJPfl6lnD/iRaxtuudDkxnisj6crFoZldr8rQ9toK7vgbNxB+1Jg==
 
 "@awayfl/swf-loader@^0.4.0":
   version "0.4.143"
@@ -39,9 +39,9 @@
   integrity sha512-WOrC4Du/U2sM0zF+Pdgysrk0dvlDxhWCmYne4oZPhlt0u1gtqd6yPEVo1iHG+YnTBYg8XDeBN/meUVdv1MNbeQ==
 
 "@awayjs/graphics@^0.5.0":
-  version "0.5.109"
-  resolved "https://registry.yarnpkg.com/@awayjs/graphics/-/graphics-0.5.109.tgz#01b386a0b7193fb35bd626f9fb4f99505f6543b5"
-  integrity sha512-XTwZqXUJnKSD6XUY9hAT/+PO24k0IPAsIl/2EKXeGFeEWTSfUJb9pYKsW5IrNaiNWyZJnJKLt+Doe4axPgzqsw==
+  version "0.5.110"
+  resolved "https://registry.yarnpkg.com/@awayjs/graphics/-/graphics-0.5.110.tgz#70a1f678483182cb4194799e57db9114a3b9bf3a"
+  integrity sha512-3aK9L0gcKCvtfMlCtvynY1TFdLEPePVb2N5fmUzqtkEbRpqjRQ52OHbaPDDV3O9JLxP2TXC9aJZZ+9cxMoAWDA==
   dependencies:
     tess2-ts "^1.0.8"
     tess2-wasm "^1.0.9"
