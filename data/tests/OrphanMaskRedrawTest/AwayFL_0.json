@@ -1,0 +1,182 @@
+{
+	"schemaVersion": 1,
+	"id": "OrphanMaskRedrawTest/AwayFL_0",
+	"swfId": "OrphanMaskRedrawTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 10,
+		"tags": [
+			"masks",
+			"bitmapdata_draw",
+			"traces"
+		],
+		"baseline": "AwayFL_0"
+	},
+	"recorded": {
+		"player": "awayflplayer",
+		"date": "1/2/2027, 11:58:57 AM",
+		"durationMs": 1666,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "1/2/2027, 12:03:32 PM",
+		"durationMs": 1445,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 16,
+			"frameRate": 24,
+			"width": 2000,
+			"height": 1080
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "OM-O redraw identity then 2x+(30,20): PASS ok",
+					"tested": "OM-O redraw identity then 2x+(30,20): PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 3000/3000 out 0",
+					"tested": "  in 3000/3000 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-P redraw identity then 2x+(30,20): PASS ok",
+					"tested": "OM-P redraw identity then 2x+(30,20): PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 3000/3000 out 0",
+					"tested": "  in 3000/3000 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-Q redraw identity then 2x+(30,20): PASS ok",
+					"tested": "OM-Q redraw identity then 2x+(30,20): PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 3000/3000 out 0",
+					"tested": "  in 3000/3000 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-R redraw identity then 2x+(30,20): PASS ok",
+					"tested": "OM-R redraw identity then 2x+(30,20): PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 3000/3000 out 0",
+					"tested": "  in 3000/3000 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-S redraw 2x+(30,20) then identity: PASS ok",
+					"tested": "OM-S redraw 2x+(30,20) then identity: PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 750/750 out 0",
+					"tested": "  in 750/750 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-T redraw 2x+(30,20) then identity: PASS ok",
+					"tested": "OM-T redraw 2x+(30,20) then identity: PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 750/750 out 0",
+					"tested": "  in 750/750 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-U redraw 2x+(30,20) then identity: PASS ok",
+					"tested": "OM-U redraw 2x+(30,20) then identity: PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 750/750 out 0",
+					"tested": "  in 750/750 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-V redraw 2x+(30,20) then identity: PASS ok",
+					"tested": "OM-V redraw 2x+(30,20) then identity: PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 750/750 out 0",
+					"tested": "  in 750/750 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-W redraw identity then identity, mask x +40: PASS ok",
+					"tested": "OM-W redraw identity then identity, mask x +40: PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 750/750 out 0",
+					"tested": "  in 750/750 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-X redraw identity then identity, mask x +40: PASS ok",
+					"tested": "OM-X redraw identity then identity, mask x +40: PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 750/750 out 0",
+					"tested": "  in 750/750 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-Y redraw identity then identity, mask x +40: PASS ok",
+					"tested": "OM-Y redraw identity then identity, mask x +40: PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 750/750 out 0",
+					"tested": "  in 750/750 out 0",
+					"match": true
+				},
+				{
+					"recorded": "OM-Z redraw identity then identity, mask x +40: PASS ok",
+					"tested": "OM-Z redraw identity then identity, mask x +40: PASS ok",
+					"match": true
+				},
+				{
+					"recorded": "  in 750/750 out 0",
+					"tested": "  in 750/750 out 0",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=OrphanMaskRedrawTest",
+	"history": [
+		{
+			"commit": "300751a",
+			"date": "2027-01-02T12:03:39+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "Add OrphanMaskRedrawTest for redrawing off-stage masks (AwayFL baseline)",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		}
+	]
+}
