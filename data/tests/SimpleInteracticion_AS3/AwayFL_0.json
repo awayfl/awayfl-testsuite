@@ -29,8 +29,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 9:30:36 AM",
-		"durationMs": 4463,
+		"date": "1/2/2027, 9:38:54 AM",
+		"durationMs": 4418,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 15,
@@ -648,9 +648,19 @@
 	},
 	"history": [
 		{
+			"commit": "26c8984",
+			"date": "2027-01-02T09:39:49+01:00",
+			"version": "v0.0.29",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "failed",
+			"error": "number of messages for frame 0 does not match"
+		},
+		{
 			"commit": "fdb0b0e",
 			"date": "2027-01-02T09:37:01+01:00",
-			"version": null,
+			"version": "v0.0.29",
 			"awayflVersion": "0.2.60",
 			"commitMessage": "Merge branch 'master' of https://github.com/awayfl/awayfl-testsuite",
 			"baseline": "AwayFL_0",

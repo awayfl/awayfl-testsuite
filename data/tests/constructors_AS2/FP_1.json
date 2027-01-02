@@ -20,8 +20,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 9:31:17 AM",
-		"durationMs": 307,
+		"date": "1/2/2027, 9:39:37 AM",
+		"durationMs": 296,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -173,9 +173,18 @@
 	"preview": "player/index.html?swf=constructors_AS2",
 	"history": [
 		{
+			"commit": "26c8984",
+			"date": "2027-01-02T09:39:49+01:00",
+			"version": "v0.0.29",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_1",
+			"result": "success"
+		},
+		{
 			"commit": "fdb0b0e",
 			"date": "2027-01-02T09:37:01+01:00",
-			"version": null,
+			"version": "v0.0.29",
 			"awayflVersion": "0.2.60",
 			"commitMessage": "Merge branch 'master' of https://github.com/awayfl/awayfl-testsuite",
 			"baseline": "FP_1",
