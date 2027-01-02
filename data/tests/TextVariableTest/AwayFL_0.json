@@ -29,8 +29,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 9:53:24 AM",
-		"durationMs": 487,
+		"date": "1/2/2027, 10:08:51 AM",
+		"durationMs": 829,
 		"swfInfos": {
 			"frameRate": 24,
 			"swfVersion": 15,
@@ -173,6 +173,15 @@
 	],
 	"preview": "player/index.html?swf=TextVariableTest",
 	"history": [
+		{
+			"commit": "4239453",
+			"date": "2027-01-02T10:09:20Z",
+			"version": "v0.0.31",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
 		{
 			"commit": "37a953e",
 			"date": "2027-01-02T09:53:52+01:00",

@@ -23,8 +23,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 9:52:33 AM",
-		"durationMs": 997,
+		"date": "1/2/2027, 10:07:57 AM",
+		"durationMs": 950,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -140,6 +140,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=Scale9MotionTest",
 	"history": [
+		{
+			"commit": "4239453",
+			"date": "2027-01-02T10:09:20Z",
+			"version": "v0.0.31",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "37a953e",
 			"date": "2027-01-02T09:53:52+01:00",

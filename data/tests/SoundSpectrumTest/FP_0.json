@@ -21,8 +21,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 9:53:03 AM",
-		"durationMs": 1501,
+		"date": "1/2/2027, 10:08:28 AM",
+		"durationMs": 1428,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -183,6 +183,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=SoundSpectrumTest",
 	"history": [
+		{
+			"commit": "4239453",
+			"date": "2027-01-02T10:09:20Z",
+			"version": "v0.0.31",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "37a953e",
 			"date": "2027-01-02T09:53:52+01:00",
