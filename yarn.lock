@@ -24,9 +24,9 @@
   integrity sha512-t8yEYX9km9Kw3h51KbORccuSrl5itOptYnI/UPFkpB929+thfETq9Osqan0O/cTWz4odHuwOuLAAiQf0hL5Z5A==
 
 "@awayfl/playerglobal@^0.2.0":
-  version "0.2.485"
-  resolved "https://registry.yarnpkg.com/@awayfl/playerglobal/-/playerglobal-0.2.485.tgz#08615748ad6379832fc27feda3ddde80b1aef790"
-  integrity sha512-JK03qTdwMeIJHxU7WxbCE8tQrE8DpsLtro1VcpTc88W6LXmd2lwsr180WIUEr5elSGdo/mVrUVnE4bwENl6w2w==
+  version "0.2.486"
+  resolved "https://registry.yarnpkg.com/@awayfl/playerglobal/-/playerglobal-0.2.486.tgz#6bf560f50ac4dc303539a63204bf22ef4e568597"
+  integrity sha512-V9yQ4Ye6sE0o9l6MS1WXYY7CiBzdnHzsmRmdI++dWFwIbstHqQ4slGIq4HnXIvAgE/Xf/WJqkOJCTgv7HovE2g==
 
 "@awayfl/swf-loader@^0.4.0":
   version "0.4.143"
