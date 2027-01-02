@@ -1,0 +1,141 @@
+{
+	"schemaVersion": 1,
+	"id": "VideoEmbeddedTest/FP_0",
+	"swfId": "VideoEmbeddedTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 600,
+		"tags": [
+			"video",
+			"netstream",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/30/2026, 12:37:50 AM",
+		"durationMs": 5000,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "1/2/2027, 9:27:59 AM",
+		"durationMs": 469,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 30,
+			"width": 256,
+			"height": 96
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "[PASS] frames",
+					"tested": "[PASS] frames",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] child is Video",
+					"tested": "[PASS] child is Video",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] child size",
+					"tested": "[PASS] child size",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] start spark",
+					"tested": "[PASS] start spark",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] start vp6",
+					"tested": "[PASS] start vp6",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] forward spark",
+					"tested": "[PASS] forward spark",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] forward vp6",
+					"tested": "[PASS] forward vp6",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] jump spark",
+					"tested": "[PASS] jump spark",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] jump vp6",
+					"tested": "[PASS] jump vp6",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] back spark",
+					"tested": "[PASS] back spark",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] back vp6",
+					"tested": "[PASS] back vp6",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] end spark",
+					"tested": "[PASS] end spark",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] end vp6",
+					"tested": "[PASS] end vp6",
+					"match": true
+				},
+				{
+					"recorded": "DONE passed=13 failed=0",
+					"tested": "DONE passed=13 failed=0",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=VideoEmbeddedTest",
+	"history": [
+		{
+			"commit": "37e2855",
+			"date": "2027-01-02T09:28:40+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "3dce1c0",
+			"date": "2027-01-02T09:26:13+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "Add Flash video tests",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

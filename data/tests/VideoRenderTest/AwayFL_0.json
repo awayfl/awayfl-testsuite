@@ -1,0 +1,113 @@
+{
+	"schemaVersion": 1,
+	"id": "VideoRenderTest/AwayFL_0",
+	"swfId": "VideoRenderTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": false,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 52,
+		"snapShotAtFrames": [
+			50
+		],
+		"tags": [
+			"video",
+			"stage_rendering",
+			"pixel_matching"
+		],
+		"baseline": "AwayFL_0"
+	},
+	"recorded": {
+		"player": "awayflplayer",
+		"date": "12/30/2026, 12:38:03 AM",
+		"durationMs": 3056,
+		"swfInfos": {
+			"frameRate": 20,
+			"swfVersion": 27,
+			"asVersion": 3,
+			"width": 384,
+			"height": 192
+		}
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "1/2/2027, 9:28:05 AM",
+		"durationMs": 2635,
+		"swfInfos": {
+			"frameRate": 20,
+			"swfVersion": 27,
+			"asVersion": 3,
+			"width": 384,
+			"height": 192
+		}
+	},
+	"swfInfos": {
+		"recorded": {
+			"frameRate": 20,
+			"swfVersion": 27,
+			"asVersion": 3,
+			"width": 384,
+			"height": 192
+		},
+		"tested": {
+			"frameRate": 20,
+			"swfVersion": 27,
+			"asVersion": 3,
+			"width": 384,
+			"height": 192
+		},
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 20,
+			"width": 384,
+			"height": 192
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 49,
+			"testedFrameIdx": 49,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "AWAYFLTEST SNAPSHOT 0",
+					"tested": "AWAYFLTEST SNAPSHOT 0",
+					"match": true,
+					"snapshot": 0
+				}
+			]
+		}
+	],
+	"snapshots": [
+		{
+			"index": 0,
+			"frameIdx": 49,
+			"baseline": "data/tests/VideoRenderTest/AwayFL_0/recordetSnapshot_0.png",
+			"actual": "data/tests/VideoRenderTest/AwayFL_0/testSnapshot_0.png",
+			"diff": null,
+			"status": "passed"
+		}
+	],
+	"preview": "player/index.html?swf=VideoRenderTest",
+	"history": [
+		{
+			"commit": "37e2855",
+			"date": "2027-01-02T09:28:40+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		},
+		{
+			"commit": "3dce1c0",
+			"date": "2027-01-02T09:26:13+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "Add Flash video tests",
+			"baseline": "AwayFL_0",
+			"result": "success"
+		}
+	]
+}

@@ -1,0 +1,246 @@
+{
+	"schemaVersion": 1,
+	"id": "NetConnectionTest/FP_0",
+	"swfId": "NetConnectionTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 600,
+		"tags": [
+			"video",
+			"netstream",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/30/2026, 12:37:50 AM",
+		"durationMs": 5000,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "1/2/2027, 9:27:03 AM",
+		"durationMs": 215,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 30,
+			"width": 128,
+			"height": 96
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "[PASS] initially disconnected",
+					"tested": "[PASS] initially disconnected",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] initial uri",
+					"tested": "[PASS] initial uri",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] client defaults to self",
+					"tested": "[PASS] client defaults to self",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] objectEncoding",
+					"tested": "[PASS] objectEncoding",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] protocol before connect",
+					"tested": "[PASS] protocol before connect",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] stream before connect",
+					"tested": "[PASS] stream before connect",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] connected",
+					"tested": "[PASS] connected",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] uri",
+					"tested": "[PASS] uri",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] protocol",
+					"tested": "[PASS] protocol",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] events",
+					"tested": "[PASS] events",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] reconnect",
+					"tested": "[PASS] reconnect",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] stream client",
+					"tested": "[PASS] stream client",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] null client",
+					"tested": "[PASS] null client",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] time",
+					"tested": "[PASS] time",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] bufferTime",
+					"tested": "[PASS] bufferTime",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] bufferTime set",
+					"tested": "[PASS] bufferTime set",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] bufferLength",
+					"tested": "[PASS] bufferLength",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] bytesLoaded",
+					"tested": "[PASS] bytesLoaded",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] bytesTotal",
+					"tested": "[PASS] bytesTotal",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] default volume",
+					"tested": "[PASS] default volume",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] volume",
+					"tested": "[PASS] volume",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] pan",
+					"tested": "[PASS] pan",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] checkPolicyFile",
+					"tested": "[PASS] checkPolicyFile",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] info",
+					"tested": "[PASS] info",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] default size",
+					"tested": "[PASS] default size",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] zero size",
+					"tested": "[PASS] zero size",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] custom size",
+					"tested": "[PASS] custom size",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] width scales",
+					"tested": "[PASS] width scales",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] no frame size",
+					"tested": "[PASS] no frame size",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] smoothing",
+					"tested": "[PASS] smoothing",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] deblocking",
+					"tested": "[PASS] deblocking",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] missing stream",
+					"tested": "[PASS] missing stream",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] closed",
+					"tested": "[PASS] closed",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] close event",
+					"tested": "[PASS] close event",
+					"match": true
+				},
+				{
+					"recorded": "DONE passed=34 failed=0",
+					"tested": "DONE passed=34 failed=0",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=NetConnectionTest",
+	"history": [
+		{
+			"commit": "37e2855",
+			"date": "2027-01-02T09:28:40+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "3dce1c0",
+			"date": "2027-01-02T09:26:13+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "Add Flash video tests",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

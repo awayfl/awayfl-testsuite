@@ -1,0 +1,171 @@
+{
+	"schemaVersion": 1,
+	"id": "VideoSparkFlvTest/FP_0",
+	"swfId": "VideoSparkFlvTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 600,
+		"tags": [
+			"video",
+			"netstream",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "12/30/2026, 12:37:50 AM",
+		"durationMs": 5000,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "1/2/2027, 9:28:07 AM",
+		"durationMs": 1657,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 30,
+			"width": 128,
+			"height": 96
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "[PASS] NetStream.Play.Start",
+					"tested": "[PASS] NetStream.Play.Start",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] NetStream.Buffer.Full",
+					"tested": "[PASS] NetStream.Buffer.Full",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] onMetaData duration",
+					"tested": "[PASS] onMetaData duration",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] onMetaData size",
+					"tested": "[PASS] onMetaData size",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] video size",
+					"tested": "[PASS] video size",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] bytes loaded",
+					"tested": "[PASS] bytes loaded",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] buffer length",
+					"tested": "[PASS] buffer length",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] video codec",
+					"tested": "[PASS] video codec",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] first frame left",
+					"tested": "[PASS] first frame left",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] first frame right",
+					"tested": "[PASS] first frame right",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] NetStream.Pause.Notify",
+					"tested": "[PASS] NetStream.Pause.Notify",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] time frozen while paused",
+					"tested": "[PASS] time frozen while paused",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] NetStream.Unpause.Notify",
+					"tested": "[PASS] NetStream.Unpause.Notify",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] NetStream.Seek.Notify",
+					"tested": "[PASS] NetStream.Seek.Notify",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] seek shows later frame",
+					"tested": "[PASS] seek shows later frame",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] NetStream.Play.Stop",
+					"tested": "[PASS] NetStream.Play.Stop",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] time at end",
+					"tested": "[PASS] time at end",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] last frame kept",
+					"tested": "[PASS] last frame kept",
+					"match": true
+				},
+				{
+					"recorded": "[PASS] clear",
+					"tested": "[PASS] clear",
+					"match": true
+				},
+				{
+					"recorded": "DONE passed=19 failed=0",
+					"tested": "DONE passed=19 failed=0",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=VideoSparkFlvTest",
+	"history": [
+		{
+			"commit": "37e2855",
+			"date": "2027-01-02T09:28:40+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
+			"commit": "3dce1c0",
+			"date": "2027-01-02T09:26:13+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "Add Flash video tests",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}

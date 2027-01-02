@@ -19,8 +19,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 8:13:39 AM",
-		"durationMs": 1265,
+		"date": "1/2/2027, 9:26:47 AM",
+		"durationMs": 1316,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -56,6 +56,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=DynamicTextBoldItalic",
 	"history": [
+		{
+			"commit": "37e2855",
+			"date": "2027-01-02T09:28:40+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "0bab76b",
 			"date": "2027-01-02T08:15:12Z",
