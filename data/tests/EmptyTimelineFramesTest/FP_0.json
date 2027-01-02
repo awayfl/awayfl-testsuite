@@ -1,0 +1,187 @@
+{
+	"schemaVersion": 1,
+	"id": "EmptyTimelineFramesTest/FP_0",
+	"swfId": "EmptyTimelineFramesTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 60,
+		"tags": [
+			"timeline_playhead",
+			"display_list",
+			"traces"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "1/2/2027, 11:55:41 AM",
+		"durationMs": 0,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "1/2/2027, 12:00:29 PM",
+		"durationMs": 525,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 27,
+			"frameRate": 30,
+			"width": 128,
+			"height": 128
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "a timeline zero [init] tf=0 fl=0 cf=0 class=ZeroClip",
+					"tested": "a timeline zero [init] tf=0 fl=0 cf=0 class=ZeroClip",
+					"match": true
+				},
+				{
+					"recorded": "a2 timeline zero unlinked [init] tf=0 fl=0 cf=0 class=flash.display::MovieClip",
+					"tested": "a2 timeline zero unlinked [init] tf=0 fl=0 cf=0 class=flash.display::MovieClip",
+					"match": true
+				},
+				{
+					"recorded": "b new ZeroClip [init] tf=0 fl=0 cf=0 class=ZeroClip",
+					"tested": "b new ZeroClip [init] tf=0 fl=0 cf=0 class=ZeroClip",
+					"match": true
+				},
+				{
+					"recorded": "c new MovieClip [init] tf=1 fl=1 cf=0 class=flash.display::MovieClip",
+					"tested": "c new MovieClip [init] tf=1 fl=1 cf=0 class=flash.display::MovieClip",
+					"match": true
+				},
+				{
+					"recorded": "c2 new ScriptClip [init] tf=1 fl=1 cf=0 class=ScriptClip",
+					"tested": "c2 new ScriptClip [init] tf=1 fl=1 cf=0 class=ScriptClip",
+					"match": true
+				},
+				{
+					"recorded": "d timeline one-frame [init] tf=1 fl=1 cf=1 class=flash.display::MovieClip",
+					"tested": "d timeline one-frame [init] tf=1 fl=1 cf=1 class=flash.display::MovieClip",
+					"match": true
+				},
+				{
+					"recorded": "a timeline zero [after 4 frames] tf=0 fl=0 cf=0 script=0 ctorScript=0",
+					"tested": "a timeline zero [after 4 frames] tf=0 fl=0 cf=0 script=0 ctorScript=0",
+					"match": true
+				},
+				{
+					"recorded": "a timeline zero [gotoAndStop(1)] cf=0 | [play] cf=0",
+					"tested": "a timeline zero [gotoAndStop(1)] cf=0 | [play] cf=0",
+					"match": true
+				},
+				{
+					"recorded": "a2 timeline zero unlinked [after 4 frames] tf=0 fl=0 cf=0 script=0",
+					"tested": "a2 timeline zero unlinked [after 4 frames] tf=0 fl=0 cf=0 script=0",
+					"match": true
+				},
+				{
+					"recorded": "a2 timeline zero unlinked [gotoAndStop(1)] cf=0 | [play] cf=0",
+					"tested": "a2 timeline zero unlinked [gotoAndStop(1)] cf=0 | [play] cf=0",
+					"match": true
+				},
+				{
+					"recorded": "b new ZeroClip [after 4 frames] tf=0 fl=0 cf=0 script=0 ctorScript=0",
+					"tested": "b new ZeroClip [after 4 frames] tf=0 fl=0 cf=0 script=0 ctorScript=0",
+					"match": true
+				},
+				{
+					"recorded": "b new ZeroClip [gotoAndStop(1)] cf=0 | [play] cf=0",
+					"tested": "b new ZeroClip [gotoAndStop(1)] cf=0 | [play] cf=0",
+					"match": true
+				},
+				{
+					"recorded": "c new MovieClip [after 4 frames] tf=1 fl=1 cf=0 script=0",
+					"tested": "c new MovieClip [after 4 frames] tf=1 fl=1 cf=0 script=0",
+					"match": true
+				},
+				{
+					"recorded": "c new MovieClip [gotoAndStop(1)] cf=0 | [play] cf=0",
+					"tested": "c new MovieClip [gotoAndStop(1)] cf=0 | [play] cf=0",
+					"match": true
+				},
+				{
+					"recorded": "c2 new ScriptClip [after 4 frames] tf=1 fl=1 cf=0 script=0 ctorScript=0",
+					"tested": "c2 new ScriptClip [after 4 frames] tf=1 fl=1 cf=0 script=0 ctorScript=0",
+					"match": true
+				},
+				{
+					"recorded": "c2 new ScriptClip [gotoAndStop(1)] cf=0 | [play] cf=0",
+					"tested": "c2 new ScriptClip [gotoAndStop(1)] cf=0 | [play] cf=0",
+					"match": true
+				},
+				{
+					"recorded": "d timeline one-frame [after 4 frames] tf=1 fl=1 cf=1 script=1",
+					"tested": "d timeline one-frame [after 4 frames] tf=1 fl=1 cf=1 script=1",
+					"match": true
+				},
+				{
+					"recorded": "d timeline one-frame [gotoAndStop(1)] cf=1 | [play] cf=1",
+					"tested": "d timeline one-frame [gotoAndStop(1)] cf=1 | [play] cf=1",
+					"match": true
+				},
+				{
+					"recorded": "a timeline zero [final] tf=0 fl=0 cf=0 script=0 ctorScript=0",
+					"tested": "a timeline zero [final] tf=0 fl=0 cf=0 script=0 ctorScript=0",
+					"match": true
+				},
+				{
+					"recorded": "a2 timeline zero unlinked [final] tf=0 fl=0 cf=0 script=0",
+					"tested": "a2 timeline zero unlinked [final] tf=0 fl=0 cf=0 script=0",
+					"match": true
+				},
+				{
+					"recorded": "b new ZeroClip [final] tf=0 fl=0 cf=0 script=0 ctorScript=0",
+					"tested": "b new ZeroClip [final] tf=0 fl=0 cf=0 script=0 ctorScript=0",
+					"match": true
+				},
+				{
+					"recorded": "c new MovieClip [final] tf=1 fl=1 cf=0 script=0",
+					"tested": "c new MovieClip [final] tf=1 fl=1 cf=0 script=0",
+					"match": true
+				},
+				{
+					"recorded": "c2 new ScriptClip [final] tf=1 fl=1 cf=0 script=0 ctorScript=0",
+					"tested": "c2 new ScriptClip [final] tf=1 fl=1 cf=0 script=0 ctorScript=0",
+					"match": true
+				},
+				{
+					"recorded": "d timeline one-frame [final] tf=1 fl=1 cf=1 script=1",
+					"tested": "d timeline one-frame [final] tf=1 fl=1 cf=1 script=1",
+					"match": true
+				},
+				{
+					"recorded": "DONE",
+					"tested": "DONE",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=EmptyTimelineFramesTest",
+	"history": [
+		{
+			"commit": "8931c60",
+			"date": "2027-01-02T12:02:49+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "Add EmptyTimelineFramesTest (Flash Player baseline) and update playerglobal to 0.2.487",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}
