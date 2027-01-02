@@ -1,0 +1,11 @@
+{
+	"onlyTraces": true,
+	"snapShotFrames": 0,
+	"stopRecAfterFrame": 60,
+	"tags": [
+		"timeline_playhead",
+		"display_list",
+		"traces"
+	],
+	"baseline": "FP_0"
+}
