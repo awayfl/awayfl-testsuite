@@ -22,8 +22,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 12:00:29 PM",
-		"durationMs": 525,
+		"date": "1/2/2027, 12:03:47 PM",
+		"durationMs": 590,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -175,9 +175,18 @@
 	"preview": "player/index.html?swf=EmptyTimelineFramesTest",
 	"history": [
 		{
+			"commit": "54302b8",
+			"date": "2027-01-02T12:05:40+01:00",
+			"version": "v0.0.32",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
+		{
 			"commit": "8931c60",
 			"date": "2027-01-02T12:02:49+01:00",
-			"version": null,
+			"version": "v0.0.32",
 			"awayflVersion": "0.2.60",
 			"commitMessage": "Add EmptyTimelineFramesTest (Flash Player baseline) and update playerglobal to 0.2.487",
 			"baseline": "FP_0",

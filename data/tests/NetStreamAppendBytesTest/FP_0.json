@@ -22,8 +22,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 10:07:42 AM",
-		"durationMs": 1949,
+		"date": "1/2/2027, 12:04:07 PM",
+		"durationMs": 1472,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -74,6 +74,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=NetStreamAppendBytesTest",
 	"history": [
+		{
+			"commit": "54302b8",
+			"date": "2027-01-02T12:05:40+01:00",
+			"version": "v0.0.32",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "4239453",
 			"date": "2027-01-02T10:09:20Z",

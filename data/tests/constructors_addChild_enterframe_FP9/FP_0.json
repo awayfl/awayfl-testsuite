@@ -21,8 +21,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 10:09:08 AM",
-		"durationMs": 493,
+		"date": "1/2/2027, 12:05:29 PM",
+		"durationMs": 471,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -263,6 +263,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=constructors_addChild_enterframe_FP9",
 	"history": [
+		{
+			"commit": "54302b8",
+			"date": "2027-01-02T12:05:40+01:00",
+			"version": "v0.0.32",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "4239453",
 			"date": "2027-01-02T10:09:20Z",

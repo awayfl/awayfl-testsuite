@@ -170,11 +170,11 @@
 	"preview": "player/index.html?swf=OrphanMaskRedrawTest",
 	"history": [
 		{
-			"commit": "300751a",
-			"date": "2027-01-02T12:03:39+01:00",
+			"commit": "fe4eaf5",
+			"date": "2027-01-02T12:05:53+01:00",
 			"version": null,
 			"awayflVersion": "0.2.60",
-			"commitMessage": "Add OrphanMaskRedrawTest for redrawing off-stage masks (AwayFL baseline)",
+			"commitMessage": "Merge branch 'master' of https://github.com/awayfl/awayfl-testsuite",
 			"baseline": "AwayFL_0",
 			"result": "success"
 		}

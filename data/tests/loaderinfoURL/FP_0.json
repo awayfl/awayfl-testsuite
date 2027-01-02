@@ -19,8 +19,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/2/2027, 10:09:14 AM",
-		"durationMs": 417,
+		"date": "1/2/2027, 12:05:34 PM",
+		"durationMs": 584,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -47,7 +47,7 @@
 				},
 				{
 					"recorded": "this.loaderInfo.url = http://localhost:1111/src/tests/loaderinfoURL.swf",
-					"tested": "this.loaderInfo.url = http://localhost:8080/bin/tests/loaderinfoURL.swf",
+					"tested": "this.loaderInfo.url = http://localhost:33907/bin/tests/loaderinfoURL.swf",
 					"match": false
 				}
 			]
@@ -57,6 +57,16 @@
 	"preview": "player/index.html?swf=loaderinfoURL",
 	"message": "messages 1 for frame 0 does not match",
 	"history": [
+		{
+			"commit": "54302b8",
+			"date": "2027-01-02T12:05:40+01:00",
+			"version": "v0.0.32",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "failed",
+			"error": "messages 1 for frame 0 does not match"
+		},
 		{
 			"commit": "4239453",
 			"date": "2027-01-02T10:09:20Z",
