@@ -473,21 +473,11 @@
 	"message": "messages 13 for frame 0 does not match",
 	"history": [
 		{
-			"commit": "7a9bec7",
-			"date": "2027-01-02T09:31:29+01:00",
-			"version": "v0.0.28",
+			"commit": "fdb0b0e",
+			"date": "2027-01-02T09:37:01+01:00",
+			"version": null,
 			"awayflVersion": "0.2.60",
-			"commitMessage": "update test results",
-			"baseline": "FP_1",
-			"result": "failed",
-			"error": "messages 13 for frame 0 does not match"
-		},
-		{
-			"commit": "37e2855",
-			"date": "2027-01-02T09:28:40+01:00",
-			"version": "v0.0.28",
-			"awayflVersion": "0.2.60",
-			"commitMessage": "update test results",
+			"commitMessage": "Merge branch 'master' of https://github.com/awayfl/awayfl-testsuite",
 			"baseline": "FP_1",
 			"result": "failed",
 			"error": "messages 13 for frame 0 does not match"

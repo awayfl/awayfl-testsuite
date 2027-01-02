@@ -1,0 +1,108 @@
+{
+	"schemaVersion": 1,
+	"id": "StrokeStressTest/FP_0",
+	"swfId": "StrokeStressTest",
+	"status": "passed",
+	"settings": {
+		"onlyTraces": true,
+		"snapShotFrames": 0,
+		"stopRecAfterFrame": 12,
+		"tags": [
+			"shapes",
+			"lines",
+			"strokes",
+			"performance"
+		],
+		"baseline": "FP_0"
+	},
+	"recorded": {
+		"player": "flashplayer",
+		"date": "2027-01-02T08:35:28.000Z",
+		"durationMs": 0,
+		"swfInfos": null
+	},
+	"tested": {
+		"player": "awayflplayer",
+		"date": "1/2/2027, 9:36:49 AM",
+		"durationMs": 1321,
+		"swfInfos": null
+	},
+	"swfInfos": {
+		"recorded": null,
+		"tested": null,
+		"header": {
+			"asVersion": 3,
+			"swfVersion": 16,
+			"frameRate": 24,
+			"width": 720,
+			"height": 480
+		}
+	},
+	"frames": [
+		{
+			"recordedFrameIdx": 0,
+			"testedFrameIdx": 0,
+			"match": true,
+			"messages": [
+				{
+					"recorded": "StrokeStressTest: 4 frames, 12 rebuilds, 72 shapes, 1728 strokes",
+					"tested": "StrokeStressTest: 4 frames, 12 rebuilds, 72 shapes, 1728 strokes",
+					"match": true
+				},
+				{
+					"recorded": "row 0 normal: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"tested": "row 0 normal: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"match": true
+				},
+				{
+					"recorded": "row 1 none: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"tested": "row 1 none: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"match": true
+				},
+				{
+					"recorded": "row 2 horizontal: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"tested": "row 2 horizontal: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"match": true
+				},
+				{
+					"recorded": "row 3 vertical: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"tested": "row 3 vertical: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"match": true
+				},
+				{
+					"recorded": "row 4 normal: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"tested": "row 4 normal: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"match": true
+				},
+				{
+					"recorded": "row 5 none: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"tested": "row 5 none: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"match": true
+				},
+				{
+					"recorded": "row 6 horizontal: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"tested": "row 6 horizontal: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"match": true
+				},
+				{
+					"recorded": "row 7 vertical: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"tested": "row 7 vertical: 9/9 inside; rendered pab pab pab pab pab pab pab pab pab",
+					"match": true
+				}
+			]
+		}
+	],
+	"snapshots": [],
+	"preview": "player/index.html?swf=StrokeStressTest",
+	"history": [
+		{
+			"commit": "2732526",
+			"date": "2027-01-02T09:36:59+01:00",
+			"version": null,
+			"awayflVersion": "0.2.60",
+			"commitMessage": "Add StrokeStressTest comparing WASM and TypeScript strokes",
+			"baseline": "FP_0",
+			"result": "success"
+		}
+	]
+}
