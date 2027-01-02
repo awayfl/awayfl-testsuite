@@ -21,8 +21,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 11:04:59 PM",
-		"durationMs": 417,
+		"date": "1/2/2027, 8:14:46 AM",
+		"durationMs": 412,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -68,6 +68,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=Stage3DStencilMaskFilterTest",
 	"history": [
+		{
+			"commit": "0bab76b",
+			"date": "2027-01-02T08:15:12Z",
+			"version": "v0.0.27",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "6028180",
 			"date": "2027-01-01T23:05:27Z",

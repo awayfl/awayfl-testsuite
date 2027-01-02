@@ -20,8 +20,8 @@
 	},
 	"tested": {
 		"player": "awayflplayer",
-		"date": "1/1/2027, 11:03:37 PM",
-		"durationMs": 356,
+		"date": "1/2/2027, 8:13:35 AM",
+		"durationMs": 280,
 		"swfInfos": null
 	},
 	"swfInfos": {
@@ -72,6 +72,15 @@
 	"snapshots": [],
 	"preview": "player/index.html?swf=ChildOrder",
 	"history": [
+		{
+			"commit": "0bab76b",
+			"date": "2027-01-02T08:15:12Z",
+			"version": "v0.0.27",
+			"awayflVersion": "0.2.60",
+			"commitMessage": "update test results",
+			"baseline": "FP_0",
+			"result": "success"
+		},
 		{
 			"commit": "6028180",
 			"date": "2027-01-01T23:05:27Z",
